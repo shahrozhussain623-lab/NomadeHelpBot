@@ -32,5 +32,13 @@
       "title_margin_v": 80,
       "max_words": 5
     }
+  },
+  "enhance": {
+    "voice": true,
+    "video": true,
+    "contrast": 1.05,
+    "saturation": 1.12,
+    "brightness": 0.01,
+    "sharpen": 0.4
   }
 }

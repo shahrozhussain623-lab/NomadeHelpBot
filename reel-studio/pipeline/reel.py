@@ -179,7 +179,11 @@ def render(work, edit_path, out, style):
 
     # zoom in / zoom out (punch-ins)
     z = zoom_expr(edit.get("zooms", []), style["zoom"]["ramp_sec"])
-    fc.append(f"[0:v]scale=w='trunc(iw*({z})/2)*2':h='trunc(ih*({z})/2)*2':eval=frame,"
+    en = style.get("enhance", {})
+    look = (f"eq=contrast={en.get('contrast', 1.05)}:saturation={en.get('saturation', 1.12)}"
+            f":brightness={en.get('brightness', 0.01)},unsharp=5:5:{en.get('sharpen', 0.4)},"
+            if en.get("video", True) else "")
+    fc.append(f"[0:v]{look}scale=w='trunc(iw*({z})/2)*2':h='trunc(ih*({z})/2)*2':eval=frame,"
               f"crop={W}:{H},setsar=1[v0]")
     last = "v0"
 
@@ -220,7 +224,10 @@ def render(work, edit_path, out, style):
     fc.append(f"[{last}]ass='{ass}'[vout]")
 
     # audio: voice + SFX + music
-    amix = ["[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[voice]"]
+    clean = ("highpass=f=80,afftdn=nf=-25,deesser,"
+             "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,"
+             if en.get("voice", True) else "")
+    amix = [f"[0:a]{clean}loudnorm=I=-14:TP=-1.5:LRA=11[voice]"]
     mixins = ["[voice]"]
     for i, s in enumerate(edit.get("sfx", [])):
         inputs += ["-i", s["file"]]

@@ -9,6 +9,9 @@ transliterates each word to Roman Urdu (see the edit-reel skill, step 3).
 """
 import argparse
 import json
+import subprocess
+
+import numpy as np
 
 from faster_whisper import WhisperModel
 
@@ -21,7 +24,11 @@ def main():
     p.add_argument("--lang", default=None, help="ur, hi, en ... (default: auto)")
     a = p.parse_args()
     model = WhisperModel(a.model, device="cpu", compute_type="int8")
-    segments, info = model.transcribe(a.audio, language=a.lang, word_timestamps=True,
+    # Decode with ffmpeg ourselves (avoids PyAV version problems), 16 kHz mono float32.
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", a.audio, "-f", "s16le", "-ac", "1",
+                          "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
+    segments, info = model.transcribe(audio, language=a.lang, word_timestamps=True,
                                       vad_filter=True, beam_size=5)
     words = []
     for seg in segments:
