@@ -22,6 +22,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -54,6 +55,22 @@ def download(url, path, tries=4):
             if e.code != 429 or i == tries - 1:
                 raise
             time.sleep(5 * (i + 1))
+
+
+def to_sdr(path):
+    """HDR stock clips look washed out on phones: tone-map them to normal SDR (BT.709)."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=color_transfer", "-of", "csv=p=0", path],
+                       capture_output=True, text=True)
+    if r.stdout.strip() not in ("smpte2084", "arib-std-b67"):
+        return path
+    tmp = path + ".sdr.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", path, "-vf",
+                    "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,"
+                    "tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p",
+                    "-c:v", "libx264", "-crf", "18", "-an", tmp], check=True)
+    os.replace(tmp, path)
+    return path
 
 
 def qs(**kw):
@@ -237,6 +254,8 @@ def main():
                         download(u, os.path.join(base, rel))
                 else:
                     path = download(url, f"{base}.{ext}")
+                    if a.kind in ("video", "space-video"):
+                        to_sdr(path)
                 results.append({"file": path, "source": src, "credit": credit, "license": lic})
             except Exception as e:  # noqa: BLE001
                 tried.append(f"{src} download: {e}")

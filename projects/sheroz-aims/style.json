@@ -1,0 +1,13 @@
+{
+  "enhance": {"video": false, "voice": true},
+  "captions": {
+    "look": "box",
+    "font": "Montserrat Black",
+    "emphasis_font": "Bangers",
+    "size": 88,
+    "box_color": "&H22000000",
+    "box_padding": 16,
+    "script": "roman",
+    "max_words": 3
+  }
+}

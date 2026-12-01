@@ -45,6 +45,20 @@ def main(root):
     # click: UI tap for screenshots
     ff(f"{sfx}/click.wav", f"anoisesrc=c=white:r={SR}:d=0.04",
        "highpass=f=2500,volume='exp(-t*120)*2':eval=frame")
+    # thud: low impact for headline slams
+    ff(f"{sfx}/thud.wav", f"aevalsrc='0.9*sin(2*PI*(60+40*exp(-30*t))*t)*exp(-7*t)':s={SR}:d=0.7",
+       "lowpass=f=400")
+    # glass: crack / shatter (bright noise bursts)
+    ff(f"{sfx}/glass.wav", f"anoisesrc=c=white:r={SR}:d=0.8",
+       "highpass=f=3000,volume='(exp(-t*9)+0.5*exp(-abs(t-0.12)*60)+0.4*exp(-abs(t-0.25)*70))*1.4'"
+       ":eval=frame,aecho=0.5:0.4:30|55:0.3|0.2")
+    # drones (music-free beds): dark tension and warm hope, 10 s loops
+    ff(f"{music}/drone_dark.wav",
+       f"aevalsrc='0.18*(sin(2*PI*55*t)+0.6*sin(2*PI*82.4*t+sin(0.3*t))+0.3*sin(2*PI*110.3*t))':s={SR}:d=10",
+       "lowpass=f=600,aecho=0.8:0.6:200|400:0.4|0.25,afade=t=in:d=1,afade=t=out:st=9:d=1")
+    ff(f"{music}/drone_warm.wav",
+       f"aevalsrc='0.14*(sin(2*PI*130.8*t)+0.7*sin(2*PI*196*t)+0.5*sin(2*PI*261.6*t)*(1+0.2*sin(0.5*t)))':s={SR}:d=10",
+       "lowpass=f=1500,aecho=0.8:0.7:150|300:0.4|0.3,afade=t=in:d=1,afade=t=out:st=9:d=1")
     # soft pad: Am - F - C - G, 2 s each, 8 s loop
     chords = [(220.0, 261.63, 329.63), (174.61, 220.0, 261.63),
               (196.0, 261.63, 329.63), (196.0, 246.94, 293.66)]

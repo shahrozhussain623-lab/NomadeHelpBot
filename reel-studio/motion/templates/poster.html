@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Still graphic: profile picture, post, thumbnail or end card. Render to .png with render.js
+     (e.g. --w 1080 --h 1080 for a profile pic, 1280x720 for a YouTube thumbnail).
+     PARAMS: title, sub, urdu (true/false), symbol ("✦" or emoji/short text), c1, c2 (gradient), accent -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+  html,body{margin:0;overflow:hidden}
+  #bg{position:absolute;inset:0}
+  #w{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86%;text-align:center;color:#fff}
+  #sym{line-height:1}
+  #title{line-height:1.6;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+  #sub{opacity:.85;margin-top:.3em;font-family:Montserrat;font-weight:900;letter-spacing:.1em}
+</style></head><body><div id="bg"></div><div id="w"><div id="sym"></div><div id="title"></div><div id="sub"></div></div>
+<script>
+const P = Object.assign({title:"پہلے خود", sub:"", urdu:true, symbol:"✦", c1:"#0B2E2A", c2:"#123F3A", accent:"#F5D880", dur:0.1}, window.PARAMS);
+const m = Math.min(W, H);
+document.getElementById('bg').style.background = `radial-gradient(circle at 50% 40%, ${P.c2}, ${P.c1})`;
+const sym = document.getElementById('sym'), title = document.getElementById('title'), sub = document.getElementById('sub');
+sym.textContent = P.symbol; sym.style.fontSize = (m * 0.22) + 'px'; sym.style.color = P.accent;
+title.textContent = P.title; title.style.fontSize = (m * (P.urdu ? 0.13 : 0.12)) + 'px';
+title.style.fontFamily = P.urdu ? 'Nastaliq' : 'Montserrat'; title.style.fontWeight = P.urdu ? 700 : 900; title.style.direction = P.urdu ? 'rtl' : 'ltr';
+sub.textContent = P.sub; sub.style.fontSize = (m * 0.04) + 'px'; sub.style.color = P.accent;
+window.seek = () => {};
+</script></body></html>
