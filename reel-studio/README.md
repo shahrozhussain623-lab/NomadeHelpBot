@@ -38,6 +38,11 @@ Editing poori cloud mein hoti hai; laptop sirf files deta aur final reel leta ha
 | `projects/pehle-khud/` | Faceless Islamic page — sirf awaaz + animation, Urdu Nastaliq text, no music (drones + SFX) |
 Har project ki `README.md` (requirements) aur `style.md` (feedback se seekhi baatein) alag hain.
 
+## Laptop wala setup (Coding Simplified Space)
+Us chat ki saari zaroori baatein `reel-studio/SETUP_NOTES.md` mein hamesha ke liye save hain. Wahan
+ke tools ke cloud versions `reel-studio/install.sh` se lagte hain (HyperFrames, Remotion, rembg,
+yt-dlp, Whisper), sirf cloud mein.
+
 ## Files
 
 | File | Kaam |

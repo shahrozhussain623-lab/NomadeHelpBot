@@ -31,8 +31,9 @@ Input: numbered videos (`1.mp4`…) or, for voice-only projects, numbered voice 
 
 ## 0. Prepare the cloud container (only what is missing)
 ```bash
-bash reel-studio/check.sh   # health check of every tool and free source
-python3 -c "import faster_whisper" 2>/dev/null || pip install -q faster-whisper
+bash reel-studio/check.sh            # health check of every tool and free source
+bash reel-studio/install.sh whisper  # captions engine (cloud only)
+# only when needed: install.sh rembg (cut person out) | hyperframes | remotion | ytdlp
 [ -f reel-studio/assets/sfx/whoosh.wav ] || python3 reel-studio/pipeline/make_assets.py reel-studio/assets
 ```
 
@@ -88,6 +89,16 @@ line in the post description — tell the user).
 | `poster.html` → `.png` | profile pic, post, thumbnail, end card | title, sub, urdu, symbol, c1, c2, accent |
 New animation needed? Write a new template in `reel-studio/motion/templates/` with the same
 `window.seek(t)` contract (HTML/CSS/SVG/Three.js), render it, and commit the template for reuse.
+
+## Cue rules (from the user's setup guide — see `reel-studio/SETUP_NOTES.md`)
+- He says **"zoom"** / stresses a line → punch-in at that moment.
+- He **mentions a sound effect** → put that SFX there.
+- He **talks about an animation** → offer the **3 best options** (AskUserQuestion), render the pick.
+- Footage longer than ~2 min → show the plan as a timestamp table before rendering.
+- Every render is a new version `v1, v2 …`; report the list of edits with timestamps.
+- "learn from this / add it to the skill" → dated lesson in the project's `style.md`.
+Extra free tools: HyperFrames blocks (`~/.reel-tools/node_modules/.bin/hyperframes catalog/add/render`),
+Remotion, rembg (person cut-out for text-behind-person), yt-dlp (reference reels; YouTube blocks the cloud).
 
 ## 6. Plan `reel-studio/work/<TOPIC>/edit.json` (seconds on the assembled timeline)
 | Key | Rule |
