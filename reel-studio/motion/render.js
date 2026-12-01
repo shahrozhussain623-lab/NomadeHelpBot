@@ -2,7 +2,7 @@
 /*
  * HTML animation -> video (free; cloud Chromium + ffmpeg, nothing on the laptop).
  *
- *   node render.js <template.html> <out.mov|out.mp4> [--w 1080 --h 1920 --fps 30 --dur 3]
+ *   node render.js <template.html> <out.mov|out.mp4|out.png> [--w 1080 --h 1920 --fps 30 --dur 3]
  *                  [--params '{"text":"3 GALTIYAN","color":"#FFD400"}']
  *
  * .mov  -> transparent background (PNG codec, alpha) — overlay it on the reel as an animation.
@@ -28,8 +28,10 @@ function arg(name, def) {
     process.exit(1);
   }
   const W = +arg('w', 1080), H = +arg('h', 1920), FPS = +arg('fps', 30), DUR = +arg('dur', 3);
-  const params = JSON.parse(arg('params', '{}'));
+  const pf = arg('params-file', '');
+  const params = pf ? JSON.parse(require('fs').readFileSync(pf, 'utf8')) : JSON.parse(arg('params', '{}'));
   const alpha = out.toLowerCase().endsWith('.mov');
+  const still = /\.(png|jpg|jpeg)$/i.test(out);
 
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] });
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
@@ -38,6 +40,14 @@ function arg(name, def) {
   page.on('console', (m) => m.type() === 'error' && console.error('page console:', m.text()));
   await page.goto('file://' + path.resolve(tpl));
   await page.waitForFunction(() => typeof window.seek === 'function' && window.READY !== false, null, { timeout: 60000 });
+  await page.evaluate(() => document.fonts && document.fonts.ready);
+  if (still) {  // single image: profile pic, post, thumbnail
+    await page.evaluate((t) => window.seek(t), DUR);
+    await page.screenshot({ path: out, type: out.toLowerCase().endsWith('.png') ? 'png' : 'jpeg' });
+    await browser.close();
+    console.log(JSON.stringify({ out, w: W, h: H, still: true }));
+    return;
+  }
 
   const enc = alpha
     ? ['-c:v', 'png', '-pix_fmt', 'rgba']

@@ -5,6 +5,14 @@ description: One-prompt video editor for Instagram/Facebook Reels, YouTube Short
 
 # Edit Reel / Short / YouTube — one prompt, full edit
 
+## Projects (pick one first — every command gets `--project <name>`)
+| Project | When | Read first |
+|---|---|---|
+| `sheroz-aims` | Sheroz on camera (talking head), marketing topics like Targeting | `projects/sheroz-aims/README.md` + `style.md` |
+| `pehle-khud` | faceless Islamic / social-reform page, voice only + animations | `projects/pehle-khud/README.md` + `style.md` |
+If the prompt does not make the project clear, ask. After feedback, append a dated lesson to the
+project's `style.md` (never to another project's).
+
 Reply in simple Roman Urdu. Code: `reel-studio/`. The user has given standing permission to
 install **free/open-source** tools **in the cloud container** (never on the laptop). Paid
 connectors (Creative Claw, OpusClip, Meshy, HeyGen) only when the user asks by name.
@@ -19,7 +27,7 @@ Asset orientation: `portrait` for reel/short, `landscape` for youtube.
 
 ## Folder layout (Windows laptop `DESKTOP-VVSSR53`)
 `...\Raw Videos\<TOPIC>\` — only `<TOPIC>` changes. Shared Remote Control folder = **Raw Videos**.
-Input: numbered videos (`1.mp4`…) + numbered screenshots (`2.png`…). Output: `<TOPIC>\Final\<TOPIC>_<format>_final.mp4`.
+Input: numbered videos (`1.mp4`…) or, for voice-only projects, numbered voice files (`1.m4a`, `1.mp3`, `1.wav`…) + numbered screenshots (`2.png`…). Voice-only = dark canvas; cover the whole timeline with B-roll/animations. Output: `<TOPIC>\Final\<TOPIC>_<format>_final.mp4`.
 
 ## 0. Prepare the cloud container (only what is missing)
 ```bash
@@ -38,7 +46,7 @@ python3 -c "import faster_whisper" 2>/dev/null || pip install -q faster-whisper
 
 ## 2. Assemble
 ```bash
-python3 reel-studio/pipeline/reel.py assemble reel-studio/work/<TOPIC>/clips reel-studio/work/<TOPIC> --format <fmt>
+python3 reel-studio/pipeline/reel.py assemble reel-studio/work/<TOPIC>/clips reel-studio/work/<TOPIC> --format <fmt> --project <project>
 ```
 Exit 2 / `NO_CONTENT` → same "No videos available" message. Tell the user the order + seconds of pauses removed.
 
@@ -46,8 +54,12 @@ Exit 2 / `NO_CONTENT` → same "No videos available" message. Tell the user the 
 ```bash
 python3 reel-studio/pipeline/transcribe.py reel-studio/work/<TOPIC>/audio16k.wav reel-studio/work/<TOPIC>/words.json
 ```
-(`--model medium` for better accuracy.) Rewrite every word in **Roman Urdu** (English words stay
-English), keep timings, fix mis-hearings, mark 1–2 key words per sentence `"emphasis": true`.
+(`--model medium` for better accuracy.)
+**Repeats / false starts / wrong sentences:** find them in the words (same word twice, a sentence
+restarted, or what the user marked), write `remove.json` `[{"start","end","why"}]` and run
+`python3 reel-studio/pipeline/reel.py trim reel-studio/work/<TOPIC> remove.json`, then transcribe again.
+Roman projects: rewrite every word in **Roman Urdu** (English words stay
+English). `pehle-khud` (script urdu): write the words in **Urdu script** instead. Keep timings, fix mis-hearings, mark 1–2 key words per sentence `"emphasis": true`.
 
 ## 4. Get assets (all free) — `python3 reel-studio/pipeline/assets.py <kind> "<english keywords>" reel-studio/work/<TOPIC>/assets --n 2 --orientation <portrait|landscape>`
 | kind | Use | Sources (best first) |
@@ -70,6 +82,10 @@ line in the post description — tell the user).
 | `subscribe.html` | 2D Follow/Subscribe button + click | text, done, color, y |
 | `text3d.html` | 3D extruded flying text | text, color, bg |
 | `model3d.html` | 3D model turntable | model (file:// path from `assets.py model`), bg, spin, y |
+| `urdu_text.html` | 2D Urdu kinetic statement | text, highlight, color, y, urdu, bg |
+| `headline.html` | 2D "BREAKING" headline slams (add `thud` SFX per slam) | lines[], tag, every, urdu |
+| `verse.html` | Qur'an/hadith: Arabic + Urdu + reference (**verify the text**) | arabic, urdu, ref, bg |
+| `poster.html` → `.png` | profile pic, post, thumbnail, end card | title, sub, urdu, symbol, c1, c2, accent |
 New animation needed? Write a new template in `reel-studio/motion/templates/` with the same
 `window.seek(t)` contract (HTML/CSS/SVG/Three.js), render it, and commit the template for reuse.
 
@@ -82,12 +98,12 @@ New animation needed? Write a new template in `reel-studio/motion/templates/` wi
 | `overlays` | Screenshot `N` pops up over video `N` (range from `cuts.json`) for 2–4 s when it is talked about. |
 | `broll` | B-roll **videos** 1.5–3 s where something concrete is mentioned (reel: 2–4 per minute, youtube: every 20–40 s), never in the first 2 s. Animations from step 5 also go here (`.mov` keeps transparency). `{file,start,end,from?}` |
 | `sfx` | `assets/sfx/`: `riser` under hook, `whoosh` on clip boundaries + B-roll starts, `click` on screenshots/subscribe, `pop` on callouts, `ding` on counters/emphasis. gain −8 to −12 dB. |
-| `music` | Default ON: `reel-studio/assets/music/soft_pad.wav` at −22 dB, or a `music` asset. Never copyrighted songs. |
+| `music` | `pehle-khud`: **no music**, use `assets/music/drone_dark.wav` / `drone_warm.wav` at −18 dB. Otherwise default ON: `reel-studio/assets/music/soft_pad.wav` at −22 dB, or a `music` asset. Never copyrighted songs. |
 Shorts/Reels: end with `subscribe.html` (text "FOLLOW KAREIN"/"SUBSCRIBE KAREIN") in the last 2.5 s.
 
 ## 7. Render, check, preview, final
 ```bash
-python3 reel-studio/pipeline/reel.py render reel-studio/work/<TOPIC> reel-studio/work/<TOPIC>/edit.json reel-studio/work/<TOPIC>/out/<TOPIC>_<fmt>_final.mp4
+python3 reel-studio/pipeline/reel.py render reel-studio/work/<TOPIC> reel-studio/work/<TOPIC>/edit.json reel-studio/work/<TOPIC>/out/<TOPIC>_<fmt>_final.mp4 --project <project>
 ```
 Check 4–5 frames yourself (hook, zoom, screenshot, B-roll, animation), fix and re-render. Send
 with `SendUserFile` + a short summary (order, pauses removed, B-roll, animations, SFX, credits).

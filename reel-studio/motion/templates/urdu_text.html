@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- 2D: kinetic Urdu (or English) statement: words rise in one by one, key word highlighted.
+     PARAMS: text, highlight (a word from text), color, y (0-1), urdu (true/false), bg -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+  html,body{margin:0;overflow:hidden}
+  #t{position:absolute;left:50%;transform:translate(-50%,-50%);width:88%;text-align:center;color:#fff;
+     line-height:1.9;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+  span{display:inline-block;margin:0 .12em}
+</style></head><body><div id="t"></div>
+<script>
+const P = Object.assign({text:"ہم روز شکایت کرتے ہیں", highlight:"شکایت", color:"#FFD400", y:0.45, urdu:true, bg:"transparent", dur:3}, window.PARAMS);
+document.body.style.background = P.bg;
+const el = document.getElementById('t');
+el.style.top = (H * P.y) + 'px';
+el.style.fontFamily = P.urdu ? 'Nastaliq' : 'Montserrat'; el.style.fontWeight = P.urdu ? 700 : 900;
+el.style.direction = P.urdu ? 'rtl' : 'ltr';
+el.style.fontSize = (Math.min(W, H) * (P.urdu ? 0.075 : 0.09)) + 'px';
+const ws = P.text.split(' ').map(w => { const s = document.createElement('span'); s.textContent = w; if (w === P.highlight) s.style.color = P.color; el.appendChild(s); return s; });
+const clamp = x => Math.max(0, Math.min(1, x)), ease = x => 1 - Math.pow(1 - x, 3);
+window.seek = t => {
+  ws.forEach((s, i) => { const p = ease(clamp((t - i * 0.14) / 0.35)); s.style.opacity = p; s.style.transform = `translateY(${(1 - p) * 50}px)`; });
+  el.style.opacity = 1 - clamp((t - (P.dur - 0.3)) / 0.3);
+};
+window.seek(0);
+</script></body></html>

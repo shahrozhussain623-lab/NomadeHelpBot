@@ -1,0 +1,14 @@
+{
+  "enhance": {"video": false, "voice": true},
+  "voice_only_bg": "0x0B1418",
+  "silence": {"min_pause": 0.7},
+  "captions": {
+    "script": "urdu",
+    "look": "outline",
+    "size": 92,
+    "highlight_color": "&H0080D8F5",
+    "emphasis_color": "&H0080D8F5",
+    "max_words": 4,
+    "margin_v": 420
+  }
+}

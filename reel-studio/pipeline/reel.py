@@ -24,6 +24,9 @@ sys.path.insert(0, HERE)
 from captions import build_ass  # noqa: E402
 
 VIDEO_EXT = (".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi")
+AUDIO_EXT = (".mp3", ".wav", ".m4a", ".aac", ".ogg", ".opus", ".flac")  # voice-only projects
+FONTS = os.path.abspath(os.path.join(HERE, "..", "fonts"))
+PROJECTS = os.path.abspath(os.path.join(HERE, "..", "..", "projects"))
 FMT = "reel"
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp")
 W, H, FPS = 1080, 1920, 30  # changed by set_format()
@@ -56,9 +59,24 @@ def has_audio(path):
     return bool(r.stdout.strip())
 
 
-def load_style(path):
+def _merge(a, b):
+    out = dict(a)
+    for k, v in b.items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def load_style(path, project=None):
+    """Base style.json, then the project's style overrides (projects/<name>/style.json)."""
     with open(path or os.path.join(HERE, "..", "style.json")) as f:
-        return json.load(f)
+        style = json.load(f)
+    if project:
+        pf = os.path.join(PROJECTS, project, "style.json")
+        if not os.path.isfile(pf):
+            raise SystemExit(f"unknown project '{project}' (no {pf})")
+        with open(pf) as f:
+            style = _merge(style, json.load(f))
+    return style
 
 
 def _num(name):
@@ -105,7 +123,7 @@ def speech_segments(path, total, cfg):
 
 def assemble(clips_dir, work, style):
     os.makedirs(work, exist_ok=True)
-    clips = numbered_files(clips_dir, VIDEO_EXT)
+    clips = numbered_files(clips_dir, VIDEO_EXT + AUDIO_EXT)
     shots = numbered_files(clips_dir, IMAGE_EXT)
     if not clips:
         print(json.dumps({"status": "NO_CONTENT", "folder": clips_dir,
@@ -122,7 +140,13 @@ def assemble(clips_dir, work, style):
               f"crop={W}:{H},setsar=1,fps={FPS},format=yuv420p")
         out = os.path.join(work, f"part_{i:03d}.mp4")
         cmd = ["ffmpeg", "-y", "-hide_banner", "-i", clip]
-        if has_audio(clip):
+        if clip.lower().endswith(AUDIO_EXT):  # voice only: dark canvas, B-roll covers it later
+            bg = style.get("voice_only_bg", "0x101418")
+            af = f"aselect='{sel}',asetpts=N/SR/TB,aresample=48000"
+            cmd = ["ffmpeg", "-y", "-hide_banner", "-i", clip, "-f", "lavfi",
+                   "-i", f"color=c={bg}:s={W}x{H}:r={FPS}", "-map", "1:v", "-map", "0:a",
+                   "-af", af, "-shortest", "-pix_fmt", "yuv420p"]
+        elif has_audio(clip):
             af = f"aselect='{sel}',asetpts=N/SR/TB,aresample=48000"
             cmd += ["-vf", vf, "-af", af]
         else:  # silent clip: add a silent track so concat works
@@ -220,8 +244,30 @@ def render(work, edit_path, out, style):
 
     # captions + titles (ASS, animated word highlight)
     ass = os.path.join(work, "captions.ass")
-    build_ass(edit.get("captions", []), edit.get("titles", []), cap, ass)
-    fc.append(f"[{last}]ass='{ass}'[vout]")
+    words = edit.get("captions", [])
+    if cap.get("script") == "urdu" and words:
+        # Urdu captions: rendered by Chromium (correct right-to-left shaping), overlaid with alpha
+        pj, mov = os.path.join(work, "urdu_caps.json"), os.path.join(work, "urdu_caps.mov")
+
+        def ass_rgb(c):  # "&H00BBGGRR" -> "#RRGGBB"
+            h = c[-6:]
+            return f"#{h[4:6]}{h[2:4]}{h[0:2]}"
+        with open(pj, "w", encoding="utf-8") as f:
+            json.dump({"words": words, "max_words": cap["max_words"], "max_gap": cap["max_gap"],
+                       "size": cap["size"], "color": ass_rgb(cap["color"]),
+                       "highlight": ass_rgb(cap["highlight_color"]),
+                       "emphasis": ass_rgb(cap["emphasis_color"]), "bottom": cap["margin_v"]},
+                      f, ensure_ascii=False)
+        run(["node", os.path.join(HERE, "..", "motion", "render.js"),
+             os.path.join(HERE, "..", "motion", "templates", "captions_urdu.html"), mov,
+             "--w", str(W), "--h", str(H), "--fps", str(FPS), "--dur", f"{total:.3f}",
+             "--params-file", pj])
+        inputs += ["-i", mov]
+        fc.append(f"[{last}][{n}:v]overlay=0:0:eof_action=pass[vcap]")
+        last, n = "vcap", n + 1
+        words = []
+    build_ass(words, edit.get("titles", []), cap, ass)
+    fc.append(f"[{last}]ass='{ass}':fontsdir='{FONTS}'[vout]")
 
     # audio: voice + SFX + music
     clean = ("highpass=f=80,afftdn=nf=-25,deesser,"
@@ -256,6 +302,47 @@ def render(work, edit_path, out, style):
     print(json.dumps({"final": out, "duration": round(duration(out), 2)}))
 
 
+def trim(work, remove_json):
+    """Cut repeated words / wrong sentences out of assembled.mp4 (then re-transcribe).
+
+    remove.json: [{"start": 8.1, "end": 8.6, "why": "repeated word"}, ...] in assembled time.
+    """
+    with open(remove_json) as f:
+        rm = sorted((r["start"], r["end"]) for r in json.load(f))
+    base = os.path.join(work, "assembled.mp4")
+    total = duration(base)
+    keep, cur = [], 0.0
+    for a, b in rm:
+        if a - cur > 0.04:
+            keep.append((cur, a))
+        cur = max(cur, b)
+    if total - cur > 0.04:
+        keep.append((cur, total))
+    sel = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in keep)
+    tmp = os.path.join(work, "assembled_trim.mp4")
+    run(["ffmpeg", "-y", "-hide_banner", "-i", base,
+         "-vf", f"select='{sel}',setpts=N/FRAME_RATE/TB",
+         "-af", f"aselect='{sel}',asetpts=N/SR/TB", "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", "18", "-c:a", "aac", "-ar", "48000", tmp])
+    os.replace(tmp, base)
+    run(["ffmpeg", "-y", "-hide_banner", "-i", base, "-vn", "-ac", "1", "-ar", "16000",
+         os.path.join(work, "audio16k.wav")])
+    # shift clip boundaries in cuts.json
+    cj = os.path.join(work, "cuts.json")
+    with open(cj) as f:
+        cuts = json.load(f)
+
+    def shift(t):
+        return round(t - sum(max(0.0, min(b, t) - a) for a, b in rm), 3)
+    for c in cuts["clips"]:
+        c["start"], c["end"] = shift(c["start"]), shift(c["end"])
+    cuts["duration"] = round(duration(base), 3)
+    with open(cj, "w") as f:
+        json.dump(cuts, f, indent=2)
+    print(json.dumps({"trimmed": base, "removed_sec": round(total - cuts["duration"], 2),
+                      "duration": cuts["duration"]}))
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -265,13 +352,21 @@ def main():
     a.add_argument("--style")
     a.add_argument("--format", choices=list(FORMATS), default="reel",
                    help="reel/short = 1080x1920, youtube = 1920x1080")
+    a.add_argument("--project", help="projects/<name> (style + defaults)")
+    tr = sub.add_parser("trim")
+    tr.add_argument("work_dir")
+    tr.add_argument("remove_json")
     r = sub.add_parser("render")
     r.add_argument("work_dir")
     r.add_argument("edit_json")
     r.add_argument("out")
     r.add_argument("--style")
+    r.add_argument("--project", help="projects/<name> (style + defaults)")
     args = p.parse_args()
-    style = load_style(args.style)
+    if args.cmd == "trim":
+        trim(args.work_dir, args.remove_json)
+        return
+    style = load_style(args.style, args.project)
     if args.cmd == "assemble":
         global FMT
         FMT = args.format

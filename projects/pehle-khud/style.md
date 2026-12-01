@@ -1,0 +1,8 @@
+# Learned style — pehle-khud
+
+Add short, dated lessons from the user's feedback here (newest last). Read before every edit.
+
+- 2026-12-01: Name chosen: Pehle Khud (پہلے خود); profile pic #3 (star) chosen.
+- 2026-12-01: No music — drones + SFX only. Urdu Nastaliq text. Pakistani B-roll; drop Indian newspaper/branding.
+- 2026-12-01: HDR stock clips look washed out → always convert to SDR.
+- 2026-12-01: Intro reel draft 1 (53 s) waits for his voice recording; re-time every scene to the voice.

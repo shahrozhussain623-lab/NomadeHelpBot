@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- 2D: newspaper "BREAKING" headlines slamming in one after another (Urdu or English).
+     PARAMS: lines ["حکومت چور ہے", ...], tag ("BREAKING"), every (sec between slams), urdu (true/false)
+     Add a thud SFX at 0.15 + i*every. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+  html,body{margin:0;background:transparent;overflow:hidden}
+  .card{position:absolute;left:50%;width:82%;background:#f4efe4;color:#111;border-radius:6px;
+        box-shadow:0 20px 60px rgba(0,0,0,.55);padding:.35em .5em .45em;text-align:center}
+  .tag{display:inline-block;background:#d0021b;color:#fff;font:900 .42em Montserrat,sans-serif;
+       padding:.15em .5em;letter-spacing:.08em;margin-bottom:.15em}
+  .txt{font-weight:700;line-height:1.5}
+</style></head><body><div id="root"></div>
+<script>
+const P = Object.assign({lines:["حکومت چور ہے","پولیس کرپٹ ہے","نظام خراب ہے"], tag:"BREAKING", every:1.6, urdu:true, dur:6}, window.PARAMS);
+const root = document.getElementById('root'), fs = Math.round(Math.min(W, H) * 0.085);
+const cards = P.lines.map((l, i) => {
+  const c = document.createElement('div'); c.className = 'card'; c.style.fontSize = fs + 'px';
+  c.innerHTML = `<div class="tag">${P.tag}</div><div class="txt" style="font-family:${P.urdu ? 'Nastaliq' : 'Montserrat'};direction:${P.urdu ? 'rtl' : 'ltr'}"></div>`;
+  c.querySelector('.txt').textContent = l;
+  c.style.top = (H * (0.22 + i * 0.2)) + 'px';
+  root.appendChild(c); return c;
+});
+const clamp = x => Math.max(0, Math.min(1, x));
+window.seek = t => cards.forEach((c, i) => {
+  const t0 = 0.1 + i * P.every, p = clamp((t - t0) / 0.18);
+  const shake = t > t0 + 0.18 && t < t0 + 0.4 ? Math.sin(t * 90) * 6 : 0;
+  const out = clamp((t - (P.dur - 0.3)) / 0.3);
+  c.style.opacity = p * (1 - out);
+  c.style.transform = `translate(calc(-50% + ${shake}px), -50%) scale(${2.2 - 1.2 * p}) rotate(${(i % 2 ? 2 : -2) * p}deg)`;
+});
+window.seek(0);
+</script></body></html>

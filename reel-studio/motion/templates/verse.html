@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- 2D: Qur'an verse / hadith card: Arabic calligraphy fading in word by word, then the Urdu
+     translation and the reference. PARAMS: arabic, urdu, ref ("الرعد ١٣:١١"), bg ("transparent"|css) -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+  html,body{margin:0;overflow:hidden}
+  #w{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86%;text-align:center;color:#fff;
+     text-shadow:0 4px 24px rgba(0,0,0,.7)}
+  #ar{font-family:Amiri,serif;font-weight:700;color:#F5D880;direction:rtl;line-height:1.9}
+  #ur{font-family:Nastaliq,serif;direction:rtl;line-height:2.1;margin-top:.4em}
+  #ref{font-family:Nastaliq,serif;opacity:.75;margin-top:.3em}
+  #line{height:3px;margin:.3em auto;background:linear-gradient(90deg,transparent,#F5D880,transparent)}
+</style></head><body><div id="w"><div id="ar"></div><div id="line"></div><div id="ur"></div><div id="ref"></div></div>
+<script>
+const P = Object.assign({arabic:"إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ",
+  urdu:"اللہ کسی قوم کی حالت نہیں بدلتا جب تک وہ خود اپنے آپ کو نہ بدلے", ref:"سورۃ الرعد ١٣:١١", bg:"transparent", dur:6}, window.PARAMS);
+document.body.style.background = P.bg;
+const m = Math.min(W, H);
+const ar = document.getElementById('ar'), ur = document.getElementById('ur'), ref = document.getElementById('ref'), line = document.getElementById('line');
+ar.style.fontSize = (m * 0.085) + 'px'; ur.style.fontSize = (m * 0.05) + 'px'; ref.style.fontSize = (m * 0.034) + 'px';
+const words = P.arabic.split(' ').map(w => { const s = document.createElement('span'); s.textContent = w + ' '; ar.appendChild(s); return s; });
+ur.textContent = P.urdu; ref.textContent = P.ref;
+const clamp = x => Math.max(0, Math.min(1, x));
+window.seek = t => {
+  const span = Math.min(2.2, P.dur * 0.4);
+  words.forEach((s, i) => { const p = clamp((t - 0.2 - i * span / words.length) / 0.4); s.style.opacity = p; s.style.filter = `blur(${(1 - p) * 6}px)`; });
+  line.style.width = (clamp((t - span) / 0.6) * 70) + '%';
+  ur.style.opacity = clamp((t - span - 0.3) / 0.6); ref.style.opacity = 0.75 * clamp((t - span - 0.8) / 0.6);
+  document.getElementById('w').style.opacity = 1 - clamp((t - (P.dur - 0.4)) / 0.4);
+};
+window.seek(0);
+</script></body></html>

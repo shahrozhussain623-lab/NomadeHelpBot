@@ -10,7 +10,7 @@
     "default_scale": 1.12
   },
   "captions": {
-    "font": "Inter ExtraBold",
+    "font": "Montserrat Black",
     "size": 78,
     "title_size": 96,
     "color": "&H00FFFFFF",
@@ -22,7 +22,14 @@
     "title_margin_v": 260,
     "max_words": 3,
     "max_gap": 0.6,
-    "uppercase": true
+    "uppercase": true,
+    "emphasis_font": "",
+    "look": "outline",
+    "script": "roman",
+    "urdu_font": "Noto Nastaliq Urdu",
+    "arabic_font": "Amiri",
+    "box_color": "&H33000000",
+    "box_padding": 14
   },
   "format_overrides": {
     "youtube": {
@@ -35,7 +42,7 @@
   },
   "enhance": {
     "voice": true,
-    "video": true,
+    "video": false,
     "contrast": 1.05,
     "saturation": 1.12,
     "brightness": 0.01,
