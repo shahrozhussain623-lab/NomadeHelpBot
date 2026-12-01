@@ -23,6 +23,7 @@ Input: numbered videos (`1.mp4`…) + numbered screenshots (`2.png`…). Output:
 
 ## 0. Prepare the cloud container (only what is missing)
 ```bash
+bash reel-studio/check.sh   # health check of every tool and free source
 python3 -c "import faster_whisper" 2>/dev/null || pip install -q faster-whisper
 [ -f reel-studio/assets/sfx/whoosh.wav ] || python3 reel-studio/pipeline/make_assets.py reel-studio/assets
 ```
@@ -51,7 +52,7 @@ English), keep timings, fix mis-hearings, mark 1–2 key words per sentence `"em
 ## 4. Get assets (all free) — `python3 reel-studio/pipeline/assets.py <kind> "<english keywords>" reel-studio/work/<TOPIC>/assets --n 2 --orientation <portrait|landscape>`
 | kind | Use | Sources (best first) |
 |---|---|---|
-| `video` | **B-roll videos (default B-roll)** | Pexels Videos → Pixabay (if key) → Wikimedia Commons |
+| `video` | **B-roll videos (default B-roll)** | Pixabay (key in env) → Pexels (if a key works) → Wikimedia Commons |
 | `space-video` | space/science topics | NASA (public domain) |
 | `image` | only if no good video exists | Pexels → Openverse |
 | `sfx` | extra SFX beyond the built-in pack | Freesound CC0 (if key) → Openverse audio |
