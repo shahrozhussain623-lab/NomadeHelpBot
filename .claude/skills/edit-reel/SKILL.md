@@ -122,6 +122,18 @@ Apply changes and re-render until the user says **final**, then copy to
 `Raw Videos\<TOPIC>\Final\` on the laptop and confirm the path.
 YouTube long video: also suggest title, description (with credits) and chapters from the words.
 
+## Auto-save (the user never clicks links for this)
+After every piece of feedback or style choice, and whenever the user uploads a reference:
+1. Lesson → append a dated line to `projects/<project>/style.md`; if it changes a setting, also
+   update `projects/<project>/style.json`.
+2. Reference → save into `projects/<project>/references/` (images, short clips < 20 MB; for a long
+   video save 4–6 key frames + a note of what to copy: captions, colours, pacing, transitions).
+   Add one line about it to `projects/<project>/references/README.md`.
+3. Commit, push the session branch, open a PR, mark it ready and squash-merge it yourself
+   (`.claude/settings.json` allows this). If the merge is refused, keep collecting changes on the
+   same PR and mention it once, at the very end of the job — never after every change.
+Keep each project's lessons and references in its own folder only.
+
 ## Rules
 - Nothing downloaded or installed on the laptop; only the final mp4 is written back.
 - Never commit videos (`reel-studio/work/` is git-ignored). Commit new reusable templates.
