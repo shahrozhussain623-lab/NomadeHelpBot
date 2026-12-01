@@ -1,0 +1,27 @@
+{
+  "silence": {
+    "enabled": true,
+    "noise_db": -35,
+    "min_pause": 0.45,
+    "pad": 0.08
+  },
+  "zoom": {
+    "ramp_sec": 0.2,
+    "default_scale": 1.12
+  },
+  "captions": {
+    "font": "Inter ExtraBold",
+    "size": 78,
+    "title_size": 96,
+    "color": "&H00FFFFFF",
+    "highlight_color": "&H0000E5FF",
+    "emphasis_color": "&H0050FF50",
+    "outline_color": "&H00000000",
+    "outline": 5,
+    "margin_v": 560,
+    "title_margin_v": 260,
+    "max_words": 3,
+    "max_gap": 0.6,
+    "uppercase": true
+  }
+}
