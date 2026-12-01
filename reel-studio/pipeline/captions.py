@@ -32,7 +32,8 @@ def build_ass(words, titles, cfg, path):
     font, size = cfg["font"], cfg["size"]
     base, hi, outline = cfg["color"], cfg["highlight_color"], cfg["outline_color"]
     lines = [
-        "[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920",
+        "[Script Info]", "ScriptType: v4.00+",
+        f"PlayResX: {cfg.get('play_w', 1080)}", f"PlayResY: {cfg.get('play_h', 1920)}",
         "WrapStyle: 0", "ScaledBorderAndShadow: yes", "",
         "[V4+ Styles]",
         "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, "

@@ -23,5 +23,14 @@
     "max_words": 3,
     "max_gap": 0.6,
     "uppercase": true
+  },
+  "format_overrides": {
+    "youtube": {
+      "size": 64,
+      "title_size": 84,
+      "margin_v": 90,
+      "title_margin_v": 80,
+      "max_words": 5
+    }
   }
 }

@@ -24,8 +24,15 @@ sys.path.insert(0, HERE)
 from captions import build_ass  # noqa: E402
 
 VIDEO_EXT = (".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi")
+FMT = "reel"
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp")
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = 1080, 1920, 30  # changed by set_format()
+FORMATS = {"reel": (1080, 1920), "short": (1080, 1920), "youtube": (1920, 1080)}
+
+
+def set_format(name):
+    global W, H
+    W, H = FORMATS[name]
 
 
 def run(cmd):
@@ -139,7 +146,7 @@ def assemble(clips_dir, work, style):
     run(["ffmpeg", "-y", "-hide_banner", "-i", os.path.join(work, "assembled.mp4"),
          "-vn", "-ac", "1", "-ar", "16000", os.path.join(work, "audio16k.wav")])
     with open(os.path.join(work, "cuts.json"), "w") as f:
-        json.dump({"duration": round(t, 3), "clips": cuts,
+        json.dump({"duration": round(t, 3), "format": FMT, "clips": cuts,
                    "screenshots": [{"file": os.path.abspath(x),
                                     "number": _num(os.path.basename(x))} for x in shots]},
                   f, indent=2)
@@ -160,6 +167,11 @@ def zoom_expr(zooms, ramp):
 def render(work, edit_path, out, style):
     with open(edit_path) as f:
         edit = json.load(f)
+    with open(os.path.join(work, "cuts.json")) as f:
+        fmt = json.load(f).get("format", "reel")
+    set_format(fmt)
+    cap = {**style["captions"], **style.get("format_overrides", {}).get(fmt, {}),
+           "play_w": W, "play_h": H}
     base = os.path.join(work, "assembled.mp4")
     total = duration(base)
     inputs = ["-i", base]
@@ -191,19 +203,20 @@ def render(work, edit_path, out, style):
     for i, o in enumerate(edit.get("overlays", [])):
         a, e = o["start"], o["end"]
         inputs += ["-loop", "1", "-t", f"{e - a:.3f}", "-i", o["file"]]
-        mw, mh = o.get("max_w", 940), o.get("max_h", 1000)
+        mw = o.get("max_w", int(W * 0.87))
+        mh = o.get("max_h", int(H * 0.52) if H > W else int(H * 0.72))
         fc.append(f"[{n}:v]scale={mw}:{mh}:force_original_aspect_ratio=decrease,"
                   f"pad=iw+16:ih+16:8:8:white,fps={FPS},format=yuva420p,"
                   f"fade=t=in:st=0:d=0.18:alpha=1,"
                   f"fade=t=out:st={max(0, e - a - 0.18):.3f}:d=0.18:alpha=1,"
                   f"setpts=PTS-STARTPTS+{a}/TB[o{i}]")
-        fc.append(f"[{last}][o{i}]overlay=x=(W-w)/2:y={o.get('y', 180)}:eof_action=pass:"
+        fc.append(f"[{last}][o{i}]overlay=x=(W-w)/2:y={o.get('y', int(H * 0.094) if H > W else int(H * 0.08))}:eof_action=pass:"
                   f"enable='between(t,{a},{e})'[vo{i}]")
         last, n = f"vo{i}", n + 1
 
     # captions + titles (ASS, animated word highlight)
     ass = os.path.join(work, "captions.ass")
-    build_ass(edit.get("captions", []), edit.get("titles", []), style["captions"], ass)
+    build_ass(edit.get("captions", []), edit.get("titles", []), cap, ass)
     fc.append(f"[{last}]ass='{ass}'[vout]")
 
     # audio: voice + SFX + music
@@ -243,6 +256,8 @@ def main():
     a.add_argument("clips_dir")
     a.add_argument("work_dir")
     a.add_argument("--style")
+    a.add_argument("--format", choices=list(FORMATS), default="reel",
+                   help="reel/short = 1080x1920, youtube = 1920x1080")
     r = sub.add_parser("render")
     r.add_argument("work_dir")
     r.add_argument("edit_json")
@@ -251,6 +266,9 @@ def main():
     args = p.parse_args()
     style = load_style(args.style)
     if args.cmd == "assemble":
+        global FMT
+        FMT = args.format
+        set_format(FMT)
         assemble(args.clips_dir, args.work_dir, style)
     else:
         render(args.work_dir, args.edit_json, args.out, style)

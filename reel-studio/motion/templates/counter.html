@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- 2D: number counting up with a label (stats: "10,000 followers", "Rs 5 lakh").
+     PARAMS: from, to, prefix, suffix, label, color, y -->
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;background:transparent;overflow:hidden;font-family:"Inter",sans-serif}
+  #w{position:absolute;left:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;
+     text-shadow:0 6px 24px rgba(0,0,0,.55)}
+  #n{font-weight:900;line-height:1}
+  #l{font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:.2em}
+  #bar{height:.12em;border-radius:1em;margin:.25em auto 0;background:var(--c)}
+</style></head><body>
+<div id="w"><div id="n"></div><div id="bar"></div><div id="l"></div></div>
+<script>
+const P = Object.assign({from:0, to:10000, prefix:"", suffix:"+", label:"", color:"#00E5FF", y:0.32, dur:3}, window.PARAMS);
+const w = document.getElementById('w'), n = document.getElementById('n'), bar = document.getElementById('bar');
+document.getElementById('l').textContent = P.label;
+w.style.top = (H * P.y) + 'px';
+n.style.fontSize = Math.round(Math.min(W, H) * 0.17) + 'px';
+document.getElementById('l').style.fontSize = Math.round(Math.min(W, H) * 0.05) + 'px';
+bar.style.setProperty('--c', P.color); n.style.color = P.color;
+const ease = x => 1 - Math.pow(1 - x, 3), clamp = x => Math.max(0, Math.min(1, x));
+window.seek = t => {
+  const p = ease(clamp((t - 0.15) / 1.4));
+  n.textContent = P.prefix + Math.round(P.from + (P.to - P.from) * p).toLocaleString('en-US') + (p > 0.99 ? P.suffix : '');
+  bar.style.width = (p * 100) + '%';
+  const o = clamp(t / 0.2) * (1 - clamp((t - (P.dur - 0.3)) / 0.3));
+  w.style.opacity = o;
+  w.style.transform = `translate(-50%,-50%) translateY(${(1 - clamp(t / 0.3)) * 40}px)`;
+};
+window.seek(0);
+</script></body></html>

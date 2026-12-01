@@ -2,7 +2,7 @@
 
 Aap sirf ek prompt dete hain, jaise:
 
-> "**Targeting** ki videos edit kar do."
+> "**Targeting** ki videos edit kar do." — ya "Targeting ki **short** bana do" / "Targeting ki **YouTube video** bana do"
 
 Aur system khud:
 
@@ -23,8 +23,10 @@ Laptop (sirf Claude Desktop app, Remote Control ON, folder: Raw Videos)
 Claude Code cloud session (yeh GitHub repo: code + skill + style)
    ├── ffmpeg                → cutting, zoom, captions, mixing (free)
    ├── faster-whisper        → awaaz se text, word timing (free, open-source)
-   ├── make_assets.py        → apne SFX + music (free, copyright-free)
-   └── broll.py              → Openverse CC images (free) / Pexels (free key, optional)
+   ├── make_assets.py        → apna SFX pack + music (free, copyright-free)
+   ├── assets.py             → B-roll VIDEOS (Pexels, Pixabay, Wikimedia, NASA), SFX (Freesound/Openverse),
+   │                           music (Openverse/Jamendo), 3D models (Poly Haven) — sab free
+   └── motion/render.js      → 2D/3D animations (HTML + Three.js, cloud Chromium) → video
 ```
 
 Editing poori cloud mein hoti hai; laptop sirf files deta aur final reel leta hai.
@@ -38,7 +40,9 @@ Editing poori cloud mein hoti hai; laptop sirf files deta aur final reel leta ha
 | `reel-studio/pipeline/captions.py` | Roman Urdu animated captions (ASS) |
 | `reel-studio/pipeline/transcribe.py` | faster-whisper word timings |
 | `reel-studio/pipeline/make_assets.py` | Free SFX pack + soft music |
-| `reel-studio/pipeline/broll.py` | Free B-roll (Openverse / Pexels) |
+| `reel-studio/pipeline/assets.py` | Free B-roll videos, images, SFX, music, 3D models |
+| `reel-studio/motion/render.js` | Animation template → video (transparent .mov ya .mp4) |
+| `reel-studio/motion/templates/` | 2D: callout, counter, subscribe · 3D: text3d, model3d |
 | `reel-studio/style.json` | Look badlo: font, caption colour/size, pause threshold, zoom |
 | `reel-studio/work/` | Temporary kaam (git mein nahi jaata) |
 

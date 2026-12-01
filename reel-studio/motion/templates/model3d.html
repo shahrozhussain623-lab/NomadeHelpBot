@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- 3D: a glTF model (e.g. from `assets.py model "chair"`, Poly Haven CC0) spinning on a turntable.
+     PARAMS: model (path to .gltf/.glb, relative to this page or absolute file://), bg, spin (turns), y -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+window.READY = false;
+const P = Object.assign({model:"", bg:"transparent", spin:0.5, y:0.4, size:0.5, dur:3}, window.PARAMS);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+if (P.bg !== 'transparent') renderer.setClearColor(P.bg, 1); else renderer.setClearColor(0, 0);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(35, W / H, 0.01, 100);
+const gltf = await new GLTFLoader().loadAsync(P.model);
+const obj = gltf.scene;
+const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+obj.position.sub(c);
+const pivot = new THREE.Group(); pivot.add(obj); scene.add(pivot);
+const r = Math.max(size.x, size.y, size.z);
+const dist = r / (2 * Math.tan(THREE.MathUtils.degToRad(35) / 2)) / P.size * (W < H ? 1.2 : 1);
+cam.position.set(0, r * 0.25, dist); cam.lookAt(0, 0, 0);
+cam.setViewOffset(W, H, 0, (P.y - 0.5) * -H, W, H);
+const clamp = x => Math.max(0, Math.min(1, x)), back = t => { const k = 1.7; return 1 + (k + 1) * Math.pow(t - 1, 3) + k * Math.pow(t - 1, 2); };
+window.seek = t => {
+  const s = back(clamp(t / 0.5)) * (1 - clamp((t - (P.dur - 0.3)) / 0.3));
+  pivot.scale.setScalar(Math.max(0.0001, s));
+  pivot.rotation.y = (t / P.dur) * P.spin * Math.PI * 2;
+  renderer.render(scene, cam);
+};
+window.seek(0);
+window.READY = true;
+</script></body></html>

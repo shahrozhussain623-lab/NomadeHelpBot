@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- 3D: extruded 3D text that flies in and turns (Three.js, free). PARAMS: text, color, bg ("transparent" or css colour) -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+window.READY = false;
+const P = Object.assign({text:"3D TEXT", color:"#FFD400", bg:"transparent", dur:3}, window.PARAMS);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+if (P.bg !== 'transparent') renderer.setClearColor(P.bg, 1); else renderer.setClearColor(0x000000, 0);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
+cam.position.set(0, 0, W < H ? 14 : 9);
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 6, 8); scene.add(key);
+const rim = new THREE.DirectionalLight(0x88ccff, 1.0); rim.position.set(-6, -2, -4); scene.add(rim);
+const font = await new FontLoader().loadAsync('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json');
+const geo = new TextGeometry(P.text, { font, size: 1, height: 0.35, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.04, bevelSegments: 4, curveSegments: 8 });
+geo.center();
+const mesh = new THREE.Mesh(geo, [
+  new THREE.MeshStandardMaterial({ color: P.color, metalness: 0.35, roughness: 0.3 }),
+  new THREE.MeshStandardMaterial({ color: new THREE.Color(P.color).multiplyScalar(0.55), metalness: 0.4, roughness: 0.4 })]);
+geo.computeBoundingBox();
+const width = geo.boundingBox.max.x - geo.boundingBox.min.x;
+const visW = 2 * cam.position.z * Math.tan(THREE.MathUtils.degToRad(20)) * (W / H);
+const fit = (visW * 0.78) / width; mesh.scale.setScalar(Math.min(1.6, fit));
+scene.add(mesh);
+const clamp = x => Math.max(0, Math.min(1, x)), ease = x => 1 - Math.pow(1 - x, 3);
+window.seek = t => {
+  const p = ease(clamp(t / 0.8)), out = clamp((t - (P.dur - 0.35)) / 0.35);
+  mesh.position.z = -12 * (1 - p) - 6 * out;
+  mesh.rotation.y = (1 - p) * -1.4 + Math.sin(t * 1.4) * 0.25;
+  mesh.rotation.x = Math.sin(t * 1.1) * 0.08;
+  mesh.visible = out < 0.98;
+  renderer.render(scene, cam);
+};
+window.seek(0);
+window.READY = true;
+</script></body></html>
