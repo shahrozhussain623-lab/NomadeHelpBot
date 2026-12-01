@@ -125,6 +125,9 @@ YouTube long video: also suggest title, description (with credits) and chapters 
 ## Facts → proof from the internet (both projects)
 Whenever the speaker states a fact, number, date, news item, quote or study:
 1. Search the **whole web** yourself (WebSearch / WebFetch) — the user never has to find links.
+   Any kind of website counts: social media, news, blogs, forums, gaming sites, wikis, company,
+   government, research, video pages — whatever the fact's real source is. This is your job, not
+   the user's: every spoken fact gets checked and, when it is true, gets a proof clip.
    Use the place the fact actually comes from: the person's own post on **X/Twitter, Facebook,
    Instagram, TikTok, LinkedIn or Reddit** (e.g. "the PM said this on X" → find that exact post),
    official / government sites, reputable news, company pages, Wikipedia for general facts; for
