@@ -124,9 +124,12 @@ YouTube long video: also suggest title, description (with credits) and chapters 
 
 ## Facts → proof from the internet (both projects)
 Whenever the speaker states a fact, number, date, news item, quote or study:
-1. Search the web (WebSearch / WebFetch) and find a **reliable** page that states it: official
-   sites, reputable news, Wikipedia for general facts; for Qur'an/hadith use a recognised source
-   (e.g. quran.com, sunnah.com) and quote the exact wording.
+1. Search the **whole web** yourself (WebSearch / WebFetch) — the user never has to find links.
+   Use the place the fact actually comes from: the person's own post on **X/Twitter, Facebook,
+   Instagram, TikTok, LinkedIn or Reddit** (e.g. "the PM said this on X" → find that exact post),
+   official / government sites, reputable news, company pages, Wikipedia for general facts; for
+   Qur'an/hadith a recognised source (quran.com, sunnah.com) with the exact wording.
+   Social post links are opened through each platform's official public embed page (no login).
 2. If the fact is **wrong, outdated or unverifiable**, tell the user plainly before rendering
    (brutally honest — no "yes sir") and suggest the corrected line.
 3. Make the proof clip in the cloud:
@@ -135,8 +138,10 @@ Whenever the speaker states a fact, number, date, news item, quote or study:
    `proof_zoom.png` (close-up of the highlighted line), `proof.json` (url, title, time).
 4. Use `proof.mp4` as a 2–4 s `broll` at the moment the fact is said, or `proof_zoom.png` as an
    `overlays` pop-up (with `click` SFX). Put the source (site + page title) in the post description.
-5. If the page blocks automated browsers or the text is not found (`"found": false`), try another
-   reliable source; never fake a screenshot.
+5. Exit code 3 / `"found": false` (page blocked, robot check, login wall, or text not there): use
+   another reliable source. Never bypass a robot check or login, never fake or edit a screenshot,
+   and never put words in someone's mouth — if the post cannot be found, tell the user.
+   Google's own results page blocks cloud browsers, so prove facts with the source page itself.
 
 ## Auto-save (the user never clicks links for this)
 After every piece of feedback or style choice, and whenever the user uploads a reference:
