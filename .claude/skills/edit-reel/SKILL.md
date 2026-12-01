@@ -122,6 +122,22 @@ Apply changes and re-render until the user says **final**, then copy to
 `Raw Videos\<TOPIC>\Final\` on the laptop and confirm the path.
 YouTube long video: also suggest title, description (with credits) and chapters from the words.
 
+## Facts → proof from the internet (both projects)
+Whenever the speaker states a fact, number, date, news item, quote or study:
+1. Search the web (WebSearch / WebFetch) and find a **reliable** page that states it: official
+   sites, reputable news, Wikipedia for general facts; for Qur'an/hadith use a recognised source
+   (e.g. quran.com, sunnah.com) and quote the exact wording.
+2. If the fact is **wrong, outdated or unverifiable**, tell the user plainly before rendering
+   (brutally honest — no "yes sir") and suggest the corrected line.
+3. Make the proof clip in the cloud:
+   `node reel-studio/research/factproof.js "<url>" "<exact sentence on the page>" reel-studio/work/<TOPIC>/proof/<n> --w <W> --h <H>`
+   → `proof.mp4` (page opens, scrolls, marker draws in, red box, slow zoom), `proof.png`,
+   `proof_zoom.png` (close-up of the highlighted line), `proof.json` (url, title, time).
+4. Use `proof.mp4` as a 2–4 s `broll` at the moment the fact is said, or `proof_zoom.png` as an
+   `overlays` pop-up (with `click` SFX). Put the source (site + page title) in the post description.
+5. If the page blocks automated browsers or the text is not found (`"found": false`), try another
+   reliable source; never fake a screenshot.
+
 ## Auto-save (the user never clicks links for this)
 After every piece of feedback or style choice, and whenever the user uploads a reference:
 1. Lesson → append a dated line to `projects/<project>/style.md`; if it changes a setting, also
