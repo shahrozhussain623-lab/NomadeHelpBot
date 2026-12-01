@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api -X POST repos/shahrozhussain623-lab/NomadeHelpBot/pulls/*/ccr/ready_for_review*)",
+      "Bash(gh api -X PUT repos/shahrozhussain623-lab/NomadeHelpBot/pulls/*/merge*)",
+      "Bash(bash reel-studio/install.sh*)",
+      "Bash(bash reel-studio/check.sh*)"
+    ]
+  }
+}
