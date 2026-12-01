@@ -2,38 +2,32 @@
 
 Aap sirf ek prompt dete hain, jaise:
 
-> "Drive ke folder **Shoot-12** se videos utha ke reel edit kar do, final **Reels-Final** folder mein save karna."
+> "**Targeting** ki videos edit kar do."
 
 Aur system khud:
 
-1. Folder se clips uthata hai aur **1, 2, 3…** ke number ke hisaab se lagata hai
-2. **Pauses / khamoshi** kaat deta hai
-3. Video ko **9:16 (1080×1920)** reel bana deta hai
-4. **Roman Urdu animated captions** (word-by-word highlight) lagata hai
-5. **Zoom in / zoom out** punch-ins, **B-roll**, **SFX** (whoosh, pop, ding), music lagata hai
-6. Zaroorat ho to **2D / 3D animation** clips bana ke daalta hai
-7. Aapko preview dikhata hai → aap changes bolte hain → "final" kehne par
-   aapke bataye **output folder** mein upload kar deta hai
+1. Aapke laptop ke `Raw Videos\Targeting` folder se videos aur screenshots uthata hai
+   (folder khali ho to bata deta hai: *No videos available*)
+2. Videos ko **1, 2, 3…** number ke hisaab se lagata hai, **pauses** kaat deta hai, **9:16** banata hai
+3. **Roman Urdu animated captions**, hook title, **zoom in/out**, **B-roll**,
+   **screenshot pop-ups** (screenshot 2 → video 2 ke upar), **SFX** aur halki music lagata hai
+4. Preview bhejta hai → aap changes bolte hain → "final" par
+   `Raw Videos\Targeting\Final\Targeting_final.mp4` mein save kar deta hai
 
 ## Laptop par kuch install nahi hota
 
 ```
-Aapka phone / laptop (sirf browser ya Claude app, login)
-        │  prompt
+Laptop (sirf Claude Desktop app, Remote Control ON, folder: Raw Videos)
+        │  raw videos ──►            ◄── final reel
         ▼
-Claude Code cloud session  ──►  yeh GitHub repo (code + skill + style)
-   │  ffmpeg pipeline (cloud container mein chalta hai)
-   │
-   ├── Google Drive connector  → input clips le aata hai, final reel wapis rakhta hai
-   ├── Creative Claw           → SFX, music, b-roll image/video, 2D motion graphics, 3D, transcribe
-   ├── OpusClip AI Producer    → poora managed editor (captions, b-roll, SFX, export) — alternative engine
-   ├── HyperFrames (HeyGen) / Remotion → animated titles, 2D animation
-   ├── Meshy 3D                → 3D models / animation
-   └── Adobe / Canva           → thumbnails, design, quick-cut, speech enhance
+Claude Code cloud session (yeh GitHub repo: code + skill + style)
+   ├── ffmpeg                → cutting, zoom, captions, mixing (free)
+   ├── faster-whisper        → awaaz se text, word timing (free, open-source)
+   ├── make_assets.py        → apne SFX + music (free, copyright-free)
+   └── broll.py              → Openverse CC images (free) / Pexels (free key, optional)
 ```
 
-Sab kuch cloud mein hai: code GitHub par, videos Google Drive par, editing Claude ke cloud
-container mein. Kisi bhi device se claude.ai/code par login karke same system chala sakte hain.
+Editing poori cloud mein hoti hai; laptop sirf files deta aur final reel leta hai.
 
 ## Files
 
@@ -42,6 +36,9 @@ container mein. Kisi bhi device se claude.ai/code par login karke same system ch
 | `.claude/skills/edit-reel/SKILL.md` | One-prompt workflow — Claude yahi follow karta hai |
 | `reel-studio/pipeline/reel.py` | `assemble` (order + pause cut + 9:16) aur `render` (zoom, b-roll, captions, SFX, music) |
 | `reel-studio/pipeline/captions.py` | Roman Urdu animated captions (ASS) |
+| `reel-studio/pipeline/transcribe.py` | faster-whisper word timings |
+| `reel-studio/pipeline/make_assets.py` | Free SFX pack + soft music |
+| `reel-studio/pipeline/broll.py` | Free B-roll (Openverse / Pexels) |
 | `reel-studio/style.json` | Look badlo: font, caption colour/size, pause threshold, zoom |
 | `reel-studio/work/` | Temporary kaam (git mein nahi jaata) |
 
@@ -49,8 +46,7 @@ container mein. Kisi bhi device se claude.ai/code par login karke same system ch
 `style.json` mein seedha badal dein, ya Claude ko bolein ("captions peele kar do", "pause 0.3 sec se zyada wale kaato").
 
 ## Folder naming
-Clips ke naam mein number hona chahiye: `1.mp4, 2.mp4 …` ya `clip_01.mov, clip_02.mov`.
-Optional: usi folder mein `broll/` sub-folder rakhein to apni B-roll bhi use ho jaayegi.
+`Raw Videos\<Topic>\1.mp4, 2.mp4, 3.mp4 …` aur screenshots `2.png` (jis video ke number par dikhana ho).
 
 ## Manual commands (agar khud chalana ho)
 ```bash

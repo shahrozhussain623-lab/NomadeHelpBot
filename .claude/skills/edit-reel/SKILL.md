@@ -1,74 +1,85 @@
 ---
 name: edit-reel
-description: One-prompt Instagram/Facebook Reel editor. Use when the user says things like "is folder se video edit kar do", "edit reel from folder X", "folder X ki videos ko reel bana do aur Y mein save karo". Fetches numbered clips (1,2,3...) from a cloud folder, edits them in order (pause removal, zoom in/out, B-roll, Roman Urdu animated captions, SFX, music, 2D/3D animation), shows a preview, and on approval saves the final reel to the folder the user named. Everything runs in the cloud; nothing is installed on the user's laptop.
+description: One-prompt Instagram/Facebook Reel editor. Use when the user says "videos edit kar do", "<topic> ki reel bana do", "edit reel <topic>" or names a topic folder (e.g. Targeting, Audience). Takes numbered videos + screenshots from the user's laptop folder Raw Videos\<topic>, edits them in the cloud (order 1,2,3, pause removal, zoom in/out, B-roll, screenshot pop-ups, Roman Urdu animated captions, SFX, music), shows a preview, and on "final" saves the reel to Raw Videos\<topic>\Final. Nothing is installed on the laptop.
 ---
 
 # Edit Reel — one prompt, full edit
 
-The user speaks Hindi/Urdu; reply in simple Roman Urdu. Engine code:
-`reel-studio/pipeline/reel.py`, look: `reel-studio/style.json`, full design: `reel-studio/README.md`.
+Reply to the user in simple Roman Urdu. Code: `reel-studio/pipeline/`, look: `reel-studio/style.json`.
+The user has given standing permission to install free/open-source tools **in the cloud
+container** (never on the laptop) and to use free connectors/repos.
 
-## 0. Read the prompt
-Get: **input folder** (Google Drive folder name or link), **output folder** (Drive),
-optional topic/hook, music yes/no, engine. Default engine = `ffmpeg` (this repo).
-If the user says "Opus se" / wants the managed editor, use the **OpusClip engine** (section 8).
-Ask only if the input folder is missing.
+## Fixed folder layout (user's Windows laptop, computer `DESKTOP-VVSSR53`)
+`Desktop\My Content\...\Raw Videos\<TOPIC>\` — only `<TOPIC>` changes per request
+(e.g. `Targeting`, `Audience`). The shared Remote Control folder is **Raw Videos**.
+- Input: numbered videos (`1.mp4`, `2.mov`…) and numbered screenshots (`2.png`…) in `<TOPIC>`.
+- Output: `Raw Videos\<TOPIC>\Final\<TOPIC>_final.mp4` (create `Final` if missing).
 
-## 1. Fetch clips (cloud → this container)
-- Google Drive: `search_files` with `title contains '<name>' and mimeType = 'application/vnd.google-apps.folder'`,
-  then `parentId = '<folderId>' and mimeType contains 'video/'`.
-  Download each with `download_file_content` into `reel-studio/work/<job>/clips/`, keeping the file names.
-- Order = the first number in each file name (1, 2, 3 … 10). Tell the user the order you found.
+## 0. Prepare the cloud container (only if missing)
+```bash
+python3 -c "import faster_whisper" 2>/dev/null || pip install -q faster-whisper
+[ -f reel-studio/assets/sfx/whoosh.wav ] || python3 reel-studio/pipeline/make_assets.py reel-studio/assets
+```
+
+## 1. Get the topic folder from the laptop
+- Topic = the folder name in the prompt. If none is given, ask for it (only question allowed).
+- `list_computer_folders` → `request_computer_folder` for **Raw Videos** (skip if already `current`).
+  If it is under `cannot_be_used` / offline, tell the user the fix (update the Claude Desktop app,
+  keep it open, Remote Control on) and stop.
+- List `Raw Videos\<TOPIC>` on the laptop (Bash with `_host`). If the folder does not exist, say
+  "**<TOPIC> naam ka folder nahi mila**" and list the topic folders that do exist.
+- If it has **no videos**: reply "**No videos available — <TOPIC> folder khali hai, videos upload kar dein.**" and stop.
+- Copy every numbered video and image into the cloud: `reel-studio/work/<TOPIC>/clips/`
+  (keep names). Never run ffmpeg or install anything on the laptop.
 
 ## 2. Assemble (order + pause removal + 9:16)
 ```bash
-python3 reel-studio/pipeline/reel.py assemble reel-studio/work/<job>/clips reel-studio/work/<job>
+python3 reel-studio/pipeline/reel.py assemble reel-studio/work/<TOPIC>/clips reel-studio/work/<TOPIC>
 ```
-Gives `assembled.mp4`, `audio16k.wav`, `cuts.json` (clip boundaries = where transitions/SFX go).
+Exit code 2 / `NO_CONTENT` = no videos → same message as above.
+Gives `assembled.mp4`, `audio16k.wav`, `cuts.json` (each clip's number + start/end, and the screenshots).
+Tell the user the order found, e.g. "1 → 2 → 3, 14 sec pauses kaate".
 
-## 3. Transcribe → Roman Urdu words
-First choice that works: `faster-whisper` in this container (installed by the environment setup
-script), else Creative Claw `transcribe`, else OpusClip `start_source_transcript`.
-Write `words.json` = `[{"word","start","end"}]`, then **transliterate every word into Roman Urdu**
-yourself (e.g. "दोस्तों"/"دوستو" → "dosto"), keeping the timings. Mark 1–2 key words per sentence
+## 3. Transcribe → Roman Urdu
+```bash
+python3 reel-studio/pipeline/transcribe.py reel-studio/work/<TOPIC>/audio16k.wav reel-studio/work/<TOPIC>/words.json
+```
+(`--model medium` if accuracy is poor.) Then rewrite **every word in Roman Urdu** yourself
+(Urdu/Hindi script → "dosto", "aaj", "targeting"), keeping English words in English and all
+timings unchanged. Fix obvious mis-hearings from context. Mark 1–2 key words per sentence
 `"emphasis": true`.
 
-## 4. Plan the edit → `reel-studio/work/<job>/edit.json`
-| Key | What to put |
+## 4. Plan `reel-studio/work/<TOPIC>/edit.json`
+All times are seconds on the **assembled** timeline.
+
+| Key | Rule |
 |---|---|
-| `titles` | Hook text for the first 1.5–2.5 s (short, caps). |
-| `captions` | The Roman Urdu words from step 3. |
-| `zooms` | Punch-in (1.10–1.18) on emphasis words / every 3–5 s; never two in a row with the same scale. Zoom-out = end a zoom. |
-| `broll` | 2–4 s inserts where a concrete thing is mentioned, never in the first 1.5 s. Files: Creative Claw `generate_image`/`generate_video`/`search_images`, OpusClip `find_broll`, or the user's own `broll/` subfolder. |
-| `sfx` | Whoosh on every `cuts.json` boundary and b-roll entry, pop on titles, ding on emphasis. Make once with Creative Claw `generate_sound_effect`, keep in `reel-studio/assets/sfx/`. gain −8 to −12 dB. |
-| `music` | Optional bed (Creative Claw `generate_music`), gain −22 dB. Never copyrighted songs. |
-| 2D animation | Animated titles/explainers: Creative Claw `generate_html_video` or HyperFrames/Remotion → mp4, then add as a `broll` entry. |
-| 3D animation | Meshy (`meshy-3d-generation` skill) or Creative Claw `image_to_3d` → render clip → `broll` entry. |
+| `titles` | Hook text, 1.5–2.5 s at the start, short CAPS, from what is said first. |
+| `captions` | Roman Urdu words from step 3. |
+| `zooms` | `{start,end,scale}` punch-in 1.10–1.18 on emphasis words, roughly every 3–5 s; zoom-out = zoom ends. Not during b-roll. |
+| `overlays` | **Screenshots**: screenshot `N` pops up over video `N` (time range from `cuts.json`) for 2–4 s, starting where the speaker talks about it (find it in the words); voice keeps playing. `{file,start,end}` |
+| `broll` | 2–3 inserts of 1.5–3 s where something concrete is mentioned, never in the first 2 s. `{file,start,end}` (image or video). Get files with `python3 reel-studio/pipeline/broll.py "<english keywords>" reel-studio/work/<TOPIC>/broll` (free: Pexels if `PEXELS_API_KEY`, else Openverse CC images). |
+| `sfx` | `riser` under the hook, `whoosh` on every clip boundary and b-roll start, `click` on screenshot pop-ups, `pop`/`ding` on 1–2 emphasis words. Files in `reel-studio/assets/sfx/`, `gain_db` −8 to −12. |
+| `music` | Default ON: `{"file": "reel-studio/assets/music/soft_pad.wav", "gain_db": -22}`. Only free / self-generated music, never copyrighted songs. |
 
-Timings are on the **assembled** timeline (seconds).
+Animated 2D titles are the ASS captions/titles. For a bigger 2D/3D animation, make an mp4 with a
+free tool in the cloud (HTML + the pre-installed Chromium/Playwright screen-recorded, or
+Remotion/HyperFrames from npm) and add it as a `broll` entry. Paid generators (Creative Claw,
+OpusClip, Meshy credits) only if the user asks.
 
-## 5. Render
+## 5. Render & check
 ```bash
-python3 reel-studio/pipeline/reel.py render reel-studio/work/<job> reel-studio/work/<job>/edit.json reel-studio/work/<job>/out/<job>.mp4
+python3 reel-studio/pipeline/reel.py render reel-studio/work/<TOPIC> reel-studio/work/<TOPIC>/edit.json reel-studio/work/<TOPIC>/out/<TOPIC>_final.mp4
 ```
+Pull 4 frames (hook, a zoom, a screenshot, a b-roll) with `ffmpeg -ss T -frames:v 1`, look at
+them, fix overlaps/typos, re-render.
 
-## 6. Preview & changes
-Extract 3–4 frames (`ffmpeg -ss T -frames:v 1`), look at them yourself, then send the mp4 with
-`SendUserFile` and list what was done (clips order, seconds of pauses removed, b-roll, SFX).
-Apply changes by editing `edit.json` / `style.json` and rendering again. Loop until the user says final.
-
-## 7. Final → output folder
-Only after the user says final: upload with Google Drive `create_file`
-(`title` = `<job>_final.mp4`, `parentId` = output folder id, `contentMimeType` = `video/mp4`,
-`disableConversionToGoogleType` = true, `base64Content` = `sha256:<hash>:<absolute path>`).
-Create the output folder if it does not exist. Give the user the Drive link.
-
-## 8. OpusClip engine (fully managed alternative)
-Use the `aip:aip` skill: `start_project_from_attachment` with a direct-download link per clip
-(or `open_upload_card`), `place_source_video` in number order, `build_captions`, `find_broll`,
-`place_sound_effects`, motion assets, then `start_export` / `get_export_url`, then step 7.
+## 6. Preview → changes → final
+Send the mp4 with `SendUserFile` plus a short list (order, pauses removed, b-roll, screenshots, SFX).
+Apply requested changes to `edit.json`/`style.json` and re-render. When the user says **final**:
+copy it to the laptop at `Raw Videos\<TOPIC>\Final\<TOPIC>_final.mp4` and confirm the path.
 
 ## Rules
-- Never install anything on the user's laptop. All work happens in this cloud container or online services.
-- Do not commit videos (`reel-studio/work/` is git-ignored).
-- Final file: 1080×1920, 30 fps, H.264 + AAC, −14 LUFS — ready for Instagram & Facebook Reels.
+- Nothing is downloaded or installed on the laptop; only the final mp4 is written back.
+- Never commit videos (`reel-studio/work/` is git-ignored).
+- Output: 1080×1920, 30 fps, H.264 + AAC, −14 LUFS — Instagram & Facebook Reels ready.

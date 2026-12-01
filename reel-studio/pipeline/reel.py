@@ -24,6 +24,7 @@ sys.path.insert(0, HERE)
 from captions import build_ass  # noqa: E402
 
 VIDEO_EXT = (".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi")
+IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp")
 W, H, FPS = 1080, 1920, 30
 
 
@@ -53,14 +54,21 @@ def load_style(path):
         return json.load(f)
 
 
-def numbered_clips(folder):
-    """Return clips sorted by the first number in their filename (1, 2, 10...)."""
+def _num(name):
+    m = re.search(r"\d+", name)
+    return int(m.group()) if m else None
+
+
+def numbered_files(folder, exts):
+    """Files of the given types, sorted by the first number in the name (1, 2, 10...)."""
+    if not os.path.isdir(folder):
+        return []
     items = []
     for name in os.listdir(folder):
-        if not name.lower().endswith(VIDEO_EXT):
+        if name.startswith(".") or not name.lower().endswith(exts):
             continue
-        m = re.search(r"\d+", name)
-        items.append((int(m.group()) if m else 10**9, name.lower(), name))
+        n = _num(name)
+        items.append((n if n is not None else 10**9, name.lower(), name))
     items.sort()
     return [os.path.join(folder, n) for _, _, n in items]
 
@@ -90,9 +98,13 @@ def speech_segments(path, total, cfg):
 
 def assemble(clips_dir, work, style):
     os.makedirs(work, exist_ok=True)
-    clips = numbered_clips(clips_dir)
+    clips = numbered_files(clips_dir, VIDEO_EXT)
+    shots = numbered_files(clips_dir, IMAGE_EXT)
     if not clips:
-        raise SystemExit(f"no video clips in {clips_dir}")
+        print(json.dumps({"status": "NO_CONTENT", "folder": clips_dir,
+                          "screenshots": len(shots),
+                          "message": "No videos available in this folder."}))
+        raise SystemExit(2)
     parts, cuts, t = [], [], 0.0
     for i, clip in enumerate(clips):
         total = duration(clip)
@@ -113,7 +125,8 @@ def assemble(clips_dir, work, style):
                 "-c:a", "aac", "-ar", "48000", "-ac", "2", out]
         run(cmd)
         d = duration(out)
-        cuts.append({"clip": os.path.basename(clip), "start": round(t, 3),
+        cuts.append({"clip": os.path.basename(clip),
+                     "number": _num(os.path.basename(clip)), "start": round(t, 3),
                      "end": round(t + d, 3),
                      "removed_pause_sec": round(total - sum(b - a for a, b in keep), 2)})
         t += d
@@ -126,7 +139,10 @@ def assemble(clips_dir, work, style):
     run(["ffmpeg", "-y", "-hide_banner", "-i", os.path.join(work, "assembled.mp4"),
          "-vn", "-ac", "1", "-ar", "16000", os.path.join(work, "audio16k.wav")])
     with open(os.path.join(work, "cuts.json"), "w") as f:
-        json.dump({"duration": round(t, 3), "clips": cuts}, f, indent=2)
+        json.dump({"duration": round(t, 3), "clips": cuts,
+                   "screenshots": [{"file": os.path.abspath(x),
+                                    "number": _num(os.path.basename(x))} for x in shots]},
+                  f, indent=2)
     print(json.dumps({"assembled": os.path.join(work, "assembled.mp4"),
                       "duration": round(t, 2), "clips": len(cuts)}))
 
@@ -170,6 +186,20 @@ def render(work, edit_path, out, style):
         fc.append(f"[{last}][b{i}]overlay=eof_action=pass:"
                   f"enable='between(t,{a},{e})'[vb{i}]")
         last, n = f"vb{i}", n + 1
+
+    # screenshot pop-ups over the talking video (voice keeps playing)
+    for i, o in enumerate(edit.get("overlays", [])):
+        a, e = o["start"], o["end"]
+        inputs += ["-loop", "1", "-t", f"{e - a:.3f}", "-i", o["file"]]
+        mw, mh = o.get("max_w", 940), o.get("max_h", 1000)
+        fc.append(f"[{n}:v]scale={mw}:{mh}:force_original_aspect_ratio=decrease,"
+                  f"pad=iw+16:ih+16:8:8:white,fps={FPS},format=yuva420p,"
+                  f"fade=t=in:st=0:d=0.18:alpha=1,"
+                  f"fade=t=out:st={max(0, e - a - 0.18):.3f}:d=0.18:alpha=1,"
+                  f"setpts=PTS-STARTPTS+{a}/TB[o{i}]")
+        fc.append(f"[{last}][o{i}]overlay=x=(W-w)/2:y={o.get('y', 180)}:eof_action=pass:"
+                  f"enable='between(t,{a},{e})'[vo{i}]")
+        last, n = f"vo{i}", n + 1
 
     # captions + titles (ASS, animated word highlight)
     ass = os.path.join(work, "captions.ass")
