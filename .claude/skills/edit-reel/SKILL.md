@@ -1,85 +1,100 @@
 ---
 name: edit-reel
-description: One-prompt Instagram/Facebook Reel editor. Use when the user says "videos edit kar do", "<topic> ki reel bana do", "edit reel <topic>" or names a topic folder (e.g. Targeting, Audience). Takes numbered videos + screenshots from the user's laptop folder Raw Videos\<topic>, edits them in the cloud (order 1,2,3, pause removal, zoom in/out, B-roll, screenshot pop-ups, Roman Urdu animated captions, SFX, music), shows a preview, and on "final" saves the reel to Raw Videos\<topic>\Final. Nothing is installed on the laptop.
+description: One-prompt video editor for Instagram/Facebook Reels, YouTube Shorts and long YouTube videos. Use when the user says "videos edit kar do", "<topic> ki reel/short/youtube video bana do", or names a topic folder (e.g. Targeting, Audience). Takes numbered videos + screenshots from the laptop folder Raw Videos\<topic>, edits them in the cloud (order 1,2,3, pause removal, zoom in/out, B-roll videos, 2D/3D animations, screenshot pop-ups, Roman Urdu animated captions, SFX, music), shows a preview, and on "final" saves to Raw Videos\<topic>\Final. Nothing is installed on the laptop.
 ---
 
-# Edit Reel — one prompt, full edit
+# Edit Reel / Short / YouTube — one prompt, full edit
 
-Reply to the user in simple Roman Urdu. Code: `reel-studio/pipeline/`, look: `reel-studio/style.json`.
-The user has given standing permission to install free/open-source tools **in the cloud
-container** (never on the laptop) and to use free connectors/repos.
+Reply in simple Roman Urdu. Code: `reel-studio/`. The user has given standing permission to
+install **free/open-source** tools **in the cloud container** (never on the laptop). Paid
+connectors (Creative Claw, OpusClip, Meshy, HeyGen) only when the user asks by name.
 
-## Fixed folder layout (user's Windows laptop, computer `DESKTOP-VVSSR53`)
-`Desktop\My Content\...\Raw Videos\<TOPIC>\` — only `<TOPIC>` changes per request
-(e.g. `Targeting`, `Audience`). The shared Remote Control folder is **Raw Videos**.
-- Input: numbered videos (`1.mp4`, `2.mov`…) and numbered screenshots (`2.png`…) in `<TOPIC>`.
-- Output: `Raw Videos\<TOPIC>\Final\<TOPIC>_final.mp4` (create `Final` if missing).
+## Format
+| User says | `--format` | Size |
+|---|---|---|
+| reel (default), instagram, facebook | `reel` | 1080×1920 |
+| short, youtube short | `short` | 1080×1920 |
+| youtube video, long video | `youtube` | 1920×1080 |
+Asset orientation: `portrait` for reel/short, `landscape` for youtube.
 
-## 0. Prepare the cloud container (only if missing)
+## Folder layout (Windows laptop `DESKTOP-VVSSR53`)
+`...\Raw Videos\<TOPIC>\` — only `<TOPIC>` changes. Shared Remote Control folder = **Raw Videos**.
+Input: numbered videos (`1.mp4`…) + numbered screenshots (`2.png`…). Output: `<TOPIC>\Final\<TOPIC>_<format>_final.mp4`.
+
+## 0. Prepare the cloud container (only what is missing)
 ```bash
 python3 -c "import faster_whisper" 2>/dev/null || pip install -q faster-whisper
 [ -f reel-studio/assets/sfx/whoosh.wav ] || python3 reel-studio/pipeline/make_assets.py reel-studio/assets
 ```
 
 ## 1. Get the topic folder from the laptop
-- Topic = the folder name in the prompt. If none is given, ask for it (only question allowed).
-- `list_computer_folders` → `request_computer_folder` for **Raw Videos** (skip if already `current`).
-  If it is under `cannot_be_used` / offline, tell the user the fix (update the Claude Desktop app,
-  keep it open, Remote Control on) and stop.
-- List `Raw Videos\<TOPIC>` on the laptop (Bash with `_host`). If the folder does not exist, say
-  "**<TOPIC> naam ka folder nahi mila**" and list the topic folders that do exist.
-- If it has **no videos**: reply "**No videos available — <TOPIC> folder khali hai, videos upload kar dein.**" and stop.
-- Copy every numbered video and image into the cloud: `reel-studio/work/<TOPIC>/clips/`
-  (keep names). Never run ffmpeg or install anything on the laptop.
+- Topic = folder name in the prompt; if none, ask (only allowed question).
+- `list_computer_folders` → `request_computer_folder` for **Raw Videos** (skip if `current`).
+  If unavailable/offline: tell the user (laptop must be on, awake, Claude app open, Remote Control ON) and stop.
+- Folder missing → "**<TOPIC> naam ka folder nahi mila**" + list existing topic folders.
+- No videos → "**No videos available — <TOPIC> folder khali hai, videos upload kar dein.**" and stop.
+- Copy numbered videos + images to `reel-studio/work/<TOPIC>/clips/`. Never run tools on the laptop.
 
-## 2. Assemble (order + pause removal + 9:16)
+## 2. Assemble
 ```bash
-python3 reel-studio/pipeline/reel.py assemble reel-studio/work/<TOPIC>/clips reel-studio/work/<TOPIC>
+python3 reel-studio/pipeline/reel.py assemble reel-studio/work/<TOPIC>/clips reel-studio/work/<TOPIC> --format <fmt>
 ```
-Exit code 2 / `NO_CONTENT` = no videos → same message as above.
-Gives `assembled.mp4`, `audio16k.wav`, `cuts.json` (each clip's number + start/end, and the screenshots).
-Tell the user the order found, e.g. "1 → 2 → 3, 14 sec pauses kaate".
+Exit 2 / `NO_CONTENT` → same "No videos available" message. Tell the user the order + seconds of pauses removed.
 
 ## 3. Transcribe → Roman Urdu
 ```bash
 python3 reel-studio/pipeline/transcribe.py reel-studio/work/<TOPIC>/audio16k.wav reel-studio/work/<TOPIC>/words.json
 ```
-(`--model medium` if accuracy is poor.) Then rewrite **every word in Roman Urdu** yourself
-(Urdu/Hindi script → "dosto", "aaj", "targeting"), keeping English words in English and all
-timings unchanged. Fix obvious mis-hearings from context. Mark 1–2 key words per sentence
-`"emphasis": true`.
+(`--model medium` for better accuracy.) Rewrite every word in **Roman Urdu** (English words stay
+English), keep timings, fix mis-hearings, mark 1–2 key words per sentence `"emphasis": true`.
 
-## 4. Plan `reel-studio/work/<TOPIC>/edit.json`
-All times are seconds on the **assembled** timeline.
+## 4. Get assets (all free) — `python3 reel-studio/pipeline/assets.py <kind> "<english keywords>" reel-studio/work/<TOPIC>/assets --n 2 --orientation <portrait|landscape>`
+| kind | Use | Sources (best first) |
+|---|---|---|
+| `video` | **B-roll videos (default B-roll)** | Pexels Videos → Pixabay (if key) → Wikimedia Commons |
+| `space-video` | space/science topics | NASA (public domain) |
+| `image` | only if no good video exists | Pexels → Openverse |
+| `sfx` | extra SFX beyond the built-in pack | Freesound CC0 (if key) → Openverse audio |
+| `music` | different music mood | Openverse (Jamendo/ccMixter, CC, no ND/NC) |
+| `model` | 3D object for `model3d` | Poly Haven (CC0) |
+Watch 1 frame of each downloaded clip; drop irrelevant ones. Note credits (CC BY needs a credit
+line in the post description — tell the user).
 
+## 5. Animations (2D / 3D) — `node reel-studio/motion/render.js <template> <out.mov> --w <W> --h <H> --dur 3 --params '<json>'`
+`.mov` = transparent overlay; `.mp4` = full-screen clip (intro/outro/B-roll).
+| Template | Type | Params |
+|---|---|---|
+| `callout.html` | 2D pop-up text box with emoji | text, sub, emoji, color, y |
+| `counter.html` | 2D number count-up (stats, money) | from, to, prefix, suffix, label, color, y |
+| `subscribe.html` | 2D Follow/Subscribe button + click | text, done, color, y |
+| `text3d.html` | 3D extruded flying text | text, color, bg |
+| `model3d.html` | 3D model turntable | model (file:// path from `assets.py model`), bg, spin, y |
+New animation needed? Write a new template in `reel-studio/motion/templates/` with the same
+`window.seek(t)` contract (HTML/CSS/SVG/Three.js), render it, and commit the template for reuse.
+
+## 6. Plan `reel-studio/work/<TOPIC>/edit.json` (seconds on the assembled timeline)
 | Key | Rule |
 |---|---|
-| `titles` | Hook text, 1.5–2.5 s at the start, short CAPS, from what is said first. |
+| `titles` | Hook text 1.5–2.5 s at the start (or a `text3d`/`callout` animation instead). |
 | `captions` | Roman Urdu words from step 3. |
-| `zooms` | `{start,end,scale}` punch-in 1.10–1.18 on emphasis words, roughly every 3–5 s; zoom-out = zoom ends. Not during b-roll. |
-| `overlays` | **Screenshots**: screenshot `N` pops up over video `N` (time range from `cuts.json`) for 2–4 s, starting where the speaker talks about it (find it in the words); voice keeps playing. `{file,start,end}` |
-| `broll` | 2–3 inserts of 1.5–3 s where something concrete is mentioned, never in the first 2 s. `{file,start,end}` (image or video). Get files with `python3 reel-studio/pipeline/broll.py "<english keywords>" reel-studio/work/<TOPIC>/broll` (free: Pexels if `PEXELS_API_KEY`, else Openverse CC images). |
-| `sfx` | `riser` under the hook, `whoosh` on every clip boundary and b-roll start, `click` on screenshot pop-ups, `pop`/`ding` on 1–2 emphasis words. Files in `reel-studio/assets/sfx/`, `gain_db` −8 to −12. |
-| `music` | Default ON: `{"file": "reel-studio/assets/music/soft_pad.wav", "gain_db": -22}`. Only free / self-generated music, never copyrighted songs. |
+| `zooms` | `{start,end,scale}` 1.10–1.18 on emphasis words, about every 3–5 s (youtube: every 8–15 s). |
+| `overlays` | Screenshot `N` pops up over video `N` (range from `cuts.json`) for 2–4 s when it is talked about. |
+| `broll` | B-roll **videos** 1.5–3 s where something concrete is mentioned (reel: 2–4 per minute, youtube: every 20–40 s), never in the first 2 s. Animations from step 5 also go here (`.mov` keeps transparency). `{file,start,end,from?}` |
+| `sfx` | `assets/sfx/`: `riser` under hook, `whoosh` on clip boundaries + B-roll starts, `click` on screenshots/subscribe, `pop` on callouts, `ding` on counters/emphasis. gain −8 to −12 dB. |
+| `music` | Default ON: `reel-studio/assets/music/soft_pad.wav` at −22 dB, or a `music` asset. Never copyrighted songs. |
+Shorts/Reels: end with `subscribe.html` (text "FOLLOW KAREIN"/"SUBSCRIBE KAREIN") in the last 2.5 s.
 
-Animated 2D titles are the ASS captions/titles. For a bigger 2D/3D animation, make an mp4 with a
-free tool in the cloud (HTML + the pre-installed Chromium/Playwright screen-recorded, or
-Remotion/HyperFrames from npm) and add it as a `broll` entry. Paid generators (Creative Claw,
-OpusClip, Meshy credits) only if the user asks.
-
-## 5. Render & check
+## 7. Render, check, preview, final
 ```bash
-python3 reel-studio/pipeline/reel.py render reel-studio/work/<TOPIC> reel-studio/work/<TOPIC>/edit.json reel-studio/work/<TOPIC>/out/<TOPIC>_final.mp4
+python3 reel-studio/pipeline/reel.py render reel-studio/work/<TOPIC> reel-studio/work/<TOPIC>/edit.json reel-studio/work/<TOPIC>/out/<TOPIC>_<fmt>_final.mp4
 ```
-Pull 4 frames (hook, a zoom, a screenshot, a b-roll) with `ffmpeg -ss T -frames:v 1`, look at
-them, fix overlaps/typos, re-render.
-
-## 6. Preview → changes → final
-Send the mp4 with `SendUserFile` plus a short list (order, pauses removed, b-roll, screenshots, SFX).
-Apply requested changes to `edit.json`/`style.json` and re-render. When the user says **final**:
-copy it to the laptop at `Raw Videos\<TOPIC>\Final\<TOPIC>_final.mp4` and confirm the path.
+Check 4–5 frames yourself (hook, zoom, screenshot, B-roll, animation), fix and re-render. Send
+with `SendUserFile` + a short summary (order, pauses removed, B-roll, animations, SFX, credits).
+Apply changes and re-render until the user says **final**, then copy to
+`Raw Videos\<TOPIC>\Final\` on the laptop and confirm the path.
+YouTube long video: also suggest title, description (with credits) and chapters from the words.
 
 ## Rules
-- Nothing is downloaded or installed on the laptop; only the final mp4 is written back.
-- Never commit videos (`reel-studio/work/` is git-ignored).
-- Output: 1080×1920, 30 fps, H.264 + AAC, −14 LUFS — Instagram & Facebook Reels ready.
+- Nothing downloaded or installed on the laptop; only the final mp4 is written back.
+- Never commit videos (`reel-studio/work/` is git-ignored). Commit new reusable templates.
+- Output: H.264 + AAC, 30 fps, −14 LUFS.
