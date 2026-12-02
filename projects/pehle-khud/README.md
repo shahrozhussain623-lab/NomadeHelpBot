@@ -31,3 +31,5 @@ Maulana Ishaq Madni. Requirements gathered from the "Pehle Khud" chat (Dec 1, 20
 6. Respectful, no mocking of people; criticise attitudes and systems, not individuals.
 
 Lessons from future feedback go in `style.md`.
+
+Growth monitoring (Instagram + Facebook analysis): `growth/` and the `growth-check` skill.

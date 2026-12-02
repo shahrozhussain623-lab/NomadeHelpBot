@@ -22,3 +22,5 @@ Talking-head reels/shorts — Sheroz on camera, speaking Urdu/Roman Urdu, about 
 9. Show options (stills) before big look changes; keep changes exactly as small as he asks.
 
 Lessons from future feedback go in `style.md`.
+
+Growth monitoring (Instagram + Facebook analysis): `growth/` and the `growth-check` skill.

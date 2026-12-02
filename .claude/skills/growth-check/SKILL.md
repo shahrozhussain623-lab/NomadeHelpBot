@@ -1,0 +1,101 @@
+---
+name: growth-check
+description: Instagram + Facebook growth monitor and problem finder for the user's own brands (Pehle Khud, Sheroz Aims). Use for the scheduled daily check, the weekly full report, or when the user asks in a brand chat why reach / followers / engagement are low, what is wrong with the profile, bio, link or audience, or how the brand compares with competitors. Reads private insights through the Windsor.ai connector and public competitor data through vidIQ. Cloud only; nothing is installed on the user's devices.
+---
+
+# Growth Check: find every problem, say why, say the fix
+
+## Projects (one brand per chat; never mix them)
+| Project | Instagram (Windsor account) | Facebook Page (Windsor account) | Read first |
+|---|---|---|---|
+| `pehle-khud` | `pehlekhudd`: `17841471767117202` | Pehle Khud: `1502417286289338` | `projects/pehle-khud/README.md`, `growth/profile.md`, `growth/history.md` |
+| `sheroz-aims` | `sheroz.aims`: `17841457258703406` | Sheroz Hussain Siddiqui: `113278165208154` | `projects/sheroz-aims/README.md`, `growth/profile.md`, `growth/history.md` |
+
+Always pass the brand's own account IDs in `accounts` so the other brand's data never leaks in.
+Reply in simple **Roman Urdu**. Be brutally honest. Never flatter, and never invent a number.
+If a metric is missing (Meta hides some data for small accounts, e.g. new followers under 100
+followers), say "data nahi mila" and why.
+
+## Chat boundaries
+- A brand chat works only on its own brand. If the user asks about the other brand, tell them to
+  ask in that brand's chat.
+- Changes to the system itself (this skill, the schedule, connectors, new checks) belong in the
+  "Instagram creator profile analyzer" chat. If the user asks for one here, redirect them there.
+- Video editing belongs in the brand's editing chat ("Pehle Khud (Cloud)" / "Sheroz Aims (Cloud)").
+
+## Tools (cloud connectors only)
+- **Windsor.ai** (`mcp__Windsor_ai__*`): private Instagram (`instagram`) and Facebook Page
+  (`facebook_organic`) insights. Field IDs must come from `get_fields`; the ones below are verified.
+  A pull may come back as a background task; wait for it.
+- **vidIQ** (`mcp__vidIQ__vidiq_ig_profile`, `vidiq_ig_profile_reels`,
+  `vidiq_instagram_account_discovery`, `vidiq_instagram_tiktok_outlier_search`): public data of
+  competitors only. These cost credits, so use them in the **weekly** run or when the user asks.
+- If a connector is disconnected or a token expired, say so at the top of the alert and give the
+  reconnect link from `mcp__Windsor_ai__get_connector_connect_info`.
+
+### Windsor fields
+Instagram (`instagram`):
+- Profile: `username, name, biography, website, followers_count, follows_count, media_count`
+- Daily (`date_preset: last_30d`, with `date`): `reach, follower_count_1d, views,
+  views_followers, views_non_followers, reach_followers, reach_non_followers, accounts_engaged,
+  total_interactions, likes, comments, saves, shares, profile_links_taps, follows_and_unfollows`
+- Per post (with `date`): `media_id, media_permalink, media_type, media_product_type,
+  media_caption, timestamp, media_reach, media_views, media_like_count, media_comments_count,
+  media_saved, media_shares, media_engagement, media_reel_avg_watch_time,
+  media_reel_skip_rate, media_reel_total_watch_time, media_follows, media_profile_visits`
+- Audience (lifetime): `audience_country_name, audience_country_size`; `city,
+  audience_city_size`; `audience_gender_age_name, audience_gender_age_size`
+- Comments: `comment_text, comment_username, comment_timestamp, comment_like_count`
+
+Facebook Page (`facebook_organic`):
+- Page: `page_name, page_fans, page_follows, page_follows_daily, page_impressions_organic,
+  page_post_engagements, page_views_total, page_video_views_organic, page_total_media_view_unique`
+- Audience: `page_fans_country_name, page_fans_country_value, page_fans_city_name, page_fans_city_value`
+- Posts: `post_id, permalink_url, post_created_time, post_message_oneline, post_impressions_organic,
+  post_engagements, post_reactions_total, post_comments_total, post_clicks, post_video_views_organic`
+- Reels: `reels_permalink_url, reels_description, fb_reels_total_plays, post_video_avg_time_watched,
+  post_video_social_actions_share, post_video_social_actions_comment, post_video_followers`
+
+## What to check, and the "why" behind each problem
+| Area | Problem signal | Likely reasons to test |
+|---|---|---|
+| Reels reach | Reach or views below the brand's 30-day median; non-follower share falling | Skip rate > 50% (weak first 3 s / hook), short average watch time, posting time, gaps between posts, no trending format, niche unclear to Meta, caption without keywords |
+| Followers | Follower growth flat or negative; unfollow spikes | Profile visit → follow is low (weak bio, no highlights, no clear promise), content off-niche, a post that pulled the wrong audience |
+| Engagement | Engagement rate (interactions / reach) below past median; saves + shares low | No CTA, no question, generic content, no value to save, no reason to share |
+| Profile / bio / link | Empty bio, no link, no CTA, name field without keywords, link broken | Check `biography` and `website`; open the link with WebFetch and report if it fails |
+| Audience quality | Followers from countries/cities/ages outside the target in `profile.md`; likes high but comments ~0; bot-like comments | Wrong hashtags, giveaways, follow-for-follow, viral off-niche post, bought engagement |
+| Brand image | Content, tone, look or topics drift from `README.md` / `profile.md`; negative comments | Compare captions and comments with the brand rules |
+| Consistency | Days since last post > the target cadence | Remind with the exact gap |
+| Competitors (weekly) | Similar accounts growing faster | Compare followers, posting rate, top reels' hooks/topics/length; say what to copy and what to avoid |
+| Facebook | Same checks on the Page: reach, follows, reels plays, engagement | Cross-posting issues, no native FB content |
+
+Measure everything against the brand's **own history** (`growth/history.md`), not internet averages.
+Only call something a problem when the data shows it; label guesses as "andaza".
+
+## Runs
+### Daily check (scheduled)
+1. Pull profile, last 30 days daily metrics, and last 30 days posts for IG + FB of this brand only.
+2. Compare with the last line(s) of `growth/history.md`; append one new dated line:
+   `YYYY-MM-DD | IG followers | IG reach 7d | IG views 7d | IG eng rate | FB follows | FB reach 7d | posts 7d | issues`
+3. If **any** problem is found: send a short push notification (`PushNotification`; if that tool is
+   missing, write the alert at the top of the reply) like
+   `Pehle Khud: reel reach 60% gira, skip rate 72%: hook kamzor. Detail chat mein.`
+   Then in the chat give, for each problem: **masla → wajah (data ke saath) → fix (exact step)**.
+4. If nothing is wrong: one line "Sab theek hai" + the 3 key numbers, and **no** push notification.
+
+### Weekly full report (scheduled, Sunday)
+Everything in the daily check, plus: audience quality (country/city/age vs target), top 3 and
+bottom 3 posts with reasons, bio/link review, brand-image review, comment sentiment, and a
+competitor comparison. Save it to `growth/reports/YYYY-MM-DD.md`. End with the **top 3 actions
+for next week**.
+
+### Competitors
+On the first weekly run, if `profile.md` has no competitors, find 3–5 using vidIQ
+(`vidiq_instagram_account_discovery` / outlier search) from the brand's niche and target audience.
+Write the handles and why each one was picked into `profile.md`. Re-check the list monthly.
+
+## Saving (automatic; the user never clicks anything)
+After each run, commit `growth/history.md`, any new report, and changes to `profile.md`; push the
+session branch, open a PR, mark it ready and squash-merge it yourself (allowed in
+`.claude/settings.json`). If the merge is refused, keep collecting on the same PR and mention it
+once, at the end. Never commit tokens or personal data of commenters beyond what is needed.
