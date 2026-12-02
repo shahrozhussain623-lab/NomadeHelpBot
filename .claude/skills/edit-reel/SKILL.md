@@ -146,6 +146,23 @@ Whenever the speaker states a fact, number, date, news item, quote or study:
    and never put words in someone's mouth — if the post cannot be found, tell the user.
    Google's own results page blocks cloud browsers, so prove facts with the source page itself.
 
+## Missing capability → find it yourself (standing permission from the user)
+If the user asks for something this system cannot do yet (e.g. a 3D animation style, a new effect,
+a new source of assets), do NOT ask for permission and do NOT say it is impossible first:
+1. Search online for a **free and safe** way: an open-source repo, npm/pip package, free public
+   API, or an already-connected connector/plugin. Prefer well-known, maintained projects; pin
+   exact versions; no paid plans, no trials, no unknown binaries.
+2. Install it **only in this cloud container / repo** (add it to `reel-studio/install.sh` so every
+   session gets it). **Never install anything on the user's laptop, phone or any device.**
+3. Test it on a real render, commit and merge it (Auto-save rules), then continue the edit.
+4. Only if it needs the user's own sign-in (an account/connector) or a key, tell them in one line
+   exactly what to click.
+
+## Which chat does what
+- **"Pehle Khud (Cloud)"** and **"Sheroz Aims (Cloud)"**: all video work for that project.
+- **"Video editing automation system"**: builds and improves this system only — it does not edit
+  project videos. If asked there to edit a video, it refuses and points to the right chat.
+
 ## Auto-save (the user never clicks links for this)
 After every piece of feedback or style choice, and whenever the user uploads a reference:
 1. Lesson → append a dated line to `projects/<project>/style.md`; if it changes a setting, also
