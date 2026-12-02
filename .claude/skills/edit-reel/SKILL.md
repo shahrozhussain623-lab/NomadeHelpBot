@@ -1,6 +1,6 @@
 ---
 name: edit-reel
-description: One-prompt video editor for Instagram/Facebook Reels, YouTube Shorts and long YouTube videos. Use when the user says "videos edit kar do", "<topic> ki reel/short/youtube video bana do", or names a topic folder (e.g. Targeting, Audience). Takes numbered videos + screenshots from the laptop folder Raw Videos\<topic>, edits them in the cloud (order 1,2,3, pause removal, zoom in/out, B-roll videos, 2D/3D animations, screenshot pop-ups, Roman Urdu animated captions, SFX, music), shows a preview, and on "final" saves to Raw Videos\<topic>\Final. Nothing is installed on the laptop.
+description: One-prompt video editor for Instagram/Facebook Reels, YouTube Shorts and long YouTube videos. Use when the user says "videos edit kar do", "<topic> ki reel/short/youtube video bana do", or names a topic folder (e.g. Targeting, Audience). Takes numbered videos + screenshots from the laptop folder Raw Videos\<topic>, edits them in the cloud (order 1,2,3, pause removal, zoom in/out, B-roll videos, 2D/3D animations, screenshot pop-ups, Roman Urdu animated captions, SFX, music), shows a preview, and on "final" keeps the final video in the chat and hands it to the brand's Posting chat when asked. Nothing is installed on or saved to the laptop.
 ---
 
 # Edit Reel / Short / YouTube — one prompt, full edit
@@ -34,7 +34,7 @@ Asset orientation: `portrait` for reel/short, `landscape` for youtube.
 
 ## Folder layout (Windows laptop `DESKTOP-VVSSR53`)
 `...\Raw Videos\<TOPIC>\` — only `<TOPIC>` changes. Shared Remote Control folder = **Raw Videos**.
-Input: numbered videos (`1.mp4`…) or, for voice-only projects, numbered voice files (`1.m4a`, `1.mp3`, `1.wav`…) + numbered screenshots (`2.png`…). Voice-only = dark canvas; cover the whole timeline with B-roll/animations. Output: `<TOPIC>\Final\<TOPIC>_<format>_final.mp4`.
+Input: numbered videos (`1.mp4`…) or, for voice-only projects, numbered voice files (`1.m4a`, `1.mp3`, `1.wav`…) + numbered screenshots (`2.png`…). Voice-only = dark canvas; cover the whole timeline with B-roll/animations. Output: the final video stays in the project chat (never written to the laptop).
 
 ## 0. Prepare the cloud container (only what is missing)
 ```bash
@@ -125,9 +125,9 @@ python3 reel-studio/pipeline/reel.py render reel-studio/work/<TOPIC> reel-studio
 ```
 Check 4–5 frames yourself (hook, zoom, screenshot, B-roll, animation), fix and re-render. Send
 with `SendUserFile` + a short summary (order, pauses removed, B-roll, animations, SFX, credits).
-Apply changes and re-render until the user says **final**, then copy to
-`Raw Videos\<TOPIC>\Final\` on the laptop and confirm the path.
-YouTube long video: also suggest title, description (with credits) and chapters from the words.
+Apply changes and re-render until the user says **final**. Then send the final mp4 in the chat
+(`SendUserFile`, name `<TOPIC>_<fmt>_final.mp4`) and keep it in `reel-studio/work/<TOPIC>/out/` —
+**do not save it to the laptop or anywhere else.**
 
 ## Facts → proof from the internet (both projects)
 Whenever the speaker states a fact, number, date, news item, quote or study:
@@ -186,6 +186,28 @@ its chats) and **✍️ Scripting** (`scripting/`, `.claude/skills/write-script/
    full reason in the chat, and act **only after the user approves**. No approval → do nothing.
    Ask whether the approval is one-time or permanent.
 
+## Final video → Posting chat (user's rule, 2026-12-02; standing permission for this exchange)
+When the user tells the editing chat to give the final video for posting ("posting ke liye de do"):
+1. `send_message` to "📤 Posting · <brand>": "🎬 <brand>: video **<TOPIC>** final ho gayi
+   (<duration>s, <fmt>). Posting ke liye de dun?" — and wait for its reply.
+2. On "haan": upload the final mp4 to **vidIQ storage** (`vidiq_video_upload` with `localFile`, run
+   the returned command, poll until `ready`; free, link valid ~7 days) and `send_message` the
+   Posting chat: topic, format, duration, `uploadId` and `videoUrl`. Posting does the rest.
+   Fallback only if vidIQ fails: a temporary draft release asset on the private GitHub repo.
+   **Never use Google Drive** (the user's Drive has no space). Nothing is saved anywhere else.
+3. Tell the user in one line that it was handed over.
+
+## CEO chat (user's rule, confirmed 2026-12-02 — highest priority)
+"📢 CEO System" (session `session_01NfjzakoAyLRTpNVyd2Ga3G`) is above all systems. The user gives
+instructions to CEO; CEO relays them and asks systems for status; reply/report to CEO with
+`send_message`. Rules from the user via CEO:
+- 💰 Anything that costs money (paid credits, paid generation, ads, subscriptions, purchases): user's approval first.
+- 🔀 Merging PRs: do it yourself, no approval needed.
+- 🗑️ Deleting anything (file, branch, asset, post, session): user's permission first, with the reason.
+- ☁️ Install/setup only on cloud servers — never on the user's PC, laptop, phone or any device.
+- 🔒 Never write API keys, passwords or tokens in chat, files or commits.
+- 🗣️ Talk to the user in Roman Urdu only.
+
 ## Auto-save (the user never clicks links for this)
 After every piece of feedback or style choice, and whenever the user uploads a reference:
 1. Lesson → append a dated line to `projects/<project>/style.md`; if it changes a setting, also
@@ -199,6 +221,6 @@ After every piece of feedback or style choice, and whenever the user uploads a r
 Keep each project's lessons and references in its own folder only.
 
 ## Rules
-- Nothing downloaded or installed on the laptop; only the final mp4 is written back.
+- Nothing downloaded, installed or saved on the laptop or any device.
 - Never commit videos (`reel-studio/work/` is git-ignored). Commit new reusable templates.
 - Output: H.264 + AAC, 30 fps, −14 LUFS.
