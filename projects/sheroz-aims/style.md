@@ -8,3 +8,14 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - 2026-11-30: Captions were too small/plain → bigger, formal + funky mix, Box style.
 - 2026-12-01: No colour grade/filter — original camera colours.
 - Drafts stay in chat; save to PC only after "final".
+
+## Imported from the laptop editing skill (style.md, Nov 30 – Dec 1, 2026) — exact values
+- Transcribe Urdu/Hinglish with Whisper `large-v3-turbo`, language `ur`; captions in Roman Urdu.
+- Screenshots / proof images in the lower part of the frame, below the hands: bottom edge ~160 px above the frame bottom, never over the face/head (`overlay_bottom: 160`, `overlay_max_h: 600`).
+- Check every cut for repeated words / false starts (also across cuts); a sentence said wrong → cut the whole sentence.
+- 1080×1920. Callout pop-ups in the sky/top strip above the head. End "follow" CTA card at the bottom under the hands. Captions at chest height (~y 1060). Emoji pops beside the head, not on it.
+- SFX: pops on callouts, whoosh on screenshot entrances, soft ding on reveal lines.
+- Captions = "Box" (v4, chosen): white Montserrat 800 ~70 px, 8 px black outline, sentence case, unspoken words ~72% opacity; keywords CAPS Montserrat 900 ~82 px, dark text in rounded colour boxes cycling yellow / aqua / pink, slight tilt, bounce-in (`look: kbox`). v3 Poppins 56/72 px was too small; plain all-caps stroked captions were "not up to the mark".
+- No colour filter by default (v5). If a look is asked for, show 3 stills first and keep it subtle.
+- B-roll cutaways on lines that describe an action / person / tool: portrait, ~1.7–2.4 s, 0.12 s fades + whoosh.
+- Drafts only in chat; save to the PC only when he says final. When he is unsure about a look, show 3 style stills side by side before rendering.

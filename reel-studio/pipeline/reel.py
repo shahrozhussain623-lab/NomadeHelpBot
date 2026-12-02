@@ -232,19 +232,36 @@ def render(work, edit_path, out, style):
         a, e = o["start"], o["end"]
         inputs += ["-loop", "1", "-t", f"{e - a:.3f}", "-i", o["file"]]
         mw = o.get("max_w", int(W * 0.87))
-        mh = o.get("max_h", int(H * 0.52) if H > W else int(H * 0.72))
+        mh = o.get("max_h", style.get("overlay_max_h") or (int(H * 0.52) if H > W else int(H * 0.72)))
         fc.append(f"[{n}:v]scale={mw}:{mh}:force_original_aspect_ratio=decrease,"
                   f"pad=iw+16:ih+16:8:8:white,fps={FPS},format=yuva420p,"
                   f"fade=t=in:st=0:d=0.18:alpha=1,"
                   f"fade=t=out:st={max(0, e - a - 0.18):.3f}:d=0.18:alpha=1,"
                   f"setpts=PTS-STARTPTS+{a}/TB[o{i}]")
-        fc.append(f"[{last}][o{i}]overlay=x=(W-w)/2:y={o.get('y', int(H * 0.094) if H > W else int(H * 0.08))}:eof_action=pass:"
+        fc.append(f"[{last}][o{i}]overlay=x=(W-w)/2:y={o['y'] if 'y' in o else (f"H-h-{style['overlay_bottom']}" if style.get('overlay_bottom') is not None else (int(H * 0.094) if H > W else int(H * 0.08)))}:eof_action=pass:"
                   f"enable='between(t,{a},{e})'[vo{i}]")
         last, n = f"vo{i}", n + 1
 
     # captions + titles (ASS, animated word highlight)
     ass = os.path.join(work, "captions.ass")
     words = edit.get("captions", [])
+    if cap.get("look") == "kbox" and words and cap.get("script") != "urdu":
+        # "Box" captions with coloured keyword boxes: rendered by Chromium, overlaid with alpha
+        pj, mov = os.path.join(work, "kbox_caps.json"), os.path.join(work, "kbox_caps.mov")
+        with open(pj, "w", encoding="utf-8") as f:
+            json.dump({"words": words, "max_words": cap["max_words"], "max_gap": cap["max_gap"],
+                       "size": cap.get("kbox_size", 70), "key_size": cap.get("kbox_key_size", 82),
+                       "center_y": int(H * cap.get("kbox_center", 0.552)),
+                       "box_colors": cap.get("kbox_colors", ["#FFD400", "#2EE6D6", "#FF5FA2"])},
+                      f, ensure_ascii=False)
+        run(["node", os.path.join(HERE, "..", "motion", "render.js"),
+             os.path.join(HERE, "..", "motion", "templates", "captions_kbox.html"), mov,
+             "--w", str(W), "--h", str(H), "--fps", str(FPS), "--dur", f"{total:.3f}",
+             "--params-file", pj])
+        inputs += ["-i", mov]
+        fc.append(f"[{last}][{n}:v]overlay=0:0:eof_action=pass[vcap]")
+        last, n = "vcap", n + 1
+        words = []
     if cap.get("script") == "urdu" and words:
         # Urdu captions: rendered by Chromium (correct right-to-left shaping), overlaid with alpha
         pj, mov = os.path.join(work, "urdu_caps.json"), os.path.join(work, "urdu_caps.mov")

@@ -1,7 +1,12 @@
 {
-  "enhance": {"video": false, "voice": true},
+  "enhance": {
+    "video": false,
+    "voice": true
+  },
   "voice_only_bg": "0x0B1418",
-  "silence": {"min_pause": 0.7},
+  "silence": {
+    "min_pause": 0.7
+  },
   "captions": {
     "script": "urdu",
     "look": "outline",
@@ -10,5 +15,9 @@
     "emphasis_color": "&H0080D8F5",
     "max_words": 4,
     "margin_v": 420
+  },
+  "transcribe": {
+    "model": "large-v3-turbo",
+    "lang": "ur"
   }
 }
