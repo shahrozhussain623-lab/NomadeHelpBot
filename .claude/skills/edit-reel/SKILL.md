@@ -128,6 +128,47 @@ Apply changes and re-render until the user says **final**, then copy to
 `Raw Videos\<TOPIC>\Final\` on the laptop and confirm the path.
 YouTube long video: also suggest title, description (with credits) and chapters from the words.
 
+## Facts → proof from the internet (both projects)
+Whenever the speaker states a fact, number, date, news item, quote or study:
+1. Search the **whole web** yourself (WebSearch / WebFetch) — the user never has to find links.
+   Any kind of website counts: social media, news, blogs, forums, gaming sites, wikis, company,
+   government, research, video pages — whatever the fact's real source is. This is your job, not
+   the user's: every spoken fact gets checked and, when it is true, gets a proof clip.
+   Use the place the fact actually comes from: the person's own post on **X/Twitter, Facebook,
+   Instagram, TikTok, LinkedIn or Reddit** (e.g. "the PM said this on X" → find that exact post),
+   official / government sites, reputable news, company pages, Wikipedia for general facts; for
+   Qur'an/hadith a recognised source (quran.com, sunnah.com) with the exact wording.
+   Social post links are opened through each platform's official public embed page (no login).
+2. If the fact is **wrong, outdated or unverifiable**, tell the user plainly before rendering
+   (brutally honest — no "yes sir") and suggest the corrected line.
+3. Make the proof clip in the cloud:
+   `node reel-studio/research/factproof.js "<url>" "<exact sentence on the page>" reel-studio/work/<TOPIC>/proof/<n> --w <W> --h <H>`
+   → `proof.mp4` (page opens, scrolls, marker draws in, red box, slow zoom), `proof.png`,
+   `proof_zoom.png` (close-up of the highlighted line), `proof.json` (url, title, time).
+4. Use `proof.mp4` as a 2–4 s `broll` at the moment the fact is said, or `proof_zoom.png` as an
+   `overlays` pop-up (with `click` SFX). Put the source (site + page title) in the post description.
+5. Exit code 3 / `"found": false` (page blocked, robot check, login wall, or text not there): use
+   another reliable source. Never bypass a robot check or login, never fake or edit a screenshot,
+   and never put words in someone's mouth — if the post cannot be found, tell the user.
+   Google's own results page blocks cloud browsers, so prove facts with the source page itself.
+
+## Missing capability → find it yourself (standing permission from the user)
+If the user asks for something this system cannot do yet (e.g. a 3D animation style, a new effect,
+a new source of assets), do NOT ask for permission and do NOT say it is impossible first:
+1. Search online for a **free and safe** way: an open-source repo, npm/pip package, free public
+   API, or an already-connected connector/plugin. Prefer well-known, maintained projects; pin
+   exact versions; no paid plans, no trials, no unknown binaries.
+2. Install it **only in this cloud container / repo** (add it to `reel-studio/install.sh` so every
+   session gets it). **Never install anything on the user's laptop, phone or any device.**
+3. Test it on a real render, commit and merge it (Auto-save rules), then continue the edit.
+4. Only if it needs the user's own sign-in (an account/connector) or a key, tell them in one line
+   exactly what to click.
+
+## Which chat does what
+- **"Pehle Khud (Cloud)"** and **"Sheroz Aims (Cloud)"**: all video work for that project.
+- **"Video editing automation system"**: builds and improves this system only — it does not edit
+  project videos. If asked there to edit a video, it refuses and points to the right chat.
+
 ## Auto-save (the user never clicks links for this)
 After every piece of feedback or style choice, and whenever the user uploads a reference:
 1. Lesson → append a dated line to `projects/<project>/style.md`; if it changes a setting, also
