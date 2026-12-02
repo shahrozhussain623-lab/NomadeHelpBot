@@ -1,0 +1,6 @@
+# History — pehle-khud
+
+One line per run, newest last:
+`date | IG followers | IG reach 7d | IG views 7d | IG eng rate | FB follows | FB reach 7d | posts 7d | issues`
+
+2026-12-02 | 0 | 0 | 0 | n/a (0 reach) | 0 | 0 | 0 | baseline: new page; IG bio empty, no link, 0 posts IG+FB

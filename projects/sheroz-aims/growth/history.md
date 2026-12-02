@@ -1,0 +1,6 @@
+# History — sheroz-aims
+
+One line per run, newest last:
+`date | IG followers | IG reach 7d | IG views 7d | IG eng rate | FB follows | FB reach 7d | posts 7d | issues`
+
+2026-12-02 | 29 | 63 | 134 | 11.1% (7/63) | 0 | 6 (impr.) | 0 | baseline; no post for 8 days (last reel 2026-11-24); last reel skip rate 74%, avg watch 9.2s; bio has no CTA, no link; FB Page 0 follows, ~0 reach; daily new-follower data hidden by Meta (<100 followers)
