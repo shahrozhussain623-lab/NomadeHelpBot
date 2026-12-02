@@ -37,6 +37,23 @@ followers), say "data nahi mila" and why.
 - If a connector is disconnected or a token expired, say so at the top of the alert and give the
   reconnect link from `mcp__Windsor_ai__get_connector_connect_info`.
 
+### Missing tool? Get it yourself (user's standing rule; do not ask the user first)
+If a question needs data or a capability that no available tool gives, do not stop and do not ask
+the user whether to look for one. Show one line first, e.g.
+`Is sawal ke liye mere paas sahi tool nahi tha, ab <tool> laga raha hoon (cloud mein, aap ke device par kuch download nahi hoga).`
+then look in this order:
+1. **Tools and connectors already on the account:** `ToolSearch` (search by keyword too);
+   Windsor has 350+ connectors (`get_connectors(include_not_yet_connected=True)`).
+2. **Plugins:** `SearchPlugins`, and if one fits, `SuggestPluginInstall`.
+3. **Public GitHub repos / open-source tools:** `add_repo`, or `pip`/`npm` install **inside this
+   cloud container only**.
+4. **Public web data:** WebSearch / web-fetch.
+Never install anything on the user's phone or PC. Free tools first; a paid connector only if it is
+already connected. Some steps only the account owner can do (a Meta/Google login screen, clicking
+"Add" on a plugin card, approving a permission prompt): give the one-click link or card, say
+exactly what to click, and carry on with the data you already have. After a new tool works, add
+it to the Tools section of this skill so the next run uses it directly.
+
 ### Windsor fields
 Instagram (`instagram`):
 - Profile: `username, name, biography, website, followers_count, follows_count, media_count`
