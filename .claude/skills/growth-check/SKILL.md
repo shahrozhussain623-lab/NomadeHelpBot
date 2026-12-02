@@ -152,6 +152,21 @@ On the first weekly run, if `profile.md` has no competitors, find 3–5 using vi
 (`vidiq_instagram_account_discovery` / outlier search) from the brand's niche and target audience.
 Write the handles and why each one was picked into `profile.md`. Re-check the list monthly.
 
+## Full pipeline (from the CEO chat, user-confirmed 2026-12-02)
+1. User asks (CEO or the editing chat) for a brand's video edit.
+2–5. "🎬 Video Editing · <brand>" takes the raw files itself, edits, shows output and changes in its
+   own chat, until the user writes "final".
+6. Editing → "📤 Posting · <brand>": video is final.
+7. **Posting → this Analytics chat: day + time** (our part, below).
+8. Posting shows caption + day/time to the user; never schedules without the user's "ok".
+9. Posting reminds the user every hour until approval.
+10. If the proposed time passes without approval, Posting asks **this chat again**: give a **new,
+    upcoming** day/time (never one that has already passed), then Posting shows it again.
+11. On "ok", Posting schedules/posts.
+**Fixed rule:** Sheroz Aims things go only to Sheroz Aims chats, Pehle Khud only to Pehle Khud
+chats, in every system. Never mix. Answer a time question only if it comes from the Posting chat of
+**this same brand**; a question about the other brand is refused and the user is told.
+
 ## Posting time + caption advice (for "📤 Posting · <brand>")
 When the brand's Posting chat asks for the best day and time for a video, answer **in this chat**
 (the Posting chat reads it here; do not send messages to it). Do not wait for the user.
@@ -169,6 +184,8 @@ When the brand's Posting chat asks for the best day and time for a video, answer
    last or next scheduled post. Pehle Khud: avoid Friday 12:30–2:30 pm (Jumu'ah) and prayer times;
    after Isha (≈ 8:30–10 pm) is a good slot.
 6. Pick a slot within the next 7 days, with the date.
+7. **Repeat question (time passed without approval):** check the current time (`date` in PKT) and
+   give a new slot that is still ahead, at least 1 hour from now. Never repeat a passed slot.
 
 **Caption instructions (the user asked for them; the old captions were weak):** take them from the
 newest report in `growth/reports/` and `growth/profile.md`, e.g. for Sheroz Aims: no typos (check
