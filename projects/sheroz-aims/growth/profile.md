@@ -25,4 +25,7 @@ something new about the brand in the "📊 Account Analytics · Sheroz Aims" cha
 - Bio: say who he helps and with what, plus a CTA (DM / link); add a link (WhatsApp or portfolio).
 
 ## Competitors
-To be found on the first weekly run (3–5 Urdu/Hindi performance-marketing creators).
+Found 2026-12-02 with vidIQ (niche: Meta/Google ads tips, Urdu/Hindi, 5K–300K followers):
+- @anuation_labs — 7.2K followers, ~2.5K avg views, posts almost daily; same niche and audience.
+- @shebin.ads — 8.9K followers, ~1K avg views; viral reels use a comment-keyword CTA.
+Add 1–3 Pakistani Urdu creators on the next monthly re-check.
