@@ -33,6 +33,17 @@ instructions there and the CEO relays the user's own words.
 5. 🔒 Never write API keys, passwords or tokens in chat, files or commits.
 6. Talk to the user in Roman Urdu.
 
+## Pipeline (user defined in the CEO chat, 2026-12-02)
+Script (✍️ Scripting · <brand>) → user records → 🎬 Video Editing · <brand> picks up raw videos/audio
+from the laptop, edits and shows the output in that chat → user's changes are applied and saved →
+user says "final" → 📤 Posting · <brand> → Posting takes day/time from 📊 Account Analytics · <brand>
+→ Posting shows caption + time to the user and schedules **only after the user's "ok"**.
+Scripting's part ends when the script is approved; it does not hand files to Editing or Posting itself
+(the handoff decision is still the user's).
+
+**Brand isolation (hard rule):** Sheroz Aims work goes only to Sheroz Aims chats in every system;
+Pehle Khud only to Pehle Khud chats. Never mix.
+
 ## Three systems (user's standing rule; highest priority)
 🎬 Video Editing (`edit-reel`, `reel-studio/`, `projects/*/README.md|style.*|references/`, tag `video-editing`),
 📊 Account Analytics (`growth-check`, `projects/*/growth/`, tag `account-analytics`) and
