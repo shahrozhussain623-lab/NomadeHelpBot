@@ -6,8 +6,8 @@ Talking-head reels/shorts — Sheroz on camera, speaking Urdu/Roman Urdu, about 
 ## Input / output (laptop `DESKTOP-VVSSR53`)
 - Input: `Desktop\My Content\Sheroz Aims\Raw Videos\<TOPIC>\` — numbered clips `1.mp4, 2.mp4 …`,
   screenshots named with the clip number (e.g. `3rd pic.jpeg` belongs to clip 3).
-- Output: `...\Raw Videos\<TOPIC>\Final\<TOPIC>_<format>_final.mp4` — **only after the user says final**.
-  Until then send drafts in the chat only.
+- Output: drafts and the final video stay **in the chat only** (nothing saved to the laptop). On request the
+  final goes to "📤 Posting · Sheroz Aims" (see the skill's handoff section).
 - Phone footage, small (478×850) — upscale to 1080×1920.
 
 ## Edit rules (learned from his feedback)

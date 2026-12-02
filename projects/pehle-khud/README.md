@@ -17,7 +17,8 @@ Maulana Ishaq Madni. Requirements gathered from the "Pehle Khud" chat (Dec 1, 20
 ## Input / output
 - Input: voice recording(s) `1.mp3/1.m4a/1.wav …` (+ optional references) in a folder he will
   name later. Voice-only files are supported by `reel.py assemble` (dark canvas, B-roll on top).
-- Output: same rule as other projects — `<folder>\Final\` after he says final.
+- Output: drafts and the final video stay **in the chat only**; on request the final goes to
+  "📤 Posting · Pehle Khud" (see the skill's handoff section).
 
 ## Edit rules
 1. On-screen text in **Urdu Nastaliq** (`urdu_text.html`, `headline.html`); captions in Urdu script.
