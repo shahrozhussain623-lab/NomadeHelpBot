@@ -42,14 +42,22 @@ skill, `posting/`, chats "📤 Posting · …", tag `posting`).
   folder; skip if already `current`). Copy only; never run tools on the laptop.
 - **Other chats:** `list_sessions` (find the chat by its exact title), `list_events` (read only,
   `kinds: ["user","assistant"]`, `limit: 100`), `send_message` (Analytics question only).
-- **Hosting the video for Meta:** Google Drive connector (`create_file` with a file reference
-  `sha256:<hash>:<abs path>`, `contentMimeType: video/mp4`, `disableConversionToGoogleType: true`;
-  `share_file` with `permissionId: "anyoneWithLink"`, `role: reader`; `trash_file` after posting).
-  Direct link for Meta: `https://drive.google.com/uc?export=download&id=<fileId>`.
-  Drive serves big files (> ~95 MB) behind a warning page that Meta cannot pass, so keep the upload
-  under 95 MB (re-encode with ffmpeg in the container if needed: `-c:v libx264 -crf 23 -preset slow
-  -c:a aac -b:a 128k -movflags +faststart`, same size and fps).
-- **Publishing (Windsor, accounts already connected):**
+- **Video link (vidIQ storage, free, 0 credits; no Google Drive: the user's Drive is low on space):**
+  `vidiq_video_upload(localFile: {path, sizeBytes, contentType: "video/mp4"}, title)` returns a shell
+  command: run it in the container (Bash, long timeout; tested 2026-12-02, works), then call
+  `vidiq_video_upload(uploadId)` until `ready`. Its `videoUrl` is a signed public link valid ~7 days;
+  calling `vidiq_video_upload(uploadId)` again gives a fresh link (do this right before publishing).
+  Max 299 MB. Save the `uploadId` in the queue file.
+- **Scheduler 1 — Metricool (preferred; user chose it 2026-12-02):** `getBrandSettings` → the brand's
+  `blogId` and timezone (Metricool brand names must match: "Sheroz Aims", "Pehle Khud").
+  `createScheduledPost(blogId, date, info)` with `providers: [{network:"instagram"},{network:"facebook"}]`,
+  `media: [videoUrl]`, `text: caption`, `publicationDate: {dateTime, timezone: "Asia/Karachi"}`,
+  `autoPublish: true`, `instagramData: {type:"REEL", showReelOnFeed:true}`,
+  `facebookData: {type:"REEL"}` (longer than 90 s or landscape → `"POST"`). Metricool copies the video
+  when it is scheduled and publishes on its own at the time: nothing has to stay on. Check with
+  `getScheduledPosts`; change with `updateScheduledPost`. If the brand has no IG/FB connected in
+  Metricool, give the user the connect link the tool returns and use Scheduler 2 meanwhile.
+- **Scheduler 2 — Windsor + our own scheduled task (fallback, accounts already connected):**
   - Instagram: `execute_action(connector: "instagram", action: "create_video_post", account: <IG id>,
     params: {video_url, caption, share_to_feed: true, thumb_offset?})`. It publishes **immediately**
     (Instagram's API cannot schedule), so it is called at the chosen time (see "Scheduling").
@@ -111,24 +119,27 @@ Nothing is published or scheduled before the user's own "ok" for this exact vide
 Changes → show the updated plan again. Their edits to the caption are lessons (save, see Saving).
 
 ### 5. Schedule (after "ok")
-1. Upload `video.mp4` to Drive now (folder "Posting temp", created once; private, not shared yet),
-   so the laptop does not have to be on at posting time. Save `{brand, topic, driveFileId, caption,
-   time, ig/fb account}` to `posting/brands/<brand>/queue/<date>_<topic>.json` and commit it.
-2. Create a one-shot scheduled task in this chat for the exact time
-   (`create_trigger` with `run_once_at: "<YYYY-MM-DDTHH:MM:00>[Asia/Karachi]"`, initiation
-   `human_request`) whose prompt is: `Posting time: <brand> "<TOPIC>". Queue file posting/brands/<brand>/queue/<file>.json. Run step 6 of the post-video skill.`
-   The time must be at least 10 minutes away; if Analytics' time already passed, say so and ask.
-3. Confirm: "<din> <time> PKT ko Instagram + Facebook par chali jayegi." plus how to cancel ("cancel kar do").
-   Cancel → `delete_trigger`, trash the Drive file, mark the queue entry cancelled.
+1. Upload the video to vidIQ storage (see Tools) and save `{brand, topic, uploadId, caption, time,
+   scheduler, ig/fb account}` to `posting/brands/<brand>/queue/<date>_<topic>.json`; commit it.
+2. **Metricool connected for this brand** → `createScheduledPost` at the approved time. Done: Metricool
+   posts it. Save the `plannerUrl` in the queue file.
+3. **Otherwise (Windsor)** → one-shot scheduled task in this chat (`create_trigger`, `run_once_at:
+   "<YYYY-MM-DDTHH:MM:00>[Asia/Karachi]"`, initiation `human_request`) with the prompt
+   `Posting time: <brand> "<TOPIC>". Queue file posting/brands/<brand>/queue/<file>.json. Run step 6 of the post-video skill.`
+4. The time must be at least 10 minutes away; if Analytics' time already passed, say so and ask.
+5. Confirm: "<din> <time> PKT ko Instagram + Facebook par chali jayegi." and how to cancel
+   ("cancel kar do" → delete it in Metricool / `delete_trigger`, mark the queue entry cancelled).
 
-### 6. At posting time (fired by the scheduled task)
-1. Read the queue file. `share_file` (anyoneWithLink, reader), build the direct link.
-2. Instagram `create_video_post`, then Facebook `create_reel` (account IDs from the table, re-checked).
-   One fails → still do the other, then report the failure with Windsor's exact message. Do not retry a
-   failed publish blindly: check with `get_data` whether it went out first (no double posts).
-3. After both finish: `trash_file` the Drive copy (the public link stops working).
-4. Get the permalinks, append a line to `log.md`, move the queue file to `queue/done/`, and send a push
-   notification: `<Brand>: "<TOPIC>" reel post ho gayi (IG + FB).` with the links in the chat.
+### 6. At posting time
+- **Metricool:** nothing to do at the time. Next time the chat is used (or on a scheduled check 30
+  minutes after the time, created in step 5 with `send_later`), confirm with Windsor `get_data` that
+  the reel is live, then log it (below).
+- **Windsor:** read the queue file, refresh `videoUrl` with `vidiq_video_upload(uploadId)`, then
+  Instagram `create_video_post` and Facebook `create_reel` (account IDs re-checked against the table).
+  One fails → still do the other, report Windsor's exact message; before any retry check with
+  `get_data` that it did not already go out (no double posts).
+- Both: get the permalinks, append a line to `log.md`, move the queue file to `queue/done/`, push
+  notification `<Brand>: "<TOPIC>" reel post ho gayi (IG + FB).` with the links in the chat.
 
 ## Saving (automatic; the user never clicks anything)
 - Caption feedback → dated lesson in `posting/brands/<brand>/caption-guide.md` (Lessons section).
