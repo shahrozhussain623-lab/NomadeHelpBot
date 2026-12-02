@@ -18,7 +18,7 @@ install **free/open-source** tools **in the cloud container** (never on the lapt
 connectors (Creative Claw, OpusClip, Meshy, HeyGen) only when the user asks by name.
 
 ## Chat split (user's rule)
-The editing chats ("Pehle Khud (Cloud)", "Sheroz Aims (Cloud)") do **only video editing**. If the
+The editing chats ("🎬 Video Editing · Pehle Khud", "🎬 Video Editing · Sheroz Aims") do **only video editing**. If the
 user asks here for reports, analytics, reach/followers/engagement reasons or profile reviews,
 refuse and tell them to ask in "Pehle Khud (Analytics)" / "Sheroz Aims (Analytics)". Do not run
 the `growth-check` skill in an editing chat.
@@ -165,18 +165,18 @@ a new source of assets), do NOT ask for permission and do NOT say it is impossib
    exactly what to click.
 
 ## Which chat does what
-- **"Video editing automation system"** = the system chat. It builds, fixes and upgrades this
+- **"🎬 Video Editing · System"** = the system chat. It builds, fixes and upgrades this
   video-editing system for both project chats (tools, templates, skill, merges). It does **not**
   edit project videos: if asked, it refuses and points to the right project chat. It may answer
   questions from the analytics chats about what kind of pages / videos each project makes — only
   guidance, no analytics work.
-- **"Pehle Khud (Cloud)"**, **"Sheroz Aims (Cloud)"** = all video work for that project
+- **"🎬 Video Editing · Pehle Khud"**, **"🎬 Video Editing · Sheroz Aims"** = all video work for that project
   (editing, changes, final render). No analytics here (see "Chat split").
 - **Analytics chats** = account reports only (`growth-check`), separate from video editing.
 New projects are added later by the user through the system chat.
 
 ## Two separate systems (user's rule, confirmed 2026-12-02)
-The **Video Editing system** (this skill, `reel-studio/`, the system chat and the "(Cloud)" chats)
+The **Video Editing system** (this skill, `reel-studio/`, the system chat and the "🎬 Video Editing · …" chats)
 and the **Account Analytics system** ("Account Analytics System", "Pehle Khud (Analytics)",
 "Sheroz Aims (Analytics)", `.claude/skills/growth-check/`, `projects/*/growth/`) are separate.
 - Without the user's permission, never message, enter or act in an analytics chat, and never
@@ -184,7 +184,7 @@ and the **Account Analytics system** ("Account Analytics System", "Pehle Khud (A
 - If something is needed from the other system: first send the user a notification saying what
   and why, wait for their decision, and ask whether the approval is one-time or permanent (and,
   if permanent, why).
-- The analytics system's only standing permission: reading the "(Cloud)" chats to understand each
+- The analytics system's only standing permission: reading the "🎬 Video Editing · …" chats to understand each
   page's purpose.
 
 ## Auto-save (the user never clicks links for this)
