@@ -165,9 +165,15 @@ a new source of assets), do NOT ask for permission and do NOT say it is impossib
    exactly what to click.
 
 ## Which chat does what
-- **"Pehle Khud (Cloud)"** and **"Sheroz Aims (Cloud)"**: all video work for that project.
-- **"Video editing automation system"**: builds and improves this system only — it does not edit
-  project videos. If asked there to edit a video, it refuses and points to the right chat.
+- **"Video editing automation system"** = the system chat. It builds, fixes and upgrades this
+  video-editing system for both project chats (tools, templates, skill, merges). It does **not**
+  edit project videos: if asked, it refuses and points to the right project chat. It may answer
+  questions from the analytics chats about what kind of pages / videos each project makes — only
+  guidance, no analytics work.
+- **"Pehle Khud (Cloud)"**, **"Sheroz Aims (Cloud)"** = all video work for that project
+  (editing, changes, final render). No analytics here (see "Chat split").
+- **Analytics chats** = account reports only (`growth-check`), separate from video editing.
+New projects are added later by the user through the system chat.
 
 ## Auto-save (the user never clicks links for this)
 After every piece of feedback or style choice, and whenever the user uploads a reference:
