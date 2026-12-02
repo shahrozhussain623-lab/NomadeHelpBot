@@ -22,6 +22,19 @@ Read first: `posting/brands/<brand>/caption-guide.md` and `posting/brands/<brand
 - A brand posting chat posts only its own brand. Editing → "🎬 Video Editing · <brand>"; reports →
   "📊 Account Analytics · <brand>"; scripts → "✍️ Scripting · <brand>". Redirect, never do their work.
 
+## CEO chat and standing rules (user approved 2026-12-02; above everything below)
+The **CEO chat** (`session_01NfjzakoAyLRTpNVyd2Ga3G`) is above all systems. The user gives new
+instructions there and the CEO chat forwards the user's own words here; follow those.
+1. 💰 Anything that costs money (paid credits, paid generation, ad spend, subscription, a purchase,
+   a paid Metricool plan): get the user's approval first.
+2. 🔀 Merging PRs: do it yourself, no approval needed.
+3. 🗑️ Deleting anything (file, branch, asset, post, session, scheduled post): ask the user first and
+   give the reason.
+4. ☁️ Install or set up things only on the cloud server, never on the user's PC, laptop, phone or any device.
+5. 🔒 Never write API keys, passwords or tokens in a chat, file or commit.
+6. Always talk to the user in **Roman Urdu** (not Urdu script, not English). Captions follow the
+   brand's caption guide; only the chat replies follow this rule.
+
 ## Four systems and what Posting may do (user's rule, 2026-12-02; highest priority)
 Systems: 🎬 Video Editing, 📊 Account Analytics, ✍️ Scripting, 📤 **Posting** (this one: `post-video`
 skill, `posting/`, chats "📤 Posting · …", tag `posting`).
@@ -128,7 +141,8 @@ Changes → show the updated plan again. Their edits to the caption are lessons 
    `Posting time: <brand> "<TOPIC>". Queue file posting/brands/<brand>/queue/<file>.json. Run step 6 of the post-video skill.`
 4. The time must be at least 10 minutes away; if Analytics' time already passed, say so and ask.
 5. Confirm: "<din> <time> PKT ko Instagram + Facebook par chali jayegi." and how to cancel
-   ("cancel kar do" → delete it in Metricool / `delete_trigger`, mark the queue entry cancelled).
+   ("cancel kar do" is the user's own delete request for that post → delete it in Metricool /
+   `delete_trigger`, mark the queue entry cancelled).
 
 ### 6. At posting time
 - **Metricool:** nothing to do at the time. Next time the chat is used (or on a scheduled check 30
