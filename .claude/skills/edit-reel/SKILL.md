@@ -32,8 +32,12 @@ the `growth-check` skill in an editing chat.
 | youtube video, long video | `youtube` | 1920×1080 |
 Asset orientation: `portrait` for reel/short, `landscape` for youtube.
 
-## Folder layout (Windows laptop `DESKTOP-VVSSR53`)
-`...\Raw Videos\<TOPIC>\` — only `<TOPIC>` changes. Shared Remote Control folder = **Raw Videos**.
+## Folder layout (Windows laptop `DESKTOP-VVSSR53`) — pipeline rule from CEO, 2026-12-02
+- The **editing chat itself** attaches the laptop and reads the raw videos/audio (CEO never does).
+- Path: `Desktop\My Content\<Pehle Khud | Sheroz Aims>\...`. **The exact path is still to come from
+  the user.** Until `projects/<project>/README.md` has it, ask the user for the path — do NOT fall back
+  to the old `Raw Videos\<TOPIC>` layout.
+- Laptop: read files only. Never download, install or save anything there.
 Input: numbered videos (`1.mp4`…) or, for voice-only projects, numbered voice files (`1.m4a`, `1.mp3`, `1.wav`…) + numbered screenshots (`2.png`…). Voice-only = dark canvas; cover the whole timeline with B-roll/animations. Output: the final video stays in the project chat (never written to the laptop).
 
 ## 0. Prepare the cloud container (only what is missing)
@@ -186,16 +190,20 @@ its chats) and **✍️ Scripting** (`scripting/`, `.claude/skills/write-script/
    full reason in the chat, and act **only after the user approves**. No approval → do nothing.
    Ask whether the approval is one-time or permanent.
 
-## Final video → Posting chat (user's rule, 2026-12-02; standing permission for this exchange)
-When the user tells the editing chat to give the final video for posting ("posting ke liye de do"):
-1. `send_message` to "📤 Posting · <brand>": "🎬 <brand>: video **<TOPIC>** final ho gayi
-   (<duration>s, <fmt>). Posting ke liye de dun?" — and wait for its reply.
+## Final video → Posting chat (pipeline from CEO, user-confirmed 2026-12-02)
+Pipeline: user asks for an edit → editing chat reads the laptop → edits and shows drafts **in this
+brand's chat** → user's changes are applied and saved as lessons → user writes **"final"** → hand over:
+1. As soon as the user says **final**: send the final mp4 in the chat, then `send_message` to
+   "📤 Posting · <brand>": "🎬 <brand>: video **<TOPIC>** final hai, post karni hai (<duration>s, <fmt>).
+   Video de dun?" — and wait for its reply.
 2. On "haan": upload the final mp4 to **vidIQ storage** (`vidiq_video_upload` with `localFile`, run
    the returned command, poll until `ready`; free, link valid ~7 days) and `send_message` the
-   Posting chat: topic, format, duration, `uploadId` and `videoUrl`. Posting does the rest.
-   Fallback only if vidIQ fails: a temporary draft release asset on the private GitHub repo.
-   **Never use Google Drive** (the user's Drive has no space). Nothing is saved anywhere else.
-3. Tell the user in one line that it was handed over.
+   Posting chat: topic, format, duration, `uploadId` and `videoUrl`. Fallback only if vidIQ fails:
+   a temporary draft release asset on the private GitHub repo. **Never Google Drive.**
+3. Tell the user in one line that it was handed to Posting. From here Posting takes over (Analytics
+   time, caption, the user's "ok", hourly reminders, scheduling) — the editing chat does not post.
+**Never mix brands:** Sheroz Aims material only in Sheroz Aims chats/files, Pehle Khud only in Pehle
+Khud chats/files — in every system.
 
 ## CEO chat (user's rule, confirmed 2026-12-02 — highest priority)
 "📢 CEO System" (session `session_01NfjzakoAyLRTpNVyd2Ga3G`) is above all systems. The user gives
