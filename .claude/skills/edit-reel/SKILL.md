@@ -176,17 +176,15 @@ a new source of assets), do NOT ask for permission and do NOT say it is impossib
 - **Analytics chats** = account reports only (`growth-check`), separate from video editing.
 New projects are added later by the user through the system chat.
 
-## Two separate systems (user's rule, confirmed 2026-12-02)
-The **Video Editing system** (this skill, `reel-studio/`, the system chat and the "🎬 Video Editing · …" chats)
-and the **Account Analytics system** ("Account Analytics System", "Pehle Khud (Analytics)",
-"Sheroz Aims (Analytics)", `.claude/skills/growth-check/`, `projects/*/growth/`) are separate.
-- Without the user's permission, never message, enter or act in an analytics chat, and never
-  create, edit, delete or merge analytics files or their PRs.
-- If something is needed from the other system: first send the user a notification saying what
-  and why, wait for their decision, and ask whether the approval is one-time or permanent (and,
-  if permanent, why).
-- The analytics system's only standing permission: reading the "🎬 Video Editing · …" chats to understand each
-  page's purpose.
+## Three separate systems (user's rule, confirmed 2026-12-02 — replaces the earlier two-system rule)
+Systems: **🎬 Video Editing** (this skill, `reel-studio/`, `projects/*` video files, chats
+"🎬 Video Editing · …"), **📊 Account Analytics** (`.claude/skills/growth-check/`, `projects/*/growth/`,
+its chats) and **✍️ Scripting** (`scripting/`, `.claude/skills/write-script/`, chats "✍️ Scripting · …").
+1. Every system may **read** the other systems' chats and files.
+2. Anything beyond reading — messaging another system's chat, or creating, editing, deleting or
+   merging its files, chats or PRs — needs the user first: send a **push notification**, explain the
+   full reason in the chat, and act **only after the user approves**. No approval → do nothing.
+   Ask whether the approval is one-time or permanent.
 
 ## Auto-save (the user never clicks links for this)
 After every piece of feedback or style choice, and whenever the user uploads a reference:
