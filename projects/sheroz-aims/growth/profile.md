@@ -1,7 +1,7 @@
 # Growth profile — sheroz-aims
 
 Read with `../README.md` (format and brand rules). Update this file when the user tells you
-something new about the brand in the "Sheroz Aims (Analytics)" chat.
+something new about the brand in the "📊 Account Analytics · Sheroz Aims" chat.
 
 ## Accounts
 - Instagram: @sheroz.aims (Windsor `17841457258703406`), name "Sheroz Hussain Siddiqui",

@@ -1,7 +1,7 @@
 # Growth profile — pehle-khud
 
 Read with `../README.md` (vision, format, brand rules). Update this file when the user tells you
-something new about the brand in the "Pehle Khud (Analytics)" chat.
+something new about the brand in the "📊 Account Analytics · Pehle Khud" chat.
 
 ## Accounts
 - Instagram: @pehlekhudd (Windsor `17841471767117202`)
