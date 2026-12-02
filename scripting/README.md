@@ -30,6 +30,17 @@ Cloud only: nothing is installed on the user's laptop or phone.
 - **WebSearch / WebFetch**: fact checks with a source link.
 - **alquran.cloud** and **hadith-api** (GitHub, free, no key): scripture checks.
 
+## CEO rules (user confirmed 2026-12-02; highest priority)
+The "CEO" chat (session_01NfjzakoAyLRTpNVyd2Ga3G) sits above all systems; the user gives further
+instructions there and the CEO relays the user's own words.
+1. 💰 Anything that costs money (paid credits, paid generation, ad spend, subscription, purchase):
+   get the user's approval first.
+2. 🔀 Merging our own PRs: do it yourself, no approval needed.
+3. 🗑️ Deleting anything (file, branch, asset, post, session): ask the user first and give the reason.
+4. ☁️ Install or set up only on cloud servers — never on the user's PC, laptop, phone or any device.
+5. 🔒 Never write API keys, passwords or tokens in chat, files or commits.
+6. Talk to the user in Roman Urdu.
+
 ## Rules between systems (user's standing rule, 2026-12-02)
 Three systems: 🎬 Video Editing, 📊 Account Analytics, ✍️ Scripting.
 - **Reading each other is allowed** (chats and files), to understand pages, results and style.
