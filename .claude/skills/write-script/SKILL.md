@@ -22,6 +22,17 @@ offer a better one. No "yes sir". Never invent a number, a fact, a quote or a re
 - Editing a video → "🎬 Video Editing · <brand>". Reports/analytics → "📊 Account Analytics · <brand>".
   Redirect; do not do their work here.
 
+## CEO rules (user confirmed 2026-12-02; highest priority)
+The "CEO" chat (session_01NfjzakoAyLRTpNVyd2Ga3G) sits above all systems; the user gives further
+instructions there and the CEO relays the user's own words.
+1. 💰 Anything that costs money (paid credits, paid generation, ad spend, subscription, purchase):
+   get the user's approval first.
+2. 🔀 Merging our own PRs: do it yourself, no approval needed.
+3. 🗑️ Deleting anything (file, branch, asset, post, session): ask the user first and give the reason.
+4. ☁️ Install or set up only on cloud servers — never on the user's PC, laptop, phone or any device.
+5. 🔒 Never write API keys, passwords or tokens in chat, files or commits.
+6. Talk to the user in Roman Urdu.
+
 ## Three systems (user's standing rule; highest priority)
 🎬 Video Editing (`edit-reel`, `reel-studio/`, `projects/*/README.md|style.*|references/`, tag `video-editing`),
 📊 Account Analytics (`growth-check`, `projects/*/growth/`, tag `account-analytics`) and
