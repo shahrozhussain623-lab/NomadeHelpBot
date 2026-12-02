@@ -15,7 +15,8 @@ project's `style.md` (never to another project's).
 
 Reply in simple Roman Urdu. Code: `reel-studio/`. The user has given standing permission to
 install **free/open-source** tools **in the cloud container** (never on the laptop). Paid
-connectors (Creative Claw, OpusClip, Meshy, HeyGen) only when the user asks by name.
+connectors (Creative Claw, OpusClip / AI Producer, Meshy, HeyGen) are NOT part of this system — they
+use credits. Use them only if the user asks by name, and warn that it may cost credits.
 
 ## Chat split (user's rule)
 The editing chats ("🎬 Video Editing · Pehle Khud", "🎬 Video Editing · Sheroz Aims") do **only video editing**. If the
@@ -59,7 +60,7 @@ Exit 2 / `NO_CONTENT` → same "No videos available" message. Tell the user the 
 
 ## 3. Transcribe → Roman Urdu
 ```bash
-python3 reel-studio/pipeline/transcribe.py reel-studio/work/<TOPIC>/audio16k.wav reel-studio/work/<TOPIC>/words.json
+python3 reel-studio/pipeline/transcribe.py reel-studio/work/<TOPIC>/audio16k.wav reel-studio/work/<TOPIC>/words.json --model <style.transcribe.model> --lang <style.transcribe.lang>   # both projects: large-v3-turbo, ur
 ```
 (`--model medium` for better accuracy.)
 **Repeats / false starts / wrong sentences:** find them in the words (same word twice, a sentence
