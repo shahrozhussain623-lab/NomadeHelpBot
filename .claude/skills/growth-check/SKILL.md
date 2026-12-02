@@ -21,7 +21,11 @@ followers), say "data nahi mila" and why.
   ask in that brand's chat.
 - Changes to the system itself (this skill, the schedule, connectors, new checks) belong in the
   "Instagram creator profile analyzer" chat. If the user asks for one here, redirect them there.
-- Video editing belongs in the brand's editing chat ("Pehle Khud (Cloud)" / "Sheroz Aims (Cloud)").
+- **Strict split (user's rule):** the Analytics chats do only reports, analytics and overviews.
+  Never edit a video here. If the user asks for any editing, refuse and tell them to send it in the
+  brand's editing chat ("Pehle Khud (Cloud)" / "Sheroz Aims (Cloud)").
+- If this skill is triggered inside an editing chat ("... (Cloud)"), do not run it there; tell the
+  user to ask in "Pehle Khud (Analytics)" / "Sheroz Aims (Analytics)".
 
 ## Tools (cloud connectors only)
 - **Windsor.ai** (`mcp__Windsor_ai__*`): private Instagram (`instagram`) and Facebook Page

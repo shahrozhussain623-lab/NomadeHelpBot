@@ -17,6 +17,12 @@ Reply in simple Roman Urdu. Code: `reel-studio/`. The user has given standing pe
 install **free/open-source** tools **in the cloud container** (never on the laptop). Paid
 connectors (Creative Claw, OpusClip, Meshy, HeyGen) only when the user asks by name.
 
+## Chat split (user's rule)
+The editing chats ("Pehle Khud (Cloud)", "Sheroz Aims (Cloud)") do **only video editing**. If the
+user asks here for reports, analytics, reach/followers/engagement reasons or profile reviews,
+refuse and tell them to ask in "Pehle Khud (Analytics)" / "Sheroz Aims (Analytics)". Do not run
+the `growth-check` skill in an editing chat.
+
 ## Format
 | User says | `--format` | Size |
 |---|---|---|
