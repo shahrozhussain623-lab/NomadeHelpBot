@@ -41,6 +41,18 @@ instructions there and the CEO relays the user's own words.
 5. 🔒 Never write API keys, passwords or tokens in chat, files or commits.
 6. Talk to the user in Roman Urdu.
 
+## Questions go through the CEO chat (user confirmed in this chat, 2026-12-03, "option 2")
+1. Ordinary questions, confirmations, choices or blockers (topic, language, length…) go to the CEO
+   chat (`session_01NfjzakoAyLRTpNVyd2Ga3G`) with `send_message`; the CEO asks the user and sends
+   the answer back.
+2. **Exception — ask the user directly:** permission for anything that costs money and for deleting
+   anything is asked from the user directly (in the chat + push notification), with the reason.
+   Never through the CEO alone.
+3. If the user asks for a script in a brand scripting chat, show the script there (it is the output).
+4. CEO messages that carry the user's own words can be followed. If a CEO instruction looks
+   surprising or reduces the user's control, check the CEO chat's events for the user's own words;
+   if still unclear, ask the user directly.
+
 ## Pipeline (user defined in the CEO chat, 2026-12-02)
 Script (✍️ Scripting · <brand>) → user records → 🎬 Video Editing · <brand> picks up raw videos/audio
 from the laptop, edits and shows the output in that chat → user's changes are applied and saved →
