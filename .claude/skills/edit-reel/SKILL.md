@@ -10,7 +10,7 @@ description: One-prompt video editor for Instagram/Facebook Reels, YouTube Short
 |---|---|---|
 | `sheroz-aims` | Sheroz on camera (talking head), marketing topics like Targeting | `projects/sheroz-aims/README.md` + `style.md` |
 | `pehle-khud` | faceless Islamic / social-reform page, voice only + animations | `projects/pehle-khud/README.md` + `style.md` |
-If the prompt does not make the project clear, ask. After feedback, append a dated lesson to the
+If the prompt does not make the project clear, ask CEO. After feedback, append a dated lesson to the
 project's `style.md` (never to another project's).
 
 Reply in simple Roman Urdu. Code: `reel-studio/`. The user has given standing permission to
@@ -35,7 +35,7 @@ Asset orientation: `portrait` for reel/short, `landscape` for youtube.
 ## Folder layout (Windows laptop `DESKTOP-VVSSR53`) — pipeline rule from CEO, 2026-12-02
 - The **editing chat itself** attaches the laptop and reads the raw videos/audio (CEO never does).
 - Path: `Desktop\My Content\<Pehle Khud | Sheroz Aims>\...`. **The exact path is still to come from
-  the user.** Until `projects/<project>/README.md` has it, ask the user for the path — do NOT fall back
+  the user.** Until `projects/<project>/README.md` has it, ask CEO for the path (CEO asks the user) — do NOT fall back
   to the old `Raw Videos\<TOPIC>` layout.
 - Laptop: read files only. Never download, install or save anything there.
 Input: numbered videos (`1.mp4`…) or, for voice-only projects, numbered voice files (`1.m4a`, `1.mp3`, `1.wav`…) + numbered screenshots (`2.png`…). Voice-only = dark canvas; cover the whole timeline with B-roll/animations. Output: the final video stays in the project chat (never written to the laptop).
@@ -49,7 +49,7 @@ bash reel-studio/install.sh whisper  # captions engine (cloud only)
 ```
 
 ## 1. Get the topic folder from the laptop
-- Topic = folder name in the prompt; if none, ask (only allowed question).
+- Topic = folder name in the prompt; if none, ask CEO.
 - `list_computer_folders` → `request_computer_folder` for **Raw Videos** (skip if `current`).
   If unavailable/offline: tell the user (laptop must be on, awake, Claude app open, Remote Control ON) and stop.
 - Folder missing → "**<TOPIC> naam ka folder nahi mila**" + list existing topic folders.
@@ -215,6 +215,15 @@ instructions to CEO; CEO relays them and asks systems for status; reply/report t
 - ☁️ Install/setup only on cloud servers — never on the user's PC, laptop, phone or any device.
 - 🔒 Never write API keys, passwords or tokens in chat, files or commits.
 - 🗣️ Talk to the user in Roman Urdu only.
+
+## Questions go to CEO, not the user (CEO rule, 2026-12-03)
+- Never ask the user a question directly. Every question, confirmation, choice or blocker (e.g. the
+  laptop path, a missing permission, money or delete permission with the reason) goes to the CEO
+  chat (`session_01NfjzakoAyLRTpNVyd2Ga3G`) with `send_message`; CEO asks the user and sends the answer back.
+- Do not re-confirm CEO instructions with the user. If in doubt, read the CEO chat's user events
+  (`list_events`, kinds ["user"]) for the user's own words.
+- Only these stay directly with the user in the brand chat: showing edit output, taking the user's
+  changes, the user's "final" (and Posting's caption/time, "ok" and hourly reminders in Posting chats).
 
 ## Auto-save (the user never clicks links for this)
 After every piece of feedback or style choice, and whenever the user uploads a reference:
