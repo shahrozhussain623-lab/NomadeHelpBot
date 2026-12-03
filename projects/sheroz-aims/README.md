@@ -4,6 +4,7 @@ Talking-head reels/shorts — Sheroz on camera, speaking Urdu/Roman Urdu, about 
 (first video: **Targeting**). Requirements gathered from the "Sheroz Aims" chat (Nov 30 – Dec 1, 2026).
 
 ## Input / output (laptop `DESKTOP-VVSSR53`)
+- Raw videos root (**confirmed by the user, 2026-12-03**): `Desktop\My Content\Sheroz Aims\Raw Videos`
 - Input: `Desktop\My Content\Sheroz Aims\Raw Videos\<TOPIC>\` — numbered clips `1.mp4, 2.mp4 …`,
   screenshots named with the clip number (e.g. `3rd pic.jpeg` belongs to clip 3).
 - Output: drafts and the final video stay **in the chat only** (nothing saved to the laptop). On request the
