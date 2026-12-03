@@ -6,3 +6,4 @@ One line per run, newest last:
 2026-12-02 | 29 | 63 | 134 | 11.1% (7/63) | 0 | 6 (impr.) | 0 | baseline; no post for 8 days (last reel 2026-11-24); last reel skip rate 74%, avg watch 9.2s; bio has no CTA, no link; FB Page 0 follows, ~0 reach; daily new-follower data hidden by Meta (<100 followers)
 2026-12-02 | 29 | 63 | 134 | 11.1% (7/63) | 0 | 6 (impr.) | 0 | full audit: see reports/2026-12-02.md; pinned reel off-niche; plays ceiling ~280; 0 comments CTA
 2026-12-02 (evening) | 29 | 28 | 69 | 10.7% (3/28) | 0 | 3 (impr.) | 0 | no post for 8 days; reach falling to ~0/day; bio/link still unchanged; FB 0 follows
+2026-12-03 | 29 | 13 | 37 | 7.7% (1/13) | 0 | 0 (impr.) | 0 | no post for 9 days; reach 0 for 2 days; bio/link unchanged; FB 0 impressions; next reel advised Sun 7 Dec 21:00 PKT
