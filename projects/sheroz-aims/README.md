@@ -5,6 +5,8 @@ Talking-head reels/shorts — Sheroz on camera, speaking Urdu/Roman Urdu, about 
 
 ## Input / output (laptop `DESKTOP-VVSSR53`)
 - Raw videos root (**confirmed by the user, 2026-12-03**): `Desktop\My Content\Sheroz Aims\Raw Videos`
+- How a job starts (user, 2026-12-03): the user only says e.g. "Targeting ki video edit kar do". Find the folder
+  with that name inside `Raw Videos`, take its videos in their number order (1, 2, 3 …) and edit them. No other questions needed.
 - Input: `Desktop\My Content\Sheroz Aims\Raw Videos\<TOPIC>\` — numbered clips `1.mp4, 2.mp4 …`,
   screenshots named with the clip number (e.g. `3rd pic.jpeg` belongs to clip 3).
 - Output: drafts and the final video stay **in the chat only** (nothing saved to the laptop). On request the
