@@ -19,3 +19,8 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - No colour filter by default (v5). If a look is asked for, show 3 stills first and keep it subtle.
 - B-roll cutaways on lines that describe an action / person / tool: portrait, ~1.7–2.4 s, 0.12 s fades + whoosh.
 - Drafts only in chat; save to the PC only when he says final. When he is unsure about a look, show 3 style stills side by side before rendering.
+- 2026-12-03 (Meta Ads reel): cut the start where he sets the mic; cut doubled words at clip joins (e.g. a second "pehle"); no noise blobs at the start of a clip (makes a weird cut).
+- 2026-12-03: a repeated phrase like "interesting right?" said twice → keep only one.
+- 2026-12-03: NO click/odd sound on screenshot pop-ups — at most a very soft whoosh (−17 dB).
+- 2026-12-03: zoom in/out ONLY on important lines or to build suspense (≈1 per 8–10 s, not every 3–5 s); put music hits on them: riser before a suspense zoom, thud on a punch-in.
+- 2026-12-03: always add real B-roll videos (Pixabay) on lines about an action/person/tool — callouts alone are not enough.
