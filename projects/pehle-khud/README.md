@@ -34,3 +34,7 @@ Maulana Ishaq Madni. Requirements gathered from the "Pehle Khud" chat (Dec 1, 20
 Lessons from future feedback go in `style.md`.
 
 Growth monitoring (Instagram + Facebook analysis): `growth/` and the `growth-check` skill.
+
+## Laptop path (from the user, 2026-12-03)
+Voice recordings: `Desktop\My Content\Pelhe Khud\Recording` (folder name spelled "Pelhe" as the user gave it).
+Read only — nothing is saved to the laptop.
