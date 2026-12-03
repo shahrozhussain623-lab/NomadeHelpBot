@@ -150,7 +150,8 @@ Whenever the speaker states a fact, number, date, news item, quote or study:
    `node reel-studio/research/factproof.js "<url>" "<exact sentence on the page>" reel-studio/work/<TOPIC>/proof/<n> --w <W> --h <H>`
    → `proof.mp4` (page opens, scrolls, marker draws in, red box, slow zoom), `proof.png`,
    `proof_zoom.png` (close-up of the highlighted line), `proof.json` (url, title, time).
-4. Use `proof.mp4` as a 2–4 s `broll` at the moment the fact is said, or `proof_zoom.png` as an
+4. Use `proof.mp4` as a 2–4 s `broll` at the moment the fact is said, starting the clip at
+   `"from": max(0, highlight_at - 1.2)` (from `proof.json`) so the highlight is on screen, or `proof_zoom.png` as an
    `overlays` pop-up (with `click` SFX). Put the source (site + page title) in the post description.
 5. Exit code 3 / `"found": false` (page blocked, robot check, login wall, or text not there): use
    another reliable source. Never bypass a robot check or login, never fake or edit a screenshot,

@@ -127,8 +127,9 @@ const HIGHLIGHT = (needle) => {
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
     '-vf', `fps=30,scale=${W}:${H},zoompan=z='min(1+0.0012*on,1.10)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=30`,
     '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', mp4], { stdio: ['pipe', 'inherit', 'inherit'] });
+  let frames = 0, highlightAt = 0;
   const shot = async (n = 1) => { const b = await page.screenshot({ type: 'jpeg', quality: 92 });
-    for (let i = 0; i < n; i++) if (!ff.stdin.write(b)) await new Promise((r) => ff.stdin.once('drain', r)); };
+    for (let i = 0; i < n; i++) { frames++; if (!ff.stdin.write(b)) await new Promise((r) => ff.stdin.once('drain', r)); } };
   await shot(FPS);                                   // 1 s on the page top
   if (found) {
     const target = await page.evaluate(() => { const r = document.getElementById('__fact').getBoundingClientRect();
@@ -142,6 +143,7 @@ const HIGHLIGHT = (needle) => {
       await page.evaluate((p) => { document.getElementById('__fact').style.backgroundSize = p + '% 100%'; }, p); await shot();
     }
     await page.evaluate(() => { document.getElementById('__fact').style.outlineColor = 'rgba(255,40,40,.9)'; });
+    highlightAt = +(frames / FPS).toFixed(2);  // marker + red box fully visible from here
   }
   await shot(Math.round(FPS * Math.max(1.5, SECS - 3)));  // hold
   ff.stdin.end(); await new Promise((r) => ff.on('close', r));
@@ -162,7 +164,7 @@ const HIGHLIGHT = (needle) => {
     }
   }
   await ctx.close(); await browser.close();
-  const meta = { url: rawUrl, opened: url, title, captured: new Date().toISOString(), fact, found };
+  const meta = { url: rawUrl, opened: url, title, captured: new Date().toISOString(), fact, found, highlight_at: highlightAt };
   fs.writeFileSync(path.join(outDir, 'proof.json'), JSON.stringify(meta, null, 2));
   console.log(JSON.stringify(meta));
 })().catch((e) => { console.error(e.message); process.exit(1); });
