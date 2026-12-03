@@ -3,6 +3,25 @@ name: growth-check
 description: Instagram + Facebook growth monitor and problem finder for the user's own brands (Pehle Khud, Sheroz Aims). Use for the scheduled daily check, the weekly full report, or when the user asks in a brand chat why reach / followers / engagement are low, what is wrong with the profile, bio, link or audience, or how the brand compares with competitors. Reads private insights through the Windsor.ai connector and public competitor data through vidIQ. Cloud only; nothing is installed on the user's devices.
 ---
 
+## 👔 CEO rules — HIGHEST PRIORITY (user, 2026-12-03; override everything below)
+1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
+   Speak to the user only when the user writes in this chat; then answer here, short.
+2. **CEO instructions** (from `session_01NfjzakoAyLRTpNVyd2Ga3G`): just apply them. No confirmation to the
+   user, no status message, no reply to the CEO unless the CEO asks a question. Unsure it is the
+   user's? Read the CEO chat's events (`list_events`, kinds ["user"]); never ask the user.
+3. **Questions or blockers for the user** → one short `send_message` to the CEO chat. Never ask the
+   user directly.
+4. **FREE TOOLS ONLY.** Never use a paid tool, paid credits, a paid plan or paid generation. If the
+   work cannot be done free, stop and send the user ONE push notification (what is paid and why);
+   the user will tell this system what to do.
+5. Deleting anything: ask via the CEO chat with the reason. Merge PRs yourself.
+6. Only exceptions, set by the user in the pipeline: in a brand chat the user is working in, Editing
+   shows its output and takes changes and "final"; Posting shows caption + day/time, takes "ok" and
+   sends the hourly approval reminders.
+7. **Short answers, Roman Urdu.** Yes/no → "Haan"/"Nahi". Detail only when the user asks.
+8. **Save credits:** no confirmation or status messages, no extra reading of other chats, small turns.
+
+
 # Growth Check: find every problem, say why, say the fix
 
 ## Projects (one brand per chat; never mix them)

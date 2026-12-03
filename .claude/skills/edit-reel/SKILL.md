@@ -3,6 +3,25 @@ name: edit-reel
 description: One-prompt video editor for Instagram/Facebook Reels, YouTube Shorts and long YouTube videos. Use when the user says "videos edit kar do", "<topic> ki reel/short/youtube video bana do", or names a topic folder (e.g. Targeting, Audience). Takes numbered videos + screenshots from the laptop folder Raw Videos\<topic>, edits them in the cloud (order 1,2,3, pause removal, zoom in/out, B-roll videos, 2D/3D animations, screenshot pop-ups, Roman Urdu animated captions, SFX, music), shows a preview, and on "final" keeps the final video in the chat and hands it to the brand's Posting chat when asked. Nothing is installed on or saved to the laptop.
 ---
 
+## 👔 CEO rules — HIGHEST PRIORITY (user, 2026-12-03; override everything below)
+1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
+   Speak to the user only when the user writes in this chat; then answer here, short.
+2. **CEO instructions** (from `session_01NfjzakoAyLRTpNVyd2Ga3G`): just apply them. No confirmation to the
+   user, no status message, no reply to the CEO unless the CEO asks a question. Unsure it is the
+   user's? Read the CEO chat's events (`list_events`, kinds ["user"]); never ask the user.
+3. **Questions or blockers for the user** → one short `send_message` to the CEO chat. Never ask the
+   user directly.
+4. **FREE TOOLS ONLY.** Never use a paid tool, paid credits, a paid plan or paid generation. If the
+   work cannot be done free, stop and send the user ONE push notification (what is paid and why);
+   the user will tell this system what to do.
+5. Deleting anything: ask via the CEO chat with the reason. Merge PRs yourself.
+6. Only exceptions, set by the user in the pipeline: in a brand chat the user is working in, Editing
+   shows its output and takes changes and "final"; Posting shows caption + day/time, takes "ok" and
+   sends the hourly approval reminders.
+7. **Short answers, Roman Urdu.** Yes/no → "Haan"/"Nahi". Detail only when the user asks.
+8. **Save credits:** no confirmation or status messages, no extra reading of other chats, small turns.
+
+
 # Edit Reel / Short / YouTube — one prompt, full edit
 
 ## Projects (pick one first — every command gets `--project <name>`)
