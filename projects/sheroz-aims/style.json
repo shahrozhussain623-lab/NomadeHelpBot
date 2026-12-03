@@ -27,5 +27,10 @@
     "model": "large-v3-turbo",
     "lang": "ur"
   },
-  "overlay_max_h": 600
+  "overlay_max_h": 600,
+  "speed": 1.12,
+  "zoom_sfx": {
+    "in": "reel-studio/assets/sfx/zoom_in.wav",
+    "out": "reel-studio/assets/sfx/zoom_out.wav"
+  }
 }

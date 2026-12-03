@@ -24,3 +24,5 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - 2026-12-03: NO click/odd sound on screenshot pop-ups — at most a very soft whoosh (−17 dB).
 - 2026-12-03: zoom in/out ONLY on important lines or to build suspense (≈1 per 8–10 s, not every 3–5 s); put music hits on them: riser before a suspense zoom, thud on a punch-in.
 - 2026-12-03: always add real B-roll videos (Pixabay) on lines about an action/person/tool — callouts alone are not enough.
+- 2026-12-03: every zoom gets a sound — `zoom_in.wav` (rising swoosh) just before the punch-in, `zoom_out.wav` (falling swoosh) as it eases out.
+- 2026-12-03: speed the talking footage up a little (≈1.12×, video + audio together, pitch kept with atempo).

@@ -23,6 +23,28 @@ def ff(out, src, af="", dur=None):
     subprocess.run(cmd, check=True)
 
 
+
+def swoosh(path, dur, rising):
+    """Zoom SFX: noise through a 2-pole lowpass whose cutoff sweeps up (zoom in) or down (zoom out)."""
+    import numpy as np, wave
+    n = int(SR * dur); t = np.linspace(0, 1, n)
+    noise = np.random.default_rng(7).standard_normal(n)
+    fc = 300 + 5200 * (t ** 1.5 if rising else (1 - t) ** 1.5)
+    a = np.exp(-2 * np.pi * fc / SR)
+    y = np.zeros(n); y1 = y2 = 0.0
+    for i in range(n):
+        y1 = (1 - a[i]) * noise[i] + a[i] * y1
+        y2 = (1 - a[i]) * y1 + a[i] * y2
+        y[i] = y2
+    y = y - np.convolve(y, np.ones(64) / 64, mode="same")
+    y *= (np.sin(np.pi * t) ** 2) * (t if rising else (1 - t)) ** 0.4
+    y = 0.9 * y / np.abs(y).max()
+    st = np.stack([y, np.roll(y, 90)], 1)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((st * 32767).astype("<i2").tobytes())
+
+
 def main(root):
     sfx, music = os.path.join(root, "sfx"), os.path.join(root, "music")
     os.makedirs(sfx, exist_ok=True)
@@ -70,6 +92,8 @@ def main(root):
     expr = "0.12*(" + "+".join(parts) + ")"
     ff(f"{music}/soft_pad.wav", f"aevalsrc='{expr}':s={SR}:d=8",
        "lowpass=f=1800,aecho=0.8:0.7:120|240:0.35|0.2")
+    swoosh(f"{sfx}/zoom_in.wav", 0.55, True)    # rising swoosh before a punch-in
+    swoosh(f"{sfx}/zoom_out.wav", 0.50, False)  # falling swoosh as the zoom eases out
     print("assets ready in", root)
 
 

@@ -64,7 +64,7 @@ Input: numbered videos (`1.mp4`…) or, for voice-only projects, numbered voice 
 bash reel-studio/check.sh            # health check of every tool and free source
 bash reel-studio/install.sh whisper  # captions engine (cloud only)
 # only when needed: install.sh rembg (cut person out) | hyperframes | remotion | ytdlp
-[ -f reel-studio/assets/sfx/whoosh.wav ] || python3 reel-studio/pipeline/make_assets.py reel-studio/assets
+[ -f reel-studio/assets/sfx/zoom_in.wav ] || python3 reel-studio/pipeline/make_assets.py reel-studio/assets
 ```
 
 ## 1. Get the topic folder from the laptop
