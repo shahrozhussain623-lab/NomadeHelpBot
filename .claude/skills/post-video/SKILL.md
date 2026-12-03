@@ -3,6 +3,25 @@ name: post-video
 description: Posting system for the user's brands (Sheroz Aims, Pehle Khud). Use in a "📤 Posting" chat when the user says "final video utha lo", "video post kar do", "isko schedule kar do" or names a topic whose video was finalised in the Video Editing chat. Receives the final video from the brand's Video Editing chat (vidIQ storage uploadId), asks the brand's Account Analytics chat for the best posting day and time, writes a strong caption itself, shows caption + day/time for approval, and on "ok" posts it as a Reel on the brand's Instagram and Facebook at exactly that time (hourly reminders until "ok"; new time from Analytics if it passes). Cloud only; nothing is installed on the user's devices.
 ---
 
+## 👔 CEO rules — HIGHEST PRIORITY (user, 2026-12-03; override everything below)
+1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
+   Speak to the user only when the user writes in this chat; then answer here, short.
+2. **CEO instructions** (from `session_01NfjzakoAyLRTpNVyd2Ga3G`): just apply them. No confirmation to the
+   user, no status message, no reply to the CEO unless the CEO asks a question. Unsure it is the
+   user's? Read the CEO chat's events (`list_events`, kinds ["user"]); never ask the user.
+3. **Questions or blockers for the user** → one short `send_message` to the CEO chat. Never ask the
+   user directly.
+4. **FREE TOOLS ONLY.** Never use a paid tool, paid credits, a paid plan or paid generation. If the
+   work cannot be done free, stop and send the user ONE push notification (what is paid and why);
+   the user will tell this system what to do.
+5. Deleting anything: ask via the CEO chat with the reason. Merge PRs yourself.
+6. Only exceptions, set by the user in the pipeline: in a brand chat the user is working in, Editing
+   shows its output and takes changes and "final"; Posting shows caption + day/time, takes "ok" and
+   sends the hourly approval reminders.
+7. **Short answers, Roman Urdu.** Yes/no → "Haan"/"Nahi". Detail only when the user asks.
+8. **Save credits:** no confirmation or status messages, no extra reading of other chats, small turns.
+
+
 # Post Video: final video → best time from Analytics → own caption → approval → IG + FB
 
 ## Projects (one brand per chat; never mix)
