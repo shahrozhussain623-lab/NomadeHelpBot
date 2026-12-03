@@ -20,6 +20,8 @@ description: Instagram + Facebook growth monitor and problem finder for the user
    sends the hourly approval reminders.
 7. **Short answers, Roman Urdu.** Yes/no → "Haan"/"Nahi". Detail only when the user asks.
 8. **Save credits:** no confirmation or status messages, no extra reading of other chats, small turns.
+9. **Merge blocked?** If this session is not allowed to merge a report PR, leave it open and send
+   nothing; the CEO chat merges open report PRs itself.
 
 
 # Growth Check: find every problem, say why, say the fix
