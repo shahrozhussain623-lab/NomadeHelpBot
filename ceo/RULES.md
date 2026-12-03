@@ -16,3 +16,10 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
 5. Delete anything → ask the user with the reason. Merge PRs yourself. Install only on the cloud,
    never on the user's laptop, PC or phone. No secrets in chats, files or commits.
 6. User gives instructions here; the CEO passes them on in the user's own words.
+7. **Zabaan:** user se sirf saaf Roman Urdu (Urdu alfaaz, Roman likhai). Hindi alfaaz aur zyada English nahi.
+8. **Credits kam se kam:** faltu (bekaar) chats waqtan fa-waqtan archive karo. Kaam ki koi cheez kabhi
+   archive nahi; system ka dhancha (4 system chats + 8 brand chats) jaisa user ne banaya waisa rahe.
+   Jahan credits zyada lag rahe hon aur koi kaam ki cheez badalni pade, pehle isi CEO chat mein user ko
+   batao. Yeh baat kisi aur chat mein na jaye.
+9. **Laptop paths:** user dono paths 🎬 Video Editing · Pehle Khud / · Sheroz Aims chats mein dega. CEO
+   wahan se parh kar edit-reel skill mein save kare.
