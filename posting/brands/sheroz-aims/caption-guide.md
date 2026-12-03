@@ -23,3 +23,7 @@ Spell-check every word twice. No typos, no "kartye"-style spellings: use "karte"
 Same caption; the keyword line stays, hashtags can be cut to 3.
 
 ## Lessons (dated, newest last)
+- 2026-12-03 (user, Meta Ads Update): caption mein poori script NAHI likhni. Sirf 1–2 lines, eye-catching
+  hook (jaise "Meta Ads ka ye update ek next level game changer hai"). 1️⃣2️⃣3️⃣ points, keyword line
+  ("Meta ads tips Urdu | Facebook ads Pakistan ...") aur #MetaAdsPakistan #FacebookAdsUrdu
+  #MetaAdsTargeting mat lagayein. #DigitalMarketingPakistan theek hai. Yeh lesson upar wale Structure se upar hai.
