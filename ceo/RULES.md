@@ -23,3 +23,9 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
    batao. Yeh baat kisi aur chat mein na jaye.
 9. **Laptop paths:** user dono paths 🎬 Video Editing · Pehle Khud / · Sheroz Aims chats mein dega. CEO
    wahan se parh kar edit-reel skill mein save kare.
+10. **Archive ki ijazat (user, 2026-12-03):** chaaron systems aur dono brands mein credits bachane ke liye
+    faltu chats / chat data archive kar sakte ho. KABHI na hatao: user ki final scripts, final videos,
+    koi bhi report. Daily report (Analytics ke daily/weekly scheduled tasks) hamesha chalti rahe.
+    Brands, rules, system setup, video quality aur requirements par koi asar na ho.
+11. 2026-12-03: purani "🎬 Video Editing · System" (session_01NfjzakMJyF48GV8ocAWx4x, 657k tokens) archive;
+    nayi: session_01Nfjzamhr1fMKSYWvhBysYJ. Saare rules repo mein (edit-reel skill), kuch nahi khoya.
