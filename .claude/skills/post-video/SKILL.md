@@ -88,6 +88,10 @@ skill, `posting/`, chats "📤 Posting · …", tag `posting`).
   `vidiq_video_upload(uploadId)` until `ready`. Its `videoUrl` is a signed public link valid ~7 days;
   calling `vidiq_video_upload(uploadId)` again gives a fresh link (do this right before publishing).
   Max 299 MB. Save the `uploadId` in the queue file.
+- **Scheduler decision (user via CEO, 2026-12-03; overrides "preferred" below):** use **Windsor + our own
+  scheduled task (Scheduler 2) for both brands** — accounts already connected, free, no user action.
+  Use Metricool for a brand only if it is already connected there on the FREE plan. Never pay, never
+  ask the user about Metricool or Windsor again.
 - **Scheduler 1 — Metricool (preferred; user chose it 2026-12-02):** `getBrandSettings` → the brand's
   `blogId` and timezone (Metricool brand names must match: "Sheroz Aims", "Pehle Khud").
   `createScheduledPost(blogId, date, info)` with `providers: [{network:"instagram"},{network:"facebook"}]`,
