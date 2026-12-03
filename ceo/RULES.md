@@ -29,3 +29,5 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
     Brands, rules, system setup, video quality aur requirements par koi asar na ho.
 11. 2026-12-03: purani "🎬 Video Editing · System" (session_01NfjzakMJyF48GV8ocAWx4x, 657k tokens) archive;
     nayi: session_01Nfjzamhr1fMKSYWvhBysYJ. Saare rules repo mein (edit-reel skill), kuch nahi khoya.
+12. Analytics chats ko PR merge ki permission nahi milti (auto mode rokta hai). CEO har baar user ke message
+    par khule report PRs (growth/daily check) khud merge kare. Daily report kabhi na ruke.
