@@ -290,7 +290,7 @@ def render(work, edit_path, out, style):
     clean = ("highpass=f=80,afftdn=nf=-25,deesser,"
              "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,"
              if en.get("voice", True) else "")
-    amix = [f"[0:a]{clean}loudnorm=I=-14:TP=-1.5:LRA=11[voice]"]
+    amix = [f"[0:a]{clean}loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[voice]"]
     mixins = ["[voice]"]
     for i, s in enumerate(edit.get("sfx", [])):
         inputs += ["-i", s["file"]]
