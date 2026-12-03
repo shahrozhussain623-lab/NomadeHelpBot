@@ -1,7 +1,7 @@
 {
   "brand": "sheroz-aims",
   "topic": "Meta Ads Update",
-  "status": "waiting_ok",
+  "status": "scheduled",
   "uploadId": "113b0cb8-a312-4e4a-aa51-6e3099f9b40d",
   "video": {
     "duration_s": 46.2,
@@ -13,6 +13,9 @@
   "time_source": "Analytics 2026-12-03: Sunday avg plays highest (296), 8-10pm PKT active; low confidence (9 reels), FB no data",
   "instagram_account": "17841457258703406",
   "facebook_page": "113278165208154",
-  "caption": "Meta Ads ka ye update sach mein next level game changer hai 🔥\nMaine khud test kiya… results dekh kar main bhi hairan reh gaya 🤯\n\n#MetaAdsUpdate #PerformanceMarketing #AdTargeting #DigitalMarketingPakistan",
-  "reminder_trigger_id": "trig_01QLcSRAcm26FDp61HpfqX35"
+  "caption": "Is Meta Ads update ne mere clients ke results hi badal diye 🤯 Aap ne try kiya?\n\n#MetaAdsUpdate #PerformanceMarketing #AdTargeting #DigitalMarketingPakistan",
+  "reminder_trigger_id": "trig_01QLcSRAcm26FDp61HpfqX35",
+  "approved_by_user": "2026-12-03",
+  "scheduler": "windsor (one-shot task in posting chat)",
+  "posting_trigger_id": "trig_01LbxVwmgCfML2vPe6VcnKoZ"
 }
