@@ -5,3 +5,4 @@ One line per run, newest last:
 
 2026-12-02 | 0 | 0 | 0 | n/a (0 reach) | 0 | 0 | 0 | baseline: new page; IG bio empty, no link, 0 posts IG+FB
 2026-12-02 | 0 | 0 | 0 | n/a (0 reach) | 0 | 0 | 0 | scheduled re-run, no change: no profile pic, IG bio empty, no link, 0 posts IG+FB
+2026-12-03 | 0 | 0 | 0 | n/a (0 reach) | 0 | 0 | 0 | no change: IG bio empty, no link, 0 posts IG+FB (2nd day)
