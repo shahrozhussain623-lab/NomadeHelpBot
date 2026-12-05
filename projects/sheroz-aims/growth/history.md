@@ -8,3 +8,4 @@ One line per run, newest last:
 2026-12-02 (evening) | 29 | 28 | 69 | 10.7% (3/28) | 0 | 3 (impr.) | 0 | no post for 8 days; reach falling to ~0/day; bio/link still unchanged; FB 0 follows
 2026-12-03 | 29 | 13 | 37 | 7.7% (1/13) | 0 | 0 (impr.) | 0 | no post for 9 days; reach 0 for 2 days; bio/link unchanged; FB 0 impressions; next reel advised Sun 7 Dec 21:00 PKT
 2026-12-04 | 29 | 7 | 14 | 0% (0/7) | 0 | 0 (impr.) | 0 | no post for 10 days; reach 0 for 3 days; bio/link unchanged; FB 0; Meta Ads Update reel advised Sun 7 Dec 21:00 PKT
+2026-12-05 | 29 | 5 | 11 | 0% (0/5) | 0 | 2 (impr.) | 0 | no post for 11 days; reach 0 for 4 days; bio/link unchanged; FB 0 follows; Meta Ads Update reel due Sun 7 Dec 21:00 PKT
