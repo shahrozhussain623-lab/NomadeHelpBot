@@ -45,3 +45,8 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
 
 ## 16. Analytics scheduling OFF (user, 2026-12-06) — overrides rules 10/13 on daily/weekly reports
 - All 4 Analytics triggers (daily + weekly, both brands) disabled. User will ask in the Analytics brand chat when a report is needed. Do not re-enable without the user's instruction.
+
+## 17. No messages into other chats (user, 2026-12-06 — repeated; NEVER break)
+- Any send_message appears on screen in the target chat. So chats/systems never message each other, and the CEO never messages system/brand chats either. All sharing goes through repo files (handoff/, growth/, skills). CEO changes rules by editing files only.
+- Posting picks the time itself from growth/ reports + Windsor/Metricool; it does not ask Analytics.
+- Only exception: a blocker message to this CEO chat.
