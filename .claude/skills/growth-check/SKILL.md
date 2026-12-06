@@ -16,6 +16,9 @@ description: Instagram + Facebook growth monitor and problem finder for the user
    `handoff/<brand>/` file and give: best day/time (PKT) from Windsor/our data (no data → 9 PM PKT) and a
    ready IG/FB caption + hashtags. **Pehle Khud also YouTube (Shorts):** best time, title, description,
    tags/hashtags — the full YouTube set. Nothing is posted or scheduled; the user posts himself.
+   **Caption style (user, 2026-12-06):** simple Roman Urdu only (no Urdu script, no Hindi, minimal English),
+   short like: "Badlaav ka intezar sab ko hai… lekin shuru kaun karega? ✦ / Pehle khud. / #PehleKhud #Islah …"
+   — 1 hook line, 1 short line, blank line, 5-6 hashtags.
    **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
    never unarchive or message them; read `ceo/RULES.md` for current IDs.
 1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
