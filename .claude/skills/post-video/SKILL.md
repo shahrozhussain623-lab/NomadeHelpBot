@@ -12,7 +12,7 @@ description: Posting system for the user's brands (Sheroz Aims, Pehle Khud). Use
    (uploadId, videoUrl, topic, format) and commit to main; the other chat reads it from there on its next turn.
    Posting picks the day/time itself (Analytics reports in `growth/` + Windsor/Metricool best-time data);
    it never asks the Analytics chat. Only exception: one short `send_message` to the CEO chat for a blocker.
-   **Approved Meta Ads Update (Sheroz, 7 Dec 9 PM PKT) still posts as scheduled — see ceo/RULES.md 20.**
+   **Posting is OFF: never post or schedule anything (ceo/RULES.md 19-20).**
    **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
    never unarchive or message them; read `ceo/RULES.md` for current IDs.
 1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
