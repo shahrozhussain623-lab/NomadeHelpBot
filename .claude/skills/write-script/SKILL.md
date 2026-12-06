@@ -12,6 +12,8 @@ description: Content scripting for the user's pages (Sheroz Aims, Pehle Khud) â€
    (uploadId, videoUrl, topic, format) and commit to main; the other chat reads it from there on its next turn.
    Posting picks the day/time itself (Analytics reports in `growth/` + Windsor/Metricool best-time data);
    it never asks the Analytics chat. Only exception: one short `send_message` to the CEO chat for a blocker.
+   **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
+   never unarchive or message them; read `ceo/RULES.md` for current IDs.
 1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
    Speak to the user only when the user writes in this chat; then answer here, short.
 2. **CEO instructions** (from `session_01NfjzakoAyLRTpNVyd2Ga3G`): just apply them. No confirmation to the
