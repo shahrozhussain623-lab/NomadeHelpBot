@@ -4,6 +4,14 @@ description: One-prompt video editor for Instagram/Facebook Reels, YouTube Short
 ---
 
 ## 👔 CEO rules — HIGHEST PRIORITY (user, 2026-12-03; override everything below)
+
+0. 🔇 **NO MESSAGES INTO OTHER CHATS (user, 2026-12-06, said many times — overrides everything below).**
+   A `send_message` shows up on screen in the other chat, which the user does not want. So brand chats and
+   systems never `send_message` each other (no Analytics questions, no Editing→Posting messages, no
+   confirmations). Share only through repo files ("backend"): write `handoff/<brand>/<date>-<topic>.md`
+   (uploadId, videoUrl, topic, format) and commit to main; the other chat reads it from there on its next turn.
+   Posting picks the day/time itself (Analytics reports in `growth/` + Windsor/Metricool best-time data);
+   it never asks the Analytics chat. Only exception: one short `send_message` to the CEO chat for a blocker.
 1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
    Speak to the user only when the user writes in this chat; then answer here, short.
 2. **CEO instructions** (from `session_01NfjzakoAyLRTpNVyd2Ga3G`): just apply them. No confirmation to the
