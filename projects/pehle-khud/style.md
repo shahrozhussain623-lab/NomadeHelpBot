@@ -11,3 +11,6 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - 2026-12-06: Outro = only the ✦ پہلے خود logo, NO "Follow karein" text. End with a hard angry hit (thud + glass).
 - 2026-12-06: SFX must be clearly audible (built-in whoosh/riser/pop files are very quiet — boost +10…+30 dB) and every key line gets a Urdu kinetic text animation.
 - 2026-12-06: Free stock rarely has Pakistani clips (got Budapest parliament) — tell the user and ask for own clips.
+- 2026-12-06: Voice must be disguised (unrecognisable) and brighter: ffmpeg `rubberband=pitch=0.84:formant=shifted`, EQ −3 dB@250 Hz, +5 dB@3.2 kHz, +4 dB@8 kHz, compressor — apply to assembled audio before render.
+- 2026-12-06: B-roll must match the spoken line; if stock has nothing fitting, make an animation instead (e.g. 🤝→💔 for broken promise, tilting ⚖️ for short weight, podium silhouette for rulers). No identifiable real politicians.
+- 2026-12-06: Keep SFX sparse — no SFX in the "theek hai, maan liya" beat or right before "inqilab".
