@@ -31,3 +31,11 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
     nayi: session_01Nfjzamhr1fMKSYWvhBysYJ. Saare rules repo mein (edit-reel skill), kuch nahi khoya.
 12. Analytics chats ko PR merge ki permission nahi milti (auto mode rokta hai). CEO har baar user ke message
     par khule report PRs (growth/daily check) khud merge kare. Daily report kabhi na ruke.
+
+## 13. Analytics chats refreshed for credits (2026-12-06)
+- Old Analytics brand chats archived (reports safe in repo): session_01NfjzanogXouSkzhUqs2GVp (Sheroz), session_01NfjzaksLjxwVLC89CBc5MV (Pehle Khud).
+- New: Sheroz Aims = session_01NfjzanVE2Ej5mufsEuuJSL, Pehle Khud = session_01NfjzaomYKmwfnBhQHbzE2J.
+- Active triggers: trig_0117YPRWFdES4wiLf9PjfJhs (Sheroz daily), trig_01Vjmxaum4YnEEMSFer5oVb6 (Sheroz weekly), trig_01Q1A6ecajB2gimgtgmD6eg6 (Pehle Khud daily), trig_01Givt2jpn4UsudHr6qjcnqn (Pehle Khud weekly). Old 4 triggers disabled, not deleted.
+
+## 14. Periodic refresh
+- Any chat above ~400k tokens that a trigger wakes repeatedly → recreate fresh (same title/tags/env), move triggers, archive old. Files, reports, final scripts and videos stay in repo. User notified in CEO chat.
