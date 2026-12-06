@@ -12,6 +12,8 @@ description: One-prompt video editor for Instagram/Facebook Reels, YouTube Short
    (uploadId, videoUrl, topic, format) and commit to main; the other chat reads it from there on its next turn.
    Posting picks the day/time itself (Analytics reports in `growth/` + Windsor/Metricool best-time data);
    it never asks the Analytics chat. Only exception: one short `send_message` to the CEO chat for a blocker.
+   **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
+   never unarchive or message them; read `ceo/RULES.md` for current IDs.
    **"final" = hand it over now (user, 2026-12-06).** On "final", upload to vidIQ and write the handoff file
    at once. Never ask anyone ("de dun?"), never wait for a "haan" from Posting. One line to the user: "Final
    video Posting ko de di." Posting then shows caption + time and still needs the user's "ok" before posting.
