@@ -39,3 +39,9 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
 
 ## 14. Periodic refresh
 - Any chat above ~400k tokens that a trigger wakes repeatedly → recreate fresh (same title/tags/env), move triggers, archive old. Files, reports, final scripts and videos stay in repo. User notified in CEO chat.
+
+## 15. Auto refresh — no permission needed (user, 2026-12-06)
+- Any chat spending too many credits (including this CEO chat): CEO refreshes it itself — new chat, same title/tags/env/rules, triggers moved, old archived. Re-add later if needed. Never lose final scripts, final videos or reports.
+
+## 16. Analytics scheduling OFF (user, 2026-12-06) — overrides rules 10/13 on daily/weekly reports
+- All 4 Analytics triggers (daily + weekly, both brands) disabled. User will ask in the Analytics brand chat when a report is needed. Do not re-enable without the user's instruction.
