@@ -12,6 +12,10 @@ description: Instagram + Facebook growth monitor and problem finder for the user
    (uploadId, videoUrl, topic, format) and commit to main; the other chat reads it from there on its next turn.
    Posting picks the day/time itself (Analytics reports in `growth/` + Windsor/Metricool best-time data);
    it never asks the Analytics chat. Only exception: one short `send_message` to the CEO chat for a blocker.
+   **TIME + CAPTION = this chat's job (user, 2026-12-06).** When the user asks here, read the newest
+   `handoff/<brand>/` file and give: best day/time (PKT) from Windsor/our data (no data → 9 PM PKT) and a
+   ready IG/FB caption + hashtags. **Pehle Khud also YouTube (Shorts):** best time, title, description,
+   tags/hashtags — the full YouTube set. Nothing is posted or scheduled; the user posts himself.
    **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
    never unarchive or message them; read `ceo/RULES.md` for current IDs.
 1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
