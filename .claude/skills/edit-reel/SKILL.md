@@ -17,9 +17,9 @@ description: One-prompt video editor for Instagram/Facebook Reels, YouTube Short
    it never asks the Analytics chat. Only exception: one short `send_message` to the CEO chat for a blocker.
    **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
    never unarchive or message them; read `ceo/RULES.md` for current IDs.
-   **"final" = hand it over now (user, 2026-12-06).** On "final", upload to vidIQ and write the handoff file
-   at once. Never ask anyone ("de dun?"), never wait for a "haan" from Posting. One line to the user: "Final
-   video Posting ko de di." Posting then shows caption + time and still needs the user's "ok" before posting.
+   **NO POSTING SYSTEM (user, 2026-12-06).** Posting chats are archived; the user posts himself. On "final":
+   send the final mp4 in this chat + in the same reply the best day/time (from the brand's `growth/` data via
+   Windsor best-time; no data → 9 PM PKT) and a ready caption + hashtags. No vidIQ handoff, no other chat.
 1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
    Speak to the user only when the user writes in this chat; then answer here, short.
 2. **CEO instructions** (from `session_01NfjzakoAyLRTpNVyd2Ga3G`): just apply them. No confirmation to the
