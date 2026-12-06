@@ -52,4 +52,4 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
 - Only exception: a blocker message to this CEO chat.
 - 18. Editing: "final" = hand over at once (vidIQ + handoff file), never ask Posting/anyone. Posting still needs user "ok" before posting.
 - 19. (user, 2026-12-06) Posting brand chats archived; the user posts himself. Editing chat gives final video + best time + caption together on "final". Overrides rule 18 and all Posting pipeline steps.
-- 20. Exception to 19 (user, 2026-12-06): the already-approved Sheroz Aims "Meta Ads Update" reel posts as scheduled (Mon 7 Dec 2026, 9 PM PKT, trig_01LbxVwmgCfML2vPe6VcnKoZ, Posting · Sheroz Aims unarchived only for this). After it, no more posting by any chat.
+- 20. (user, 2026-12-06) Meta Ads Update schedule DELETED; Posting · Sheroz Aims archived again. No posting by any chat; the user posts himself.
