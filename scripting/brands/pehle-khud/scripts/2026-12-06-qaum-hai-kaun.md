@@ -4,7 +4,7 @@ format: reel
 language: urdu
 topic-type: reminder
 target: 15-35s Pehle Khud
-status: draft
+status: dropped (intro reel already says this)
 
 ## HOOK
 - say: ہم سب کہتے ہیں… یہ قوم ٹھیک نہیں ہو سکتی۔
