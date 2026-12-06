@@ -51,3 +51,4 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
 - Posting picks the time itself from growth/ reports + Windsor/Metricool; it does not ask Analytics.
 - Only exception: a blocker message to this CEO chat.
 - 18. Editing: "final" = hand over at once (vidIQ + handoff file), never ask Posting/anyone. Posting still needs user "ok" before posting.
+- 19. (user, 2026-12-06) Posting brand chats archived; the user posts himself. Editing chat gives final video + best time + caption together on "final". Overrides rule 18 and all Posting pipeline steps.
