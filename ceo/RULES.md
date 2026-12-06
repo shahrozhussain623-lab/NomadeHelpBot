@@ -50,3 +50,4 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
 - Any send_message appears on screen in the target chat. So chats/systems never message each other, and the CEO never messages system/brand chats either. All sharing goes through repo files (handoff/, growth/, skills). CEO changes rules by editing files only.
 - Posting picks the time itself from growth/ reports + Windsor/Metricool; it does not ask Analytics.
 - Only exception: a blocker message to this CEO chat.
+- 18. Editing: "final" = hand over at once (vidIQ + handoff file), never ask Posting/anyone. Posting still needs user "ok" before posting.
