@@ -6,3 +6,5 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - 2026-12-01: No music — drones + SFX only. Urdu Nastaliq text. Pakistani B-roll; drop Indian newspaper/branding.
 - 2026-12-01: HDR stock clips look washed out → always convert to SDR.
 - 2026-12-01: Intro reel draft 1 (53 s) waits for his voice recording; re-time every scene to the voice.
+- 2026-12-06: Profile pic / cover must use real images (e.g. Badshahi Mosque) with green tint + ✦ + Urdu text — plain text on a flat background was rejected.
+- 2026-12-06: Keep credit use low: fewest steps and checks, one combined preview instead of many.
