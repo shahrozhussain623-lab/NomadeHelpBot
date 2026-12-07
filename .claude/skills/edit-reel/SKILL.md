@@ -165,6 +165,20 @@ Apply changes and re-render until the user says **final**. Then send the final m
 (`SendUserFile`, name `<TOPIC>_<fmt>_final.mp4`) and keep it in `reel-studio/work/<TOPIC>/out/` —
 **do not save it to the laptop or anywhere else.**
 
+### Thumbnail with every final video (user's rule, 2026-12-07)
+With every final video, also make and send its thumbnail (cover) in the same message — free only,
+never paid tools (e.g. not `vidiq_generate_thumbnail`):
+- 1080×1920 PNG `<TOPIC>_thumbnail.png`, built as HTML over a frame of the final video and
+  screenshotted with Playwright; keep all text inside the centre 1080×1350 (IG grid crop).
+- The text must match the reel's own hook/message and make clear sense on its own (two lines that
+  read as one idea). Use clear, easily read words (in Nastaliq, avoid words that can be misread,
+  e.g. خراب vs خواب).
+- Keep the frame in its original colours: no dark/black-and-white bands over the person. Hide a
+  burned-in caption only by placing the thumbnail's own text box exactly over it.
+- Brand style: Sheroz Aims = Montserrat, yellow/aqua/pink boxes; Pehle Khud = dark green/black,
+  gold accent, Noto Nastaliq Urdu, ✦ پہلے خود mark.
+- Hand the thumbnail to Posting together with the video (same `send_message`, vidIQ link).
+
 ## Facts → proof from the internet (both projects)
 Whenever the speaker states a fact, number, date, news item, quote or study:
 1. Search the **whole web** yourself (WebSearch / WebFetch) — the user never has to find links.
@@ -231,7 +245,7 @@ brand's chat** → user's changes are applied and saved as lessons → user writ
    Video de dun?" — and wait for its reply.
 2. On "haan": upload the final mp4 to **vidIQ storage** (`vidiq_video_upload` with `localFile`, run
    the returned command, poll until `ready`; free, link valid ~7 days) and `send_message` the
-   Posting chat: topic, format, duration, `uploadId` and `videoUrl`. Fallback only if vidIQ fails:
+   Posting chat: topic, format, duration, `uploadId` and `videoUrl`, plus the thumbnail's link. Fallback only if vidIQ fails:
    a temporary draft release asset on the private GitHub repo. **Never Google Drive.**
 3. Tell the user in one line that it was handed to Posting. From here Posting takes over (Analytics
    time, caption, the user's "ok", hourly reminders, scheduling) — the editing chat does not post.
