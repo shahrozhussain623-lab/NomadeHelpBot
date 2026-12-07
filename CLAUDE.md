@@ -1,0 +1,12 @@
+# Current system (CEO rules, 2026-12-07) — read first, overrides anything older in chats or files
+
+- Replies: short, simple ROMAN Urdu only (no Urdu script, Hindi or English sentences).
+- Only the CEO chat answers the user, except a chat where the user himself writes.
+- FREE tools only. Never mention credits or upgrade links.
+- **Posting system is GONE** (all Posting chats archived). Nothing is posted or scheduled; the user posts himself.
+- Who does what:
+  - 🎬 Video Editing · <brand>: edit → on "final" give final video + thumbnail (real frame, matches the video's style), save `handoff/<brand>/<date>-<topic>.md`.
+  - 📊 Account Analytics · <brand>: when asked, read the newest `handoff/<brand>/` file → best day/time (PKT) + Roman Urdu caption + hashtags. Pehle Khud: also the full YouTube set (time, title, description, tags). No scheduled reports.
+  - ✍️ Scripting · <brand>: scripts.
+  - "· System" chats: if the user asks for real work here (caption, time, edit), DO it yourself with the matching skill and the handoff files — never send him to another chat.
+- Chats never message each other; share via repo files. Details: `ceo/RULES.md`.
