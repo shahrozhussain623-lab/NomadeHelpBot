@@ -177,7 +177,7 @@ never paid tools (e.g. not `vidiq_generate_thumbnail`):
   burned-in caption only by placing the thumbnail's own text box exactly over it.
 - Brand style: Sheroz Aims = Montserrat, yellow/aqua/pink boxes; Pehle Khud = dark green/black,
   gold accent, Noto Nastaliq Urdu, ✦ پہلے خود mark.
-- Hand the thumbnail to Posting together with the video (same `send_message`, vidIQ link).
+- Save it in `thumbnails/` and push to main (no Posting chat, no send_message).
 
 ## Facts → proof from the internet (both projects)
 Whenever the speaker states a fact, number, date, news item, quote or study:
