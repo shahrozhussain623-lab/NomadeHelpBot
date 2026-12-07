@@ -21,6 +21,8 @@ description: Instagram + Facebook growth monitor and problem finder for the user
    — 1 hook line, 1 short line, blank line, 5-6 hashtags.
    **NEVER put the script's words/lines in the caption, title or description (user, repeated 2026-12-06).**
    Write a NEW eye-catching line about the idea; do not quote or summarise the video's lines.
+   **Language:** every reply in simple ROMAN Urdu only — never Urdu script, Hindi or English sentences (on-screen
+   video text follows the brand style). **Asked about a video?** First read `handoff/<brand>/` for the newest one.
    **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
    never unarchive or message them; read `ceo/RULES.md` for current IDs.
 1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
