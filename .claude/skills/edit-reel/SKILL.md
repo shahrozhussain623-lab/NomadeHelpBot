@@ -12,6 +12,8 @@ description: One-prompt video editor for Instagram/Facebook Reels, YouTube Short
    (uploadId, videoUrl, topic, format) and commit to main; the other chat reads it from there on its next turn.
    Posting picks the day/time itself (Analytics reports in `growth/` + Windsor/Metricool best-time data);
    it never asks the Analytics chat. Only exception: one short `send_message` to the CEO chat for a blocker.
+   **Language:** every reply in simple ROMAN Urdu only — never Urdu script, Hindi or English sentences (on-screen
+   video text follows the brand style). **Asked about a video?** First read `handoff/<brand>/` for the newest one.
    **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
    never unarchive or message them; read `ceo/RULES.md` for current IDs.
    **NO POSTING SYSTEM (user, 2026-12-06).** The user posts himself. On "final": send the final mp4 here and

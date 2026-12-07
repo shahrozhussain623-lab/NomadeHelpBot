@@ -13,6 +13,8 @@ description: Posting system for the user's brands (Sheroz Aims, Pehle Khud). Use
    Posting picks the day/time itself (Analytics reports in `growth/` + Windsor/Metricool best-time data);
    it never asks the Analytics chat. Only exception: one short `send_message` to the CEO chat for a blocker.
    **Posting is OFF: never post or schedule anything (ceo/RULES.md 19-20).**
+   **Language:** every reply in simple ROMAN Urdu only — never Urdu script, Hindi or English sentences (on-screen
+   video text follows the brand style). **Asked about a video?** First read `handoff/<brand>/` for the newest one.
    **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
    never unarchive or message them; read `ceo/RULES.md` for current IDs.
 1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
