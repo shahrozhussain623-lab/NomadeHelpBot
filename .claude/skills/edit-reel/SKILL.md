@@ -168,6 +168,10 @@ Apply changes and re-render until the user says **final**. Then send the final m
 **do not save it to the laptop or anywhere else.**
 
 ### Thumbnail with every final video (user's rule, 2026-12-07)
+**MATCH THE VIDEO (user, 2026-12-07 — never make him point it out):** the thumbnail's look comes from THAT
+video itself: same fonts, colours, caption boxes, text effects and graphics the edit used (read its edit
+config/templates). Before sending, put the thumbnail next to 3-4 frames of the video and check every element
+matches; fix it yourself first. The user only checks the result.
 **STRICT (user, 2026-12-07, after a bad one):** 100% free. NEVER call `vidiq_generate_thumbnail`,
 `vidiq_image_generate` or any paid/credit tool, and NEVER mention credits or upgrade links. NEVER draw an
 illustration (phones, money, icons). The thumbnail is ALWAYS a real frame of the final video (the person in
