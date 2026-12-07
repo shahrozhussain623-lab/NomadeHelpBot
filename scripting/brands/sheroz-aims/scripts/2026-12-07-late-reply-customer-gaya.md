@@ -7,7 +7,7 @@ target: 20-40s Sheroz
 status: draft
 
 ## HOOK
-- say: Ad se message aaya, aap ne late reply kiya, customer gaya.
+- say: Ad se lead aayi, aap ne late reply kiya, customer gaya.
 - text: LATE REPLY = CUSTOMER GAYA
 - visual: Sheroz frame 1 se bol raha. Haath ke neeche WhatsApp chat ka pop-up: "Price kya hai?" 10:02 PM, reply "Ji 1500" 9:40 AM. Red flash on "gaya".
 
@@ -40,6 +40,6 @@ status: draft
 - Aakhri lafz mat kaatna, ~0.6 s tail rakho.
 
 ## Options for the hook (pick one)
-1. Ad se message aaya, aap ne late reply kiya, customer gaya. (PICK: seedha nuqsaan, har dukaandar ke saath hua hai)
-2. Aap ke ad ka paisa WhatsApp par zaya ho raha hai.
+1. Ad se lead aayi, aap ne late reply kiya, customer gaya. (PICK: seedha nuqsaan, har dukaandar ke saath hua hai)
+2. Aap ke ad ki leads WhatsApp par mar rahi hain.
 3. Customer ne price poocha, aap so rahe the. Order kisi aur ko mil gaya.
