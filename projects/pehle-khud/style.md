@@ -14,3 +14,5 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - 2026-12-06: Voice must be disguised (unrecognisable) and brighter: ffmpeg `rubberband=pitch=0.84:formant=shifted`, EQ −3 dB@250 Hz, +5 dB@3.2 kHz, +4 dB@8 kHz, compressor — apply to assembled audio before render.
 - 2026-12-06: B-roll must match the spoken line; if stock has nothing fitting, make an animation instead (e.g. 🤝→💔 for broken promise, tilting ⚖️ for short weight, podium silhouette for rulers). No identifiable real politicians.
 - 2026-12-06: Keep SFX sparse — no SFX in the "theek hai, maan liya" beat or right before "inqilab".
+- 2026-12-07: No captions while a Qur'an verse card is on screen. Start every B-roll/animation exactly on the word it shows (use word timings), never early/late.
+- 2026-12-07: When stock has no Pakistani people, use the dhaba silhouette animation (`reel-studio/work/gheebat/dhaba.html` style: men in kurta at a table, one leaves / one raises a hand).
