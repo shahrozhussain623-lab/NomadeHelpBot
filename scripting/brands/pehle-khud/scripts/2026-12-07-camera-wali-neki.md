@@ -1,4 +1,4 @@
-# کیمرے والی نیکی
+# کیمرے والی نیکی (v2: کس کا چہرہ؟)
 brand: pehle-khud
 format: reel
 language: urdu
@@ -7,39 +7,37 @@ target: 15-35s Pehle Khud
 status: draft
 
 ## HOOK
-- say: غریب کو کھانا دیا… مگر کیمرہ پہلے نکالا۔
-- text: "کیمرہ پہلے نکالا"
-- visual: phone ka camera on hota hai (screen par REC ka laal nishaan), saamne kisi ke haath mein khaane ka shopper. Chehra nahi.
+- say: کیمرے میں نیکی نہیں… اُس کی مجبوری ریکارڈ ہو رہی ہے۔
+- text: "اُس کی مجبوری ریکارڈ ہو رہی ہے"
+- visual: phone screen par REC ka laal nishaan; frame mein sirf ek kamzor haath jo raashan ka thaila le raha hai (chehra nahi).
 
 ## MIDDLE
-- say: ہم سب ایسی ویڈیو دیکھ کر کہتے ہیں: کتنا دکھاوا ہے۔
-- text: "کتنا دکھاوا ہے"
-- visual: scroll hoti hui feed (blur), haath ruk jata hai.
-- say: لیکن جو نیکی ہم نے کی… وہ کتنے لوگوں کو بتائی؟
-- text: کتنے لوگوں کو بتائی؟
-- visual: 2s black, silence (drone_dark halka). Phir WhatsApp group jaisa chat bubble animation: "آج مسجد میں چندہ دیا" — "ماشاءاللہ" ke 5 reply.
-- say: قرآن کہتا ہے: اپنے صدقات کو احسان جتا کر اور دکھ دے کر اُس شخص کی طرح خاک میں نہ ملا دو، جو اپنا مال محض لوگوں کے دکھانے کو خرچ کرتا ہے۔
-- text: (verse.html) Arabic: لَا تُبْطِلُوا۟ صَدَقَٰتِكُم بِٱلْمَنِّ وَٱلْأَذَىٰ كَٱلَّذِى يُنفِقُ مَالَهُۥ رِئَآءَ ٱلنَّاسِ + Urdu tarjuma + "سورۃ البقرہ 2:264 — ترجمہ: مودودی". Is card ke dauran captions band.
-- visual: chattan par mitti, baarish mitti baha deti hai, saaf chattan reh jati hai (ayat ki misaal; animation agar stock na mile).
-- source: Qur'an 2:264, Urdu tarjuma Maududi (quran.py se verify, 2026-12-07)
-- say: آج ایک نیکی ایسی کریں… جو صرف اللہ جانتا ہو۔
-- text: "جو صرف اللہ جانتا ہو" ✦
-- visual: raat, ek haath chupke se darwaze ke paas shopper rakh kar chala jata hai. Koi camera nahi.
+- say: ہم کہتے ہیں، اس سے دوسروں کو ترغیب ملے گی۔ ٹھیک ہے۔
+- text: "دوسروں کو ترغیب ملے گی" ✓
+- visual: feed scroll (blur), "ماشاءاللہ" comments ubharte hain.
+- say: قرآن بھی کہتا ہے: اگر اپنے صدقات علانیہ دو، تو یہ بھی اچھا ہے، لیکن اگر چھپا کر حاجت مندوں کو دو، تو یہ تمہارے حق میں زیادہ بہتر ہے۔
+- text: (verse.html) Arabic: إِن تُبْدُوا۟ ٱلصَّدَقَٰتِ فَنِعِمَّا هِىَ ۖ وَإِن تُخْفُوهَا وَتُؤْتُوهَا ٱلْفُقَرَآءَ فَهُوَ خَيْرٌۭ لَّكُمْ + Urdu tarjuma + "سورۃ البقرہ 2:271 — ترجمہ: مودودی". Card ke dauran captions band.
+- visual: Badshahi Mosque, shaam ki roshni, slow push-in.
+- source: Qur'an 2:271, Urdu tarjuma Maududi (quran.py se verify, 2026-12-07)
+- say: لیکن کل وہ بچہ اسکول جائے گا… اور سنے گا: یہ وہی ہے، ویڈیو والا۔
+- text: "یہ وہی ہے…"
+- visual: school ki gali, ek bachay ki peeth, doosre bachay ungli uthate hain (silhouette animation agar stock na mile). Phir 2s black, silence.
+- say: ترغیب دینی ہے تو اپنا ہاتھ دکھائیں… اُس کا چہرہ نہیں۔
+- text: "اپنا ہاتھ دکھائیں… اُس کا چہرہ نہیں" ✦
+- visual: sirf dene wale ka haath thaila rakhta hai, lene wala frame se bahar. Thud SFX.
 
 ## CTA
-- say: یہ اس دوست کو بھیجیں… اور آج دونوں ایک چھپی ہوئی نیکی کریں۔
-- text: اس دوست کو بھیجیں — آج ایک چھپی نیکی
+- say: یہ اسے بھیجیں جو اگلی بار راشن بانٹنے جا رہا ہے۔
+- text: اسے بھیجیں جو اگلی بار راشن بانٹنے جا رہا ہے
 - visual: outro: sirf ✦ پہلے خود logo, thud + glass hit.
 
 ## Notes for editing
-- No music. Voice + drone + SFX (camera shutter, notification ping, thud+glass). "وہ کتنے لوگوں کو بتائی؟" ke baad 2s black + silence = turn.
-- Ayat ka tarjuma bilkul isi tarah, ek lafz na badle; verse card par captions band (style.md 2026-12-07).
-- Kisi asli insaan ki charity video ya chehra na dikhayein; aadat par baat hai, kisi ka mazaq nahi. Pakistani log stock mein na milein to silhouette animation (dhaba style).
-- Har B-roll usi lafz par shuru ho jo woh dikhata hai.
-- Pichli reels se alag: intro (qaum/hukmaran), gheebat (zabaan). Yeh dikhawa/riya par hai.
-- Research (vidIQ, 2026-12-06): ek jaani pehchaani social aadat + ayat wali Urdu reels small accounts par 100x+ (@ziaul_haq_offcial 107K, @tarifspeaks 2.4M); "Be mature, status lagana chhor do" 857K (127x) — dikhawe wala mauzu chal raha hai.
+- No music. Voice + drone + SFX (camera shutter, thud+glass). "ویڈیو والا" ke baad 2s black + silence = turn.
+- Ayat ka tarjuma bilkul isi tarah, ek lafz na badle; verse card par captions band.
+- Kisi asli insaan ki charity video ya ghareeb ka chehra bilkul na dikhayein — reel isi baat ke khilaaf hai.
+- v1 (2026-12-07) reject: us mein har dikhawe ko riya keh diya tha; user ne theek kaha ke log tarhib/inspiration ke liye bhi dikhate hain, aur Qur'an 2:271 bhi ailaniya sadqa ko "acha" kehta hai. v2 dikhane ko ghalat nahi kehti; masla lene wale ki izzat hai.
 
 ## Hook options (pick one)
-1. غریب کو کھانا دیا… مگر کیمرہ پہلے نکالا۔  ← PICK: aaj kal har koi aisi video dekh chuka hai; pehle second mein tasveer ban jati hai aur dekhne wala foran "haan, ghalat hai" kehta hai — phir reel usi ki taraf mudti hai.
-2. آپ کی سب سے بڑی نیکی… شاید وہ ہے جو کسی کو پتا نہیں۔
-3. نیکی کی، پوسٹ کی، لائکس آئے… اور اجر؟
+1. کیمرے میں نیکی نہیں… اُس کی مجبوری ریکارڈ ہو رہی ہے۔  ← PICK: dene wale par ilzam nahi lagata, magar foran nazar lene wale ki taraf mod deta hai.
+2. نیکی دکھانا غلط نہیں… مگر کس کا چہرہ دکھا رہے ہیں؟
+3. راشن تین دن چلے گا… ویڈیو ساری زندگی۔
