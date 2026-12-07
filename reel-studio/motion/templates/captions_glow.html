@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Clean "cinematic" captions (Sheroz Aims reference style): short phrases of small white
+     lowercase text with a soft glow; emphasis words bold, bigger and red.
+     PARAMS: words[{word,start,end,emphasis}], max_words (3), max_gap (0.35), y (0-1), size (px), accent -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;background:transparent;overflow:hidden}
+#c{position:absolute;left:6%;right:6%;text-align:center;font-family:"Inter","Montserrat",sans-serif;color:#fff;
+   transform:translateY(-50%);line-height:1.12}
+.w{display:inline-block;margin:0 .14em;font-weight:700;text-shadow:0 0 14px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9);
+   transition:none}
+.e{font-family:"Montserrat",sans-serif;font-weight:900;font-style:italic;color:#fff;font-size:1.22em;letter-spacing:-.01em;
+   background:var(--a);padding:.02em .32em .06em;border-radius:6px;text-shadow:none;box-shadow:0 0 26px rgba(255,42,42,.55),0 4px 14px rgba(0,0,0,.5)}
+</style></head><body><div id="c"></div><script>
+const P=Object.assign({words:[],max_words:3,max_gap:0.35,y:0.6,size:54,accent:"#FF2A2A"},window.PARAMS);
+const c=document.getElementById('c'); c.style.top=(H*P.y)+'px'; c.style.fontSize=P.size+'px'; c.style.setProperty('--a',P.accent);
+const G=[];let cur=[];
+P.words.forEach((w,i)=>{const prev=cur[cur.length-1];
+  if(cur.length&&(cur.length>=P.max_words||w.start-prev.end>P.max_gap||w.emphasis&&cur.some(x=>x.emphasis))){G.push(cur);cur=[]}
+  cur.push(w)}); if(cur.length)G.push(cur);
+G.forEach((g,i)=>{g.s=g[0].start; g.e=Math.min((G[i+1]?G[i+1][0].start:g[g.length-1].end+0.4), g[g.length-1].end+0.6)});
+let shown=-1;
+window.seek=t=>{const k=G.findIndex(g=>t>=g.s-0.04&&t<g.e);
+  if(k!==shown){c.innerHTML='';shown=k;if(k>=0)G[k].forEach(w=>{const s=document.createElement('span');
+    s.className='w'+(w.emphasis?' e':'');s.textContent=w.emphasis?w.word.toUpperCase():w.word.toLowerCase();c.appendChild(s)})}
+  if(k<0)return;const g=G[k],sp=c.children;
+  for(let i=0;i<sp.length;i++){const w=g[i],p=Math.max(0,Math.min(1,(t-w.start+0.06)/0.16));
+    const out=Math.max(0,Math.min(1,(t-(g.e-0.12))/0.12));
+    sp[i].style.opacity=(0.25+0.75*p)*(1-out);
+    sp[i].style.transform=`translateY(${(1-p)*14}px) scale(${w.emphasis?0.85+0.15*p:1})`}
+};window.seek(0);
+</script></body></html>

@@ -26,3 +26,7 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - 2026-12-03: always add real B-roll videos (Pixabay) on lines about an action/person/tool — callouts alone are not enough.
 - 2026-12-03: every zoom gets a sound — `zoom_in.wav` (rising swoosh) just before the punch-in, `zoom_out.wav` (falling swoosh) as it eases out.
 - 2026-12-03: speed the talking footage up a little (≈1.12×, video + audio together, pitch kept with atempo).
+- 2026-12-07: speed 1.12× was too fast → use ≈1.05×.
+- 2026-12-07: pop-ups/labels lower than the very top edge (≈17–24 % from the top, not 6 %).
+- 2026-12-07: never cut the last word — keep the full ending plus ~0.6 s tail.
+- 2026-12-07: NEW default look = the "Recent work" reference style (see references/recent-work-style): `captions_glow.html` captions (white, small, glow; key word = red italic chip), `list_cards.html` for numbered steps / stats, `glow_label.html` for hooks and questions, `tint_flash.html` red flash + ⚠ on suspense. Red accent #E21B1B / #FF2A2A.

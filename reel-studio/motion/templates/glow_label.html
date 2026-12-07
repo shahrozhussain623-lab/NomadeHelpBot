@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Big glowing label (reference "Data center" style) with optional red word.
+     PARAMS: text, red (word in text to colour), y (0-1), size (px), dur, color -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;background:transparent;overflow:hidden}
+#t{position:absolute;left:0;right:0;text-align:center;font-family:"Montserrat",sans-serif;font-weight:900;color:#fff;
+   letter-spacing:-.01em;text-shadow:0 0 24px rgba(255,255,255,.45),0 3px 8px rgba(0,0,0,.95),0 0 3px #000;transform:translateY(-50%)}
+.r{color:var(--c);text-shadow:0 0 18px rgba(255,42,42,.6),0 3px 8px rgba(0,0,0,.95),0 0 3px #000}
+</style></head><body><div id="t"></div><script>
+const P=Object.assign({text:"",red:"",y:0.24,size:96,dur:2.5,color:"#FF2A2A"},window.PARAMS);
+const t0=document.getElementById('t');t0.style.top=(H*P.y)+'px';t0.style.fontSize=P.size+'px';t0.style.setProperty('--c',P.color);
+t0.innerHTML=P.text.split(/(\s+)/).map(w=>w.trim()&&P.red.split(' ').includes(w)?`<span class="r">${w}</span>`:w).join('');
+const cl=x=>Math.max(0,Math.min(1,x));
+window.seek=t=>{const i=cl(t/0.3),o=cl((t-(P.dur-0.3))/0.3),k=i*(1-o);
+  t0.style.opacity=k;t0.style.filter=`blur(${(1-i)*10}px)`;t0.style.transform=`translateY(-50%) scale(${1.15-0.15*i})`};
+window.seek(0);
+</script></body></html>
