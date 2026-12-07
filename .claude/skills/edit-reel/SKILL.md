@@ -168,6 +168,12 @@ Apply changes and re-render until the user says **final**. Then send the final m
 **do not save it to the laptop or anywhere else.**
 
 ### Thumbnail with every final video (user's rule, 2026-12-07)
+**STRICT (user, 2026-12-07, after a bad one):** 100% free. NEVER call `vidiq_generate_thumbnail`,
+`vidiq_image_generate` or any paid/credit tool, and NEVER mention credits or upgrade links. NEVER draw an
+illustration (phones, money, icons). The thumbnail is ALWAYS a real frame of the final video (the person in
+original colours) + text, exactly like `thumbnails/SherozAims_MetaAds_thumbnail.png` /
+`thumbnails/PehleKhud_Intro_thumbnail.png` — open the brand's one first and copy its layout. Video not on disk?
+`vidiq_video_upload` with the handoff `uploadId` (0 credits) → download → `ffmpeg` frame.
 With every final video, also make and send its thumbnail (cover) in the same message — free only,
 never paid tools (e.g. not `vidiq_generate_thumbnail`):
 - 1080×1920 PNG `<TOPIC>_thumbnail.png`, built as HTML over a frame of the final video and
