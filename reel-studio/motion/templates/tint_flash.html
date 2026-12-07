@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Full-frame colour light flash / vignette pulse (reference red/green glow moments).
+     PARAMS: color, strength (0-1), dur, icon (optional emoji/char shown big on one side) -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:transparent;overflow:hidden}
+#v{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,var(--c) 100%);mix-blend-mode:normal}
+#f{position:absolute;inset:0;background:var(--c)}
+#i{position:absolute;left:-4%;top:30%;font-size:420px;opacity:.0;filter:drop-shadow(0 0 40px var(--c))}
+</style></head><body><div id="f"></div><div id="v"></div><div id="i"></div><script>
+const P=Object.assign({color:"rgba(226,27,27,1)",strength:0.55,dur:1.4,icon:""},window.PARAMS);
+document.body.style.setProperty('--c',P.color);document.getElementById('i').textContent=P.icon;
+const f=document.getElementById('f'),v=document.getElementById('v'),ic=document.getElementById('i');
+const cl=x=>Math.max(0,Math.min(1,x));
+window.seek=t=>{const flash=Math.exp(-t*6)*0.35,o=cl((t-(P.dur-0.35))/0.35),k=cl(t/0.12)*(1-o);
+  f.style.opacity=(flash)*(1-o);v.style.opacity=P.strength*k;ic.style.opacity=0.8*k;
+  ic.style.transform=`rotate(-12deg) scale(${0.9+0.1*cl(t/0.25)})`};
+window.seek(0);
+</script></body></html>
