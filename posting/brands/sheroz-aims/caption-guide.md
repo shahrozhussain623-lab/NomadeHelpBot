@@ -23,3 +23,6 @@ Spell-check every word twice. No typos, no "kartye"-style spellings: use "karte"
 Same caption; the keyword line stays, hashtags can be cut to 3.
 
 ## Lessons (dated, newest last)
+- 2026-12-07 (user, said 10+ times): caption mein script ya hal (solution) KABHI nahi. Sirf scroll-stopping
+  curiosity: hook nuqsaan/raaz ki taraf ishara kare, doosri line reel dekhne par majboor kare. ❌ "Boost mat
+  dabao, Ads Manager mein Sales chuno" ✅ "Boost dabane se pehle yeh zaroor dekh lo 😳"
