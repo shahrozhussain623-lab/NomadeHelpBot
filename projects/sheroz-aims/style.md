@@ -30,3 +30,6 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - 2026-12-07: pop-ups/labels lower than the very top edge (≈17–24 % from the top, not 6 %).
 - 2026-12-07: never cut the last word — keep the full ending plus ~0.6 s tail.
 - 2026-12-07: NEW default look = the "Recent work" reference style (see references/recent-work-style): `captions_glow.html` captions (white, small, glow; key word = red italic chip), `list_cards.html` for numbered steps / stats, `glow_label.html` for hooks and questions, `tint_flash.html` red flash + ⚠ on suspense. Red accent #E21B1B / #FF2A2A.
+- 2026-12-07: info widgets (stat cards, numbered steps) go to the SIDE of his head (left or right, wherever there is room), never over the face; small (size ≈48, max width ≈200–220 px). Make them look like they are behind him with `reel-studio/pipeline/behind.py` (person cut-out via rembg), but the text itself must stay visible.
+- 2026-12-07: B-roll only where it really fits — no "likes" heart B-roll, no random girl/phone or shopping-cartoon clips.
+- 2026-12-07: important short lines ("lekin orders nahi aaye", "lekin kyun?") should not rush past — play them a touch slower (≈0.95×) than the rest.
