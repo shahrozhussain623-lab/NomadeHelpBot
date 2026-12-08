@@ -28,11 +28,12 @@
     "lang": "ur"
   },
   "overlay_max_h": 600,
-  "speed": 1.05,
+  "speed": 1.0,
   "zoom_sfx": {
     "in": "reel-studio/assets/sfx/zoom_in.wav",
     "out": "reel-studio/assets/sfx/zoom_out.wav"
   },
   "look": "recent-work",
-  "popup_y": 0.2
+  "popup_y": 0.2,
+  "cut_inner_pauses": false
 }
