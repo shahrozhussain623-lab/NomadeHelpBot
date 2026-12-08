@@ -43,7 +43,7 @@ function arg(name, def) {
   await page.evaluate(() => document.fonts && document.fonts.ready);
   if (still) {  // single image: profile pic, post, thumbnail
     await page.evaluate((t) => window.seek(t), DUR);
-    await page.screenshot({ path: out, type: out.toLowerCase().endsWith('.png') ? 'png' : 'jpeg' });
+    await page.screenshot({ path: out, type: out.toLowerCase().endsWith('.png') ? 'png' : 'jpeg', omitBackground: out.toLowerCase().endsWith('.png') });
     await browser.close();
     console.log(JSON.stringify({ out, w: W, h: H, still: true }));
     return;

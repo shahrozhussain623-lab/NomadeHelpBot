@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- "Tech" timeline overlay (Sheroz Aims, 2026-12-08; style mixed from the user's reference reels):
+     one transparent layer for the whole video. Kinetic type above the head (small italic serif lead
+     words + big bold Inter key word with blur-in), dark-glass UI cards, a phone mockup with changing
+     screens, full-screen dark "tech" panels, counters, and a CTA pill. Brand look: dark navy glass +
+     electric blue (#2F7BFF) / cyan (#3DE0FF); red (#FF4D5E) only for loss/warning.
+     PARAMS: { events:[ ... ] }   times in seconds on the video timeline
+       {type:"kt", start,end, lead, key, keyAt, leadAt?, chip?:"blue"|"red", y?, size?, align?:"left"|"right"}
+       {type:"card", start,end, x,y,w, html, from?:"left"|"right"|"up"}
+       {type:"phone", start,end, x,y, scale?, screens:[{at, html}]}
+       {type:"panel", start,end, html}
+       {type:"cta", start,end, html, y?}
+     Inside any html: <span data-count data-from="0" data-to="7" data-suffix="x" data-t0="22.2" data-dur="1.2"></span>
+                      <div data-bar data-to="100" data-t0=".." data-dur=".."></div>   (width %)
+                      any element with data-in="<t>" fades/slides in at that time. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:ISerif;src:url(../../fonts/InstrumentSerif-Italic.woff2)}
+@font-face{font-family:Inter;src:url(../../fonts/Inter.woff2);font-weight:100 900}
+html,body{margin:0;background:transparent;overflow:hidden;width:1080px;height:1920px}
+*{box-sizing:border-box}
+:root{--blue:#2F7BFF;--cyan:#3DE0FF;--red:#FF4D5E;--glass:rgba(8,14,32,.86);--line:rgba(90,150,255,.38)}
+.ev{position:absolute;opacity:0;will-change:transform,opacity,filter}
+.kt{left:0;width:1080px;text-align:center;font-family:Inter}
+.kt .lead{font-family:ISerif;font-size:68px;color:#0b1533;text-shadow:0 0 10px rgba(255,255,255,.95),0 0 26px rgba(255,255,255,.7),0 0 2px #fff;line-height:1.05}
+.kt .lead span{display:inline-block;margin:0 .12em;opacity:0}
+.kt .key{display:inline-block;font-weight:900;font-size:122px;letter-spacing:-4px;line-height:1.02;color:#fff;margin-top:6px;
+  text-shadow:0 8px 30px rgba(0,10,40,.7),0 0 4px rgba(0,0,0,.45);padding:0 .14em}
+.kt .key.chip{padding:.02em .26em .08em;border-radius:.16em;text-shadow:none;box-shadow:0 14px 40px rgba(0,20,80,.45)}
+.kt .key.blue{background:var(--blue)} .kt .key.red{background:var(--red)}
+.card{background:var(--glass);border:1.5px solid var(--line);border-radius:30px;color:#fff;font-family:Inter;
+  box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 20px 60px rgba(0,0,0,.45),0 0 50px rgba(47,123,255,.28);padding:26px 30px}
+.card .t{font-weight:800;font-size:40px;letter-spacing:-.5px}.card .s{font-weight:500;font-size:28px;opacity:.7;margin-top:6px}
+.card .row{display:flex;align-items:center;gap:18px}.ic{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:36px;background:rgba(47,123,255,.18);border:1px solid var(--line)}
+.pill{display:inline-block;padding:6px 16px;border-radius:999px;font-weight:800;font-size:26px}
+.pb{background:rgba(47,123,255,.2);color:var(--cyan);border:1px solid var(--line)} .pr{background:rgba(255,77,94,.18);color:#ff8a95;border:1px solid rgba(255,77,94,.5)}
+.phone{width:430px;height:880px;border-radius:64px;background:#05070d;border:10px solid #1c2233;padding:16px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(47,123,255,.45)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:linear-gradient(180deg,#0b1430,#060a18);font-family:Inter;color:#fff}
+.phone .notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:3}
+.phone .sc{position:absolute;inset:0;padding:70px 26px 26px;opacity:0}
+.panel{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 40%,#0f2a66 0%,#081332 45%,#03060f 100%);font-family:Inter;color:#fff;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(61,224,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(61,224,255,.07) 1px,transparent 1px);background-size:60px 60px}
+.bar{height:56px;border-radius:14px;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 30px rgba(61,224,255,.5);width:0}
+.cta{left:0;width:1080px;text-align:center;font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const P = Object.assign({events:[]}, window.PARAMS);
+const root = document.getElementById('root');
+const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - x, 3);
+const back = t => { const k = 1.6; return 1 + (k + 1) * Math.pow(t - 1, 3) + k * Math.pow(t - 1, 2); };
+const els = P.events.map(e => {
+  const d = document.createElement('div'); d.className = 'ev ' + (e.type === 'phone' ? 'ph' : e.type);
+  if (e.type === 'kt') {
+    d.style.top = (e.y || 300) + 'px';
+    if (e.align === 'left') Object.assign(d.style, {left: '40px', width: '520px', textAlign: 'left'});
+    if (e.align === 'right') Object.assign(d.style, {left: '520px', width: '520px', textAlign: 'right'});
+    const lead = (e.lead || '').split(' ').filter(Boolean).map(w => `<span>${w}</span>`).join(' ');
+    d.innerHTML = (lead ? `<div class="lead">${lead}</div>` : '') +
+      (e.key ? `<div class="key ${e.chip ? 'chip ' + e.chip : ''}" style="${e.size ? 'font-size:' + e.size + 'px' : ''}">${e.key}</div>` : '');
+  } else if (e.type === 'card') {
+    Object.assign(d.style, {left: e.x + 'px', top: e.y + 'px', width: (e.w || 420) + 'px'}); d.innerHTML = e.html;
+  } else if (e.type === 'phone') {
+    Object.assign(d.style, {left: e.x + 'px', top: e.y + 'px', transformOrigin: '0 0'});
+    d.innerHTML = `<div class="phone" style="zoom:${e.scale || 1}"><div class="scr"><div class="notch"></div>${e.screens.map(s => `<div class="sc">${s.html}</div>`).join('')}</div></div>`;
+  } else if (e.type === 'panel') { d.innerHTML = e.html; }
+  else if (e.type === 'cta') { d.style.top = (e.y || 1500) + 'px'; d.innerHTML = e.html; }
+  root.appendChild(d); return [d, e];
+});
+function inner(d, t) {
+  d.querySelectorAll('[data-count]').forEach(s => {
+    const p = eo(cl((t - +s.dataset.t0) / +(s.dataset.dur || 1)));
+    const v = +s.dataset.from + (+s.dataset.to - +s.dataset.from) * p;
+    s.textContent = (s.dataset.prefix || '') + (Number.isInteger(+s.dataset.to) ? Math.round(v) : v.toFixed(1)) + (s.dataset.suffix || '');
+  });
+  d.querySelectorAll('[data-bar]').forEach(b => { b.style.width = (+b.dataset.to * eo(cl((t - +b.dataset.t0) / +(b.dataset.dur || 1)))) + '%'; });
+  d.querySelectorAll('[data-in]').forEach(x => { const p = eo(cl((t - +x.dataset.in) / .35));
+    x.style.opacity = p; x.style.transform = `translateY(${(1 - p) * 24}px)`; x.style.filter = `blur(${(1 - p) * 8}px)`; });
+}
+window.seek = t => {
+  for (const [d, e] of els) {
+    const fin = cl((t - e.start) / .35), fout = cl((e.end - t) / .3), vis = t >= e.start - .01 && t <= e.end + .01;
+    if (!vis) { d.style.opacity = 0; continue; }
+    const p = eo(fin), a = Math.min(p, eo(fout));
+    if (e.type === 'kt') {
+      d.style.opacity = Math.min(1, eo(fout) * 1.0); d.style.transform = 'none';
+      const ws = d.querySelectorAll('.lead span'), la = e.leadAt ?? e.start, step = Math.max(.08, ((e.keyAt ?? e.end) - la) / Math.max(1, ws.length + 1));
+      ws.forEach((w, i) => { const q = eo(cl((t - la - i * step) / .25)); w.style.opacity = q; w.style.filter = `blur(${(1 - q) * 10}px)`; w.style.transform = `translateY(${(1 - q) * 14}px)`; });
+      const k = d.querySelector('.key'); if (k) { const q = cl((t - (e.keyAt ?? e.start)) / .32);
+        k.style.opacity = eo(q); k.style.filter = `blur(${(1 - eo(q)) * 18}px)`; k.style.transform = `scale(${q > 0 ? back(q) * .25 + .75 : .75})`; }
+    } else if (e.type === 'panel') {
+      d.style.opacity = a; d.style.transform = `scale(${1.06 - .06 * p})`; d.style.filter = `blur(${(1 - a) * 14}px)`;
+    } else {
+      const dir = e.from === 'right' ? 1 : e.from === 'left' ? -1 : 0;
+      d.style.opacity = a; d.style.filter = `blur(${(1 - a) * 12}px)`;
+      d.style.transform = `translate(${dir * (1 - a) * 80}px,${dir ? 0 : (1 - a) * 50}px) scale(${.92 + .08 * a})`;
+      if (e.type === 'phone') d.querySelectorAll('.sc').forEach((s, i) => {
+        const at = e.screens[i].at, nx = e.screens[i + 1] ? e.screens[i + 1].at : 1e9;
+        const q = Math.min(eo(cl((t - at) / .35)), eo(cl((nx - t) / .25)));
+        s.style.opacity = q; s.style.transform = `translateY(${(1 - q) * 30}px)`; });
+    }
+    inner(d, t);
+  }
+};
+window.seek(0);
+</script></body></html>
