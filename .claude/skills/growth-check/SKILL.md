@@ -19,8 +19,17 @@ description: Instagram + Facebook growth monitor and problem finder for the user
    **Caption style (user, 2026-12-06):** simple Roman Urdu only (no Urdu script, no Hindi, minimal English),
    short like: "Badlaav ka intezar sab ko hai… lekin shuru kaun karega? ✦ / Pehle khud. / #PehleKhud #Islah …"
    — 1 hook line, 1 short line, blank line, 5-6 hashtags.
+<<<<<<< HEAD
    **NEVER put the script's words/lines in the caption, title or description (user, repeated 2026-12-06).**
    Write a NEW eye-catching line about the idea; do not quote or summarise the video's lines.
+=======
+   **NEVER put the script / the solution in the caption (user, 2026-12-07, said 10+ times).** Caption = scroll-stopping
+   curiosity only: hook line teases a loss or secret, short line makes them watch the reel. No steps, no answer.
+   **NEVER put the script's words/lines in the caption, title or description (user, repeated 2026-12-06).**
+   Write a NEW eye-catching line about the idea; do not quote or summarise the video's lines.
+   **Language:** every reply in simple ROMAN Urdu only — never Urdu script, Hindi or English sentences (on-screen
+   video text follows the brand style). **Asked about a video?** First read `handoff/<brand>/` for the newest one.
+>>>>>>> origin/main
    **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
    never unarchive or message them; read `ceo/RULES.md` for current IDs.
 1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.

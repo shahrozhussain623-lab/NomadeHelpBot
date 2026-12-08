@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Numbered list / stat chips (maxw: max bar width in px, text wraps; align: left|right, x = distance from that edge) (reference style): each item = red square badge + dark glass bar with
+     a title and small subtitle, sliding in from the left at its own time.
+     PARAMS: items[{badge,title,sub,at}], y (0-1 top of the list), x (0-1 left), size (px), color, dur -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;background:transparent;overflow:hidden}
+#l{position:absolute;display:flex;flex-direction:column;gap:.38em;font-family:"Inter","Montserrat",sans-serif}
+.it{display:flex;align-items:stretch;transform-origin:left center}
+.b{background:var(--c);color:#fff;font-family:"Montserrat",sans-serif;font-weight:900;font-style:italic;
+   padding:.18em .42em;display:flex;align-items:center;justify-content:center;min-width:1.1em;border-radius:6px 0 0 6px;
+   box-shadow:0 0 24px rgba(255,40,40,.45)}
+.bar{background:rgba(20,20,24,.78);backdrop-filter:blur(6px);color:#fff;padding:.2em .7em .22em;border-radius:0 6px 6px 0;
+   border:1px solid rgba(255,255,255,.12);border-left:none;display:flex;flex-direction:column;justify-content:center}
+.t{font-weight:700;font-size:.62em;line-height:1.1}
+.s{font-weight:500;font-size:.4em;opacity:.7;margin-top:.08em}
+</style></head><body><div id="l"></div><script>
+const P=Object.assign({items:[],y:0.2,x:0.08,size:64,color:"#E21B1B",dur:4,maxw:0},window.PARAMS);
+if(P.maxw)document.head.insertAdjacentHTML('beforeend',`<style>.bar{max-width:${P.maxw}px}.t,.s{white-space:normal}</style>`);
+const l=document.getElementById('l');l.style.top=(H*P.y)+'px';
+if(P.align==='right'){l.style.right=(W*P.x)+'px';l.style.alignItems='flex-end'}else l.style.left=(W*P.x)+'px';l.style.fontSize=P.size+'px';
+l.style.setProperty('--c',P.color);
+const els=P.items.map(it=>{const d=document.createElement('div');d.className='it';
+  d.innerHTML=`<div class="b"></div><div class="bar"><div class="t"></div>${it.sub?'<div class="s"></div>':''}</div>`;
+  d.querySelector('.b').textContent=it.badge;d.querySelector('.t').textContent=it.title;if(it.sub)d.querySelector('.s').textContent=it.sub;
+  l.appendChild(d);return d});
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-x,3);
+window.seek=t=>{const out=cl((t-(P.dur-0.3))/0.3);
+  els.forEach((d,i)=>{const p=ease(cl((t-(P.items[i].at||0))/0.32));
+    d.style.opacity=p*(1-out);d.style.transform=`translateX(${(1-p)*(P.align==='right'?60:-60)}px) scaleX(${0.9+0.1*p})`})};
+window.seek(0);
+</script></body></html>

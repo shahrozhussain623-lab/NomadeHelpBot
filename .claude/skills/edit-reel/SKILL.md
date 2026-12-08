@@ -12,6 +12,8 @@ description: One-prompt video editor for Instagram/Facebook Reels, YouTube Short
    (uploadId, videoUrl, topic, format) and commit to main; the other chat reads it from there on its next turn.
    Posting picks the day/time itself (Analytics reports in `growth/` + Windsor/Metricool best-time data);
    it never asks the Analytics chat. Only exception: one short `send_message` to the CEO chat for a blocker.
+   **Language:** every reply in simple ROMAN Urdu only — never Urdu script, Hindi or English sentences (on-screen
+   video text follows the brand style). **Asked about a video?** First read `handoff/<brand>/` for the newest one.
    **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
    never unarchive or message them; read `ceo/RULES.md` for current IDs.
    **NO POSTING SYSTEM (user, 2026-12-06).** The user posts himself. On "final": send the final mp4 here and
@@ -165,6 +167,30 @@ Apply changes and re-render until the user says **final**. Then send the final m
 (`SendUserFile`, name `<TOPIC>_<fmt>_final.mp4`) and keep it in `reel-studio/work/<TOPIC>/out/` —
 **do not save it to the laptop or anywhere else.**
 
+### Thumbnail with every final video (user's rule, 2026-12-07)
+**MATCH THE VIDEO (user, 2026-12-07 — never make him point it out):** the thumbnail's look comes from THAT
+video itself: same fonts, colours, caption boxes, text effects and graphics the edit used (read its edit
+config/templates). Before sending, put the thumbnail next to 3-4 frames of the video and check every element
+matches; fix it yourself first. The user only checks the result.
+**STRICT (user, 2026-12-07, after a bad one):** 100% free. NEVER call `vidiq_generate_thumbnail`,
+`vidiq_image_generate` or any paid/credit tool, and NEVER mention credits or upgrade links. NEVER draw an
+illustration (phones, money, icons). The thumbnail is ALWAYS a real frame of the final video (the person in
+original colours) + text, exactly like `thumbnails/SherozAims_MetaAds_thumbnail.png` /
+`thumbnails/PehleKhud_Intro_thumbnail.png` — open the brand's one first and copy its layout. Video not on disk?
+`vidiq_video_upload` with the handoff `uploadId` (0 credits) → download → `ffmpeg` frame.
+With every final video, also make and send its thumbnail (cover) in the same message — free only,
+never paid tools (e.g. not `vidiq_generate_thumbnail`):
+- 1080×1920 PNG `<TOPIC>_thumbnail.png`, built as HTML over a frame of the final video and
+  screenshotted with Playwright; keep all text inside the centre 1080×1350 (IG grid crop).
+- The text must match the reel's own hook/message and make clear sense on its own (two lines that
+  read as one idea). Use clear, easily read words (in Nastaliq, avoid words that can be misread,
+  e.g. خراب vs خواب).
+- Keep the frame in its original colours: no dark/black-and-white bands over the person. Hide a
+  burned-in caption only by placing the thumbnail's own text box exactly over it.
+- Brand style: Sheroz Aims = Montserrat, yellow/aqua/pink boxes; Pehle Khud = dark green/black,
+  gold accent, Noto Nastaliq Urdu, ✦ پہلے خود mark.
+- Save it in `thumbnails/` and push to main (no Posting chat, no send_message).
+
 ## Facts → proof from the internet (both projects)
 Whenever the speaker states a fact, number, date, news item, quote or study:
 1. Search the **whole web** yourself (WebSearch / WebFetch) — the user never has to find links.
@@ -231,7 +257,7 @@ brand's chat** → user's changes are applied and saved as lessons → user writ
    Video de dun?" — and wait for its reply.
 2. On "haan": upload the final mp4 to **vidIQ storage** (`vidiq_video_upload` with `localFile`, run
    the returned command, poll until `ready`; free, link valid ~7 days) and `send_message` the
-   Posting chat: topic, format, duration, `uploadId` and `videoUrl`. Fallback only if vidIQ fails:
+   Posting chat: topic, format, duration, `uploadId` and `videoUrl`, plus the thumbnail's link. Fallback only if vidIQ fails:
    a temporary draft release asset on the private GitHub repo. **Never Google Drive.**
 3. Tell the user in one line that it was handed to Posting. From here Posting takes over (Analytics
    time, caption, the user's "ok", hourly reminders, scheduling) — the editing chat does not post.
