@@ -4,7 +4,7 @@ format: reel
 language: urdu
 topic-type: reminder
 target: 15-35s Pehle Khud
-status: draft
+status: dropped (user: dikhana doosron ko inspire bhi karta hai)
 
 ## HOOK
 - say: کیمرے میں نیکی نہیں… اُس کی مجبوری ریکارڈ ہو رہی ہے۔
