@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- 2D silhouette family/office scenes for Pehle Khud (faceless). Full-screen B-roll (.mp4).
+     PARAMS: scene = outside | office | shout | silent | calm | love | share | sorry,
+             text (Urdu kinetic line at top), hi (word in text to colour gold), dur -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;overflow:hidden;background:#0B1418}
+svg{position:absolute;inset:0}
+#t{position:absolute;left:5%;width:90%;top:12%;text-align:center;font-family:Nastaliq,serif;color:#fff;direction:rtl;
+   line-height:2;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+#t b{color:#F5D880;font-weight:400}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg><div id="t"></div>
+<script>
+const P = Object.assign({scene:"office", text:"", hi:"", dur:3}, window.PARAMS);
+const S = document.getElementById('s'), T = document.getElementById('t');
+S.setAttribute('viewBox', `0 0 1080 1920`); S.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+T.style.fontSize = (W * 0.085) + 'px';
+T.innerHTML = P.hi ? P.text.replace(P.hi, `<b>${P.hi}</b>`) : P.text;
+const clamp = x => Math.max(0, Math.min(1, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, a, parent = S) { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; }
+const g = (a = {}, parent = S) => el('g', a, parent);
+
+// --- backgrounds
+const warm = P.scene === 'love' || P.scene === 'sorry' || P.scene === 'calm';
+const defs = el('defs', {});
+const lg = el('radialGradient', {id: 'bg', cx: '50%', cy: '62%', r: '70%'}, defs);
+el('stop', {offset: '0', 'stop-color': P.scene === 'office' ? '#1E2A33' : warm ? '#3A2A12' : '#14302A'}, lg);
+el('stop', {offset: '1', 'stop-color': '#070C0E'}, lg);
+const rg = el('radialGradient', {id: 'red', cx: '50%', cy: '60%', r: '60%'}, defs);
+el('stop', {offset: '0', 'stop-color': '#B3121B', 'stop-opacity': '.75'}, rg);
+el('stop', {offset: '1', 'stop-color': '#B3121B', 'stop-opacity': '0'}, rg);
+el('rect', {x: 0, y: 0, width: 1080, height: 1920, fill: 'url(#bg)'});
+const redGlow = el('rect', {x: 0, y: 0, width: 1080, height: 1920, fill: 'url(#red)', opacity: 0});
+el('rect', {x: 0, y: 1560, width: 1080, height: 360, fill: '#050809'}); // floor
+const SIL = '#020405';
+
+if (P.scene === 'office') { // window blinds + desk
+  for (let i = 0; i < 9; i++) el('rect', {x: 640, y: 560 + i * 44, width: 330, height: 22, fill: '#2C3E4A', opacity: .55});
+  el('rect', {x: 120, y: 1240, width: 520, height: 40, fill: SIL}); el('rect', {x: 150, y: 1280, width: 24, height: 290, fill: SIL}); el('rect', {x: 590, y: 1280, width: 24, height: 290, fill: SIL});
+} else if (P.scene !== 'share') { // home: door + lamp + rug
+  el('rect', {x: 760, y: 820, width: 230, height: 740, rx: 8, fill: '#0F1D1A', stroke: '#24433B', 'stroke-width': 6});
+  el('circle', {cx: 950, cy: 1200, r: 9, fill: '#C9A54C'});
+  el('path', {d: 'M140 700 L240 700 L210 640 L170 640 Z', fill: '#C9A54C', opacity: .8});
+  el('line', {x1: 190, y1: 560, x2: 190, y2: 640, stroke: '#0F1D1A', 'stroke-width': 4});
+  el('ellipse', {cx: 540, cy: 1600, rx: 420, ry: 40, fill: '#0E1A17'});
+}
+
+// --- people. person(x, kind): man (kurta) / mom (dupatta) / boss (suit+tie)
+function person(x, kind, s = 1) {
+  const p = g({transform: `translate(${x} 1560) scale(${s})`});
+  const body = g({}, p); p.appendChild(body);
+  const parts = {p, body};
+  if (kind === 'mom') {
+    el('path', {d: 'M-120 0 C-120 -260 -100 -420 -60 -470 L60 -470 C100 -420 120 -260 120 0 Z', fill: SIL}, body);
+    parts.head = g({transform: 'translate(0 -540)'}, body);
+    el('circle', {cx: 0, cy: 0, r: 62, fill: SIL}, parts.head);
+    el('path', {d: 'M-78 10 C-90 -90 90 -90 78 10 L130 140 L-130 140 Z', fill: SIL}, parts.head);
+  } else {
+    const w = kind === 'boss' ? 135 : 115;
+    el('path', {d: `M-${w} 0 L-${w - 10} -430 C-${w - 20} -500 ${w - 20} -500 ${w - 10} -430 L${w} 0 Z`, fill: SIL}, body);
+    if (kind === 'boss') el('path', {d: 'M-12 -480 L12 -480 L20 -330 L0 -300 L-20 -330 Z', fill: '#7A1018'}, body);
+    parts.head = g({transform: 'translate(0 -560)'}, body);
+    el('circle', {cx: 0, cy: 0, r: 70, fill: SIL}, parts.head);
+    if (kind === 'man') el('rect', {x: -6, y: 60, width: 12, height: 60, fill: SIL}, parts.head);
+  }
+  parts.armL = el('rect', {x: -24, y: 0, width: 48, height: 300, rx: 24, fill: SIL, transform: 'translate(-100 -440) rotate(8)'}, body);
+  parts.armR = el('rect', {x: -24, y: 0, width: 48, height: 300, rx: 24, fill: SIL, transform: 'translate(100 -440) rotate(-8)'}, body);
+  parts.hy = kind === 'mom' ? -540 : -560;
+  return parts;
+}
+const arm = (a, side, deg) => a.setAttribute('transform', `translate(${side * 100} -440) rotate(${deg})`);
+const head = (p, dy, rot) => p.head.setAttribute('transform', `translate(0 ${p.hy + dy}) rotate(${rot})`);
+
+// speech marks
+function zig(x, y, dir) { return el('path', {d: `M${x} ${y} l${dir * 60} -30 l${-dir * 20} 40 l${dir * 70} -10`, stroke: '#E03A3A', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round', opacity: 0}); }
+function heart(x, y, sc) { return el('path', {d: 'M0 30 C-60 -20 -30 -70 0 -40 C30 -70 60 -20 0 30 Z', fill: '#E8485A', transform: `translate(${x} ${y}) scale(${sc})`, opacity: 0}); }
+
+let seekFn = () => {};
+if (P.scene === 'outside') {
+  const a = person(300, 'man'), b = person(700, 'man', .95), hs = [heart(500, 820, 1.4), heart(560, 700, 1), heart(440, 640, .8)];
+  const flash = el('rect', {x: 0, y: 0, width: 1080, height: 1920, fill: '#000', opacity: 0});
+  seekFn = t => {
+    arm(a.armR, 1, -8 - 120 * Math.abs(Math.sin(t * 5)) * clamp(1 - t / 2));
+    hs.forEach((h, i) => { h.setAttribute('opacity', clamp((t - .2 - i * .2) / .3) * (1 - clamp((t - 1.9) / .3))); });
+    flash.setAttribute('opacity', clamp((t - 2.1) / .25) * .6);
+    redGlow.setAttribute('opacity', clamp((t - 2.3) / .2));
+    T.style.opacity = clamp(t / .3);
+  };
+} else if (P.scene === 'office') {
+  const boss = person(330, 'boss', 1.05), me = person(800, 'man'), zz = [zig(470, 820, 1), zig(480, 900, 1), zig(470, 980, 1)];
+  seekFn = t => {
+    arm(boss.armR, 1, -70 - 25 * Math.sin(t * 14)); head(boss, 0, 6 * Math.sin(t * 9));
+    zz.forEach((z, i) => z.setAttribute('opacity', (Math.sin(t * 10 - i) > 0) ? 1 : .2));
+    head(me, 30 * ease(t / .6), 18 * ease(t / .6)); arm(me.armL, -1, 4); arm(me.armR, 1, -4);
+    T.style.opacity = clamp(t / .3);
+  };
+} else if (P.scene === 'shout') {
+  const me = person(300, 'man'), mom = person(830, 'mom', .92), zz = [zig(470, 800, 1), zig(480, 880, 1), zig(470, 960, 1)];
+  seekFn = t => {
+    const k = ease((t - .2) / .3);
+    me.p.setAttribute('transform', `translate(${300 + 50 * k} 1560)`);
+    arm(me.armR, 1, -8 - 115 * k + 12 * Math.sin(t * 16)); head(me, 0, -8 * k);
+    zz.forEach((z, i) => z.setAttribute('opacity', k * ((Math.sin(t * 12 - i) > 0) ? 1 : .25)));
+    head(mom, 25 * k, 16 * k);
+    redGlow.setAttribute('opacity', k * (.7 + .3 * Math.sin(t * 8)));
+    T.style.opacity = clamp(t / .3);
+  };
+} else if (P.scene === 'silent') {
+  const me = person(300, 'man'), mom = person(830, 'mom', .92);
+  const x = el('text', {x: 760, y: 820, 'text-anchor': 'middle', 'font-size': 120, fill: '#9AA7A3', opacity: 0}); x.textContent = '…';
+  seekFn = t => { head(mom, 30, 20); x.setAttribute('opacity', .4 + .4 * Math.sin(t * 3)); head(me, 0, -6); arm(me.armR, 1, 4); T.style.opacity = clamp(t / .3); };
+} else if (P.scene === 'calm' || P.scene === 'love' || P.scene === 'sorry') {
+  const me = person(400, 'man'), mom = person(720, 'mom', .92), hs = [heart(560, 760, 1.6), heart(500, 640, .9), heart(630, 600, .7)];
+  let bars = [];
+  if (P.scene === 'calm') { // volume bars going down
+    for (let i = 0; i < 6; i++) bars.push(el('rect', {x: 420 + i * 45, y: 0, width: 30, height: 0, rx: 6, fill: '#F5D880'}));
+  }
+  seekFn = t => {
+    if (P.scene === 'calm') { const v = 1 - .75 * ease((t - .3) / 1.4); bars.forEach((b, i) => { const h = (40 + i * 32) * (i / 5 < v ? 1 : .15); b.setAttribute('height', h); b.setAttribute('y', 900 - h); }); }
+    if (P.scene !== 'calm') hs.forEach((h, i) => h.setAttribute('opacity', clamp((t - .3 - i * .25) / .4) * (.8 + .2 * Math.sin(t * 4 + i))));
+    if (P.scene === 'love') { me.p.setAttribute('transform', `translate(${400 + 50 * ease(t / 1)} 1560)`); arm(me.armR, 1, -8 - 55 * ease((t - .3) / .6)); }
+    if (P.scene === 'sorry') { const k = ease((t - .2) / .6); head(me, 25 * k, 14 * k); arm(me.armL, -1, -40 * k); arm(me.armR, 1, 40 * k); head(mom, 0, -6 * k); }
+    T.style.opacity = clamp(t / .3);
+  };
+} else if (P.scene === 'share') { // phone with reel + send arrow
+  const ph = g({transform: 'translate(540 980)'});
+  el('rect', {x: -230, y: -430, width: 460, height: 860, rx: 56, fill: '#0F1D1A', stroke: '#C9A54C', 'stroke-width': 8}, ph);
+  el('text', {x: 0, y: 20, 'text-anchor': 'middle', 'font-size': 210, fill: '#F5D880', 'font-family': 'serif'}, ph).textContent = '✦';
+  const bub = el('g', {}, ph);
+  el('rect', {x: -170, y: 190, width: 340, height: 110, rx: 55, fill: '#1F6F55'}, bub);
+  el('path', {d: 'M-40 245 L50 245 M20 215 L50 245 L20 275', stroke: '#fff', 'stroke-width': 14, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, bub);
+  const plane = el('path', {d: 'M0 0 L90 30 L0 60 L18 30 Z', fill: '#F5D880', opacity: 0});
+  seekFn = t => {
+    ph.setAttribute('transform', `translate(540 ${980 + 40 * (1 - ease(t / .5))}) scale(${.9 + .1 * ease(t / .5)})`);
+    const k = clamp((t - .9) / 1.2);
+    plane.setAttribute('opacity', k > 0 && k < 1 ? 1 : 0);
+    plane.setAttribute('transform', `translate(${590 + 380 * k} ${1240 - 520 * k}) rotate(-35)`);
+    bub.setAttribute('opacity', .6 + .4 * Math.sin(t * 6));
+    T.style.opacity = clamp(t / .3);
+  };
+}
+window.seek = t => { seekFn(t); };
+window.seek(0);
+</script></body></html>
