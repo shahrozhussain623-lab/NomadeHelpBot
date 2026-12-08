@@ -16,3 +16,4 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - 2026-12-06: Keep SFX sparse — no SFX in the "theek hai, maan liya" beat or right before "inqilab".
 - 2026-12-07: No captions while a Qur'an verse card is on screen. Start every B-roll/animation exactly on the word it shows (use word timings), never early/late.
 - 2026-12-07: When stock has no Pakistani people, use the dhaba silhouette animation (`reel-studio/work/gheebat/dhaba.html` style: men in kurta at a table, one leaves / one raises a hand).
+- 2026-12-08: Full-animation reel felt too flat — mix in real Pakistani B-roll (Lahore aerial, Islamabad homes, Faisal Masjid) only where it matches the line; Pixabay 'lahore'/'islamabad' work, 'badshahi mosque' returns Abu Dhabi (drop), 'karachi street' returns India (drop).
