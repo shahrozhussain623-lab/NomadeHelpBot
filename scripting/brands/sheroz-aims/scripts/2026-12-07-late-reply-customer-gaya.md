@@ -12,8 +12,8 @@ status: draft
 - visual: Sheroz frame 1 se bol raha. Sir ke side par chhota card: "Nayi lead 10:00 AM" → "Call 6:00 PM" laal mein. Red flash on "gaya".
 
 ## MIDDLE
-- say: Socho, subah das baje lead aayi. Aap ne shaam ko call kiya.
-- text: Subah lead → shaam ko call
+- say: Socho, subah das baje kisi ne form bhara. Aap ne shaam ko phone kiya.
+- text: Subah form → shaam ko phone
 - visual: Ghari ka widget 10 AM se 6 PM tak tez chalta hua (sir ke side par).
 - source: Misaal hai, asal data nahi ("socho" bol kar).
 - say: Tab tak woh teen aur jagah baat kar chuka tha. Aur kahin aur se deal kar bhi li.
@@ -23,7 +23,7 @@ status: draft
 - text: 1 ghante ke andar call
 - visual: Stat card sir ke side par: "1 ghanta". Neeche chhota: HBR, 2011.
 - source: https://scholarsarchive.byu.edu/facpub/9711 (Oldroyd, McElheran, Elkington — "The Short Life of Online Sales Leads", HBR 2011; ek ghante mein contact karne wali companies ke lead qualify hone ka chance ~7 guna zyada)
-- say: Hal simple hai. Lead aate hi ek ghante ke andar call karo. Aur ek banda fix kar do jis ka kaam sirf yahi ho.
+- say: Hal simple hai. Har nayi lead ko pehle ghante mein hi phone karo. Aur ek banda fix kar do jis ka kaam sirf yahi ho.
 - text: Lead aate hi call ✅
 - visual: Phone par "Calling…" screen ka chhota pop-up haath ke neeche; phir "1 banda = sirf leads" label.
 
