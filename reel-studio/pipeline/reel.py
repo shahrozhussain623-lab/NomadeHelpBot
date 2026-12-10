@@ -222,7 +222,7 @@ def render(work, edit_path, out, style):
             kb = ""
         fc.append(f"[{n}:v]scale={W}:{H}:force_original_aspect_ratio=increase,"
                   f"crop={W}:{H},{kb}fps={FPS},format=yuva420p,"
-                  f"fade=t=in:st=0:d=0.15:alpha=1,setpts=PTS-STARTPTS+{a}/TB[b{i}]")
+                  f"{'' if b.get('nofade') else 'fade=t=in:st=0:d=0.15:alpha=1,'}setpts=PTS-STARTPTS+{a}/TB[b{i}]")
         fc.append(f"[{last}][b{i}]overlay=eof_action=pass:"
                   f"enable='between(t,{a},{e})'[vb{i}]")
         last, n = f"vb{i}", n + 1
