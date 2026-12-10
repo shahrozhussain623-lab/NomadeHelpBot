@@ -300,3 +300,9 @@ Keep each project's lessons and references in its own folder only.
 - Nothing downloaded, installed or saved on the laptop or any device.
 - Never commit videos (`reel-studio/work/` is git-ignored). Commit new reusable templates.
 - Output: H.264 + AAC, 30 fps, −14 LUFS.
+
+## Before every edit: read Analytics fixes (user, 2026-12-10)
+Analytics chats save their findings as open PRs (they cannot merge). Before editing, also check open
+`analytics/*` PRs and `projects/<project>/growth/reports/` on those branches
+(`gh api "repos/<owner>/<repo>/pulls?state=open"`) and apply their editing rules.
+Opening hook: `motion/templates/hook.html` (big text on frame 0, no fade) + B-roll entry `"nofade": true`.

@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- 2D: BIG opening hook text, fully visible on frame 0 (no fade-in), with a dark top gradient so it
+     reads over real footage. For the first 1-3 s of a reel. PARAMS: text, hi (word to colour), y (0-1) -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;overflow:hidden;background:transparent}
+#g{position:absolute;left:0;right:0;top:0;height:55%;background:linear-gradient(#000000c0,#00000000)}
+#t{position:absolute;left:4%;width:92%;text-align:center;font-family:Nastaliq,serif;color:#fff;direction:rtl;
+   line-height:1.85;text-shadow:0 6px 30px #000,0 0 4px #000}
+#t b{color:#F5D880;font-weight:400}
+</style></head><body><div id="g"></div><div id="t"></div>
+<script>
+const P = Object.assign({text:"ریلز کیلئے دو گھنٹے", hi:"دو گھنٹے", y:0.16}, window.PARAMS);
+const T = document.getElementById('t');
+T.style.fontSize = (W * 0.13) + 'px'; T.style.top = (H * P.y) + 'px';
+T.innerHTML = P.hi ? P.text.replace(P.hi, `<b>${P.hi}</b>`) : P.text;
+window.seek = t => { T.style.transform = `scale(${1 + 0.03 * Math.sin(Math.min(t, 1) * Math.PI)})`; };
+window.seek(0);
+</script></body></html>
