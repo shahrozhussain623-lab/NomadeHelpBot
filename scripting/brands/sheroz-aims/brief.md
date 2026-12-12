@@ -42,3 +42,12 @@ report (read-only). Update the "What we know" part when new results come in.
    bhejo jo ads par paisa jala raha hai", "Comment mein apna CPA likho, main bataunga sahi hai ya nahi".
 6. Length 20–40 s. Mix of formal + funky wording (matches his caption style).
 7. Caption line for search: e.g. "Meta ads tips Urdu | Facebook ads Pakistan"; check spelling.
+
+## 📊 Data lessons (Analytics diagnosis 2026-12-12) — MUST follow on every new reel
+Source: projects/sheroz-aims/growth/reports/2026-12-12-reel-diagnosis.md
+- 66–74% swipe in the first 3 s; avg watch 5.5–9 s. Reach stops at ~200 (1 share, 1 save in 3 reels).
+- Hook: the loss or the result in the FIRST second (spoken + on screen). No intro, no plain question ("Ads chala rahe ho?" was the worst).
+- Length 15–25 s, ONE point only.
+- One CTA only: "Jis dost ke ads chal rahe hain, usko bhejo".
+- Topics: new Meta updates and "is ghalti se paisa zaya hota hai". Not generic tips. Best so far: Meta Ads Update (news + result hook).
+- Plan 3 reels a week.
