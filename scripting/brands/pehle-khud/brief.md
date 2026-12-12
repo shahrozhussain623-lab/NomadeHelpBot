@@ -34,3 +34,11 @@ Read with `projects/pehle-khud/README.md` (vision, editing rules) and the latest
 6. CTA (soft): "اس کو اس شخص کو بھیجیں جسے آج یہ سننا ہے", "محفوظ کر لیں", follow line on the end card.
 7. A first-post "intro reel" is weak (nobody shares an intro). Prefer standalone value reels first;
    if the user still wants the intro, say so once honestly, then write it well.
+
+## 📊 Data lessons (Analytics diagnosis 2026-12-12) — MUST follow on every new reel
+Source: projects/pehle-khud/growth/reports/2026-12-12-deep-diagnosis.md
+- Reach fell 113 → 100 → 64 → 20. 3-s hold 11–47%; avg watch 2–5.6 s; 0 shares, 0 comments.
+- Hook: a QUESTION hook, not a scolding one (e.g. "Kya aap bhi raat ko yeh karte hain?"), shown on frame 0. Best: Intro (bold surprising line, 47% hold). Worst: Ghussa (opened on animation, 11%).
+- Length 12–18 s; the main point by second 8.
+- Topics: calming, daily-life (tawakkul, overthinking). Stay away from politics.
+- CTA at ~60%: "Comment mein 'Ameen' likhein" (also as the pinned first comment).

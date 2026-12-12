@@ -40,3 +40,8 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - 2026-12-08: never dark/black caption text on the outdoor background — lead words = white with dark navy outline (7 px) + shadow.
 - 2026-12-08 (v3, STRICT, user): trim ONLY the start of the first clip if asked, the end of the last clip, and the useless bits at merge points (between clips). NEVER cut pauses or anything inside a clip — he keeps them deliberately (e.g. the opening shot, the pause before "customer gaya"). He will say himself if a long pause must go. Speed back to normal 1.0× ("too fast" at 1.05×).
 - 2026-12-08: research proof = real web snapshot (factproof.js) shown full-screen just BEFORE the stat animation (snapshot first, then the animation in its own place, unchanged). hbr.org blocks cloud browsers → used BYU ScholarsArchive record of the same HBR article.
+
+## 📊 Data lessons (Analytics diagnosis 2026-12-12) — MUST follow on every new reel
+- First frame = the loss/result line on screen + spoken at once. No intro, no logo/animation opening.
+- Final cut 15–25 s; cut anything outside the one point.
+- One CTA end card: "Jis dost ke ads chal rahe hain, usko bhejo".

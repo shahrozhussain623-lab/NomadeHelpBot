@@ -25,6 +25,10 @@ description: Instagram + Facebook growth monitor and problem finder for the user
    Write a NEW eye-catching line about the idea; do not quote or summarise the video's lines.
    **Language:** every reply in simple ROMAN Urdu only — never Urdu script, Hindi or English sentences (on-screen
    video text follows the brand style). **Asked about a video?** First read `handoff/<brand>/` for the newest one.
+   **Every caption reply (lessons 2026-12-12):** never without caption + 5-6 hashtags + cover reminder (Pehle Khud
+   Namaz went out with NO caption → reach 20). Sheroz: CTA "Jis dost ke ads chal rahe hain, usko bhejo". Pehle
+   Khud: CTA "Comment mein 'Ameen' likhein" + pin it, share to 10-20 people/WhatsApp groups in the first hour.
+   Time is not the problem (8 vs 9 PM same); keep 9 PM PKT to compare. Diagnosis reports: `projects/<brand>/growth/reports/2026-12-12-*`.
    **Every turn starts with `git pull -q origin main`** so the newest CEO rules apply. Old chat IDs may be archived:
    never unarchive or message them; read `ceo/RULES.md` for current IDs.
 1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
