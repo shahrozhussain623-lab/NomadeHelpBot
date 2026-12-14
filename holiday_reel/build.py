@@ -30,10 +30,20 @@ segs = [
 ]
 assert len(segs) == len(B) - 1
 
-# Snyder-ish grade: desaturated, crushed blacks, cold steel shadows, muted warm highlights
-GRADE = ("eq=contrast=1.18:brightness=-0.035:saturation=0.55:gamma=0.92,"
-         "colorbalance=rs=-0.06:gs=-0.01:bs=0.07:rm=-0.03:bm=0.03:rh=0.04:gh=0.01:bh=-0.03,"
-         "curves=all='0/0 0.12/0.04 0.5/0.45 0.85/0.85 1/0.95'")
+# Adaptive Snyder-ish tone: only bright clips get mild darkening; dark/night clips stay as they are.
+def luma(path):
+    out = subprocess.run(["ffmpeg", "-i", path, "-vf", "fps=2,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-",
+                          "-f", "null", "-"], capture_output=True, text=True).stdout
+    v = [float(l.split("=")[1]) for l in out.splitlines() if "YAVG" in l]
+    return sum(v) / len(v)
+def grade(y):
+    if y < 95:   # already dark / night: no darkening, just a slightly cooler, muted tone
+        return "eq=saturation=0.85,colorbalance=bs=0.03:bm=0.02"
+    if y < 112:  # medium: very light
+        return ("eq=contrast=1.04:brightness=-0.015:saturation=0.78,"
+                "colorbalance=bs=0.04:bm=0.02:rh=0.02,vignette=PI/6")
+    return ("eq=contrast=1.08:brightness=-0.035:saturation=0.70,"   # bright: mild steel tone
+            "colorbalance=rs=-0.03:bs=0.05:bm=0.02:rh=0.03:bh=-0.02,vignette=PI/5")
 FPS = 30
 files = []
 for i, (k, f, ss, sp) in enumerate(segs):
@@ -44,14 +54,14 @@ for i, (k, f, ss, sp) in enumerate(segs):
         srcd = d * sp
         vf = (f"setpts=PTS-STARTPTS,setpts=PTS/{sp},fps={FPS},"
               f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
-              f"{zoom},{GRADE},setsar=1,format=yuv420p")
+              f"{zoom},{grade(luma(U + f))},noise=alls=5:allf=t,setsar=1,format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", str(srcd + 0.1), "-i", U + f,
                "-vf", vf, "-t", str(d), "-an", "-r", str(FPS), "-c:v", "libx264", "-crf", "16", "-preset", "fast", o]
     else:
         # photo: blurred fill background + photo fit to width, slow push-in
-        fc = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,eq=brightness=-0.12[bg];"
+        fc = (f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3[bg];"
               f"[0:v]scale=1080:1920:force_original_aspect_ratio=decrease[fg];"
-              f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS},{zoom},{GRADE},setsar=1,format=yuv420p[v]")
+              f"[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS},{zoom},setsar=1,format=yuv420p[v]")
         cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", str(d + 0.1), "-i", U + f,
                "-filter_complex", fc, "-map", "[v]", "-t", str(d), "-r", str(FPS),
                "-c:v", "libx264", "-crf", "16", "-preset", "fast", o]
@@ -69,7 +79,7 @@ def txt(t, a, b, y="h*0.80", size=54):
             f"x=(w-text_w)/2:y={y}:alpha='{fade}':enable='between(t,{a},{b})':"
             f"shadowcolor=black@0.6:shadowx=0:shadowy=2")
 
-post = ["vignette=PI/4.2", "noise=alls=7:allf=t",
+post = [
         # quick white-ish flash on the drop, fade from / to black
         "fade=t=in:st=0:d=0.6", "fade=t=out:st=17.1:d=0.9"]
 if WITH_TEXT:
