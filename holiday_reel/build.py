@@ -21,7 +21,7 @@ segs = [
  ("v", "91cfb667-20261031_2133472.mp4", 1.0, 1.0),    # friends
  ("v", "2cb11c2e-20261031_2209192.mp4", 1.5, 1.0),    # chai
  ("v", "982deade-20261101_205721.mp4", 2.6, 1.0),     # family
- ("v", "eb63767f-VID-20261109-WA0050.mp4", 8.0, 1.0), # food night
+ ("v", "eb63767f-VID-20261109-WA0050.mp4", 4.4, 1.0), # boys, camera pan
  ("v", "9486ca70-VID-20261109-WA00522.mp4", 1.0, 1.0),# cricket
  ("v", "0232d0b4-VID-20261109-WA0057.mp4", 3.0, 1.0), # room laughs
  ("p", "1ebe8b3f-image.jpg", 0, 0),                    # farewell family selfie
