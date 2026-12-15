@@ -6,8 +6,10 @@ WITH_TEXT = sys.argv[1] == "text"
 NAME = sys.argv[2]
 
 # (kind, file, src_start, start_on_timeline, end_on_timeline, speed)
-B = [0.0, 1.83, 3.09, 4.69, 5.92, 7.15, 8.10, 9.01, 9.98, 10.89, 11.82,
-     12.49, 13.12, 13.75, 14.35, 14.98, 15.58, 16.53, 18.0]
+B = [0.0, 2.72, 4.62, 6.46, 8.24, 10.01, 11.33, 12.54, 14.37, 15.6, 16.81,
+     17.44, 18.62, 19.23, 20.48, 21.11, 22.31, 23.55, 25.5]
+TOTAL = B[-1]
+SONG = S + "song25.mp3"  # full song 98.8s-124.3s ("come on, don't leave me" ... "that easy babe")
 segs = [
  ("v", "6e1c3d36-20260930_203956.mp4", 1.0, 1.0),     # car at night - start
  ("v", "4b005d99-20261001_010127.mp4", 0.8, 1.0),     # walking into plane
@@ -51,6 +53,11 @@ for i, (k, f, ss, sp) in enumerate(segs):
     o = f"{OUT}{i:02d}.mp4"; files.append(o)
     zoom = f"scale=w='trunc(1080*(1+0.07*t/{d})/2)*2':h=-2:eval=frame,crop=1080:1920"
     if k == "v":
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", U + f],
+                                   capture_output=True, text=True).stdout)
+        if d * sp > dur - 0.15:          # clip too short for the longer slot: slow it down a little
+            sp = (dur - 0.15) / d
+        ss = max(0.0, min(ss, dur - d * sp - 0.1))
         srcd = d * sp
         vf = (f"setpts=PTS-STARTPTS,setpts=PTS/{sp},fps={FPS},"
               f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
@@ -81,15 +88,15 @@ def txt(t, a, b, y="h*0.80", size=54):
 
 post = [
         # quick white-ish flash on the drop, fade from / to black
-        "fade=t=in:st=0:d=0.6", "fade=t=out:st=17.1:d=0.9"]
+        "fade=t=in:st=0:d=0.6", f"fade=t=out:st={TOTAL-0.9}:d=0.9"]
 if WITH_TEXT:
     post += [txt("k u c h   c h h u t t i y a a n . . .", 0.3, 1.8),
              txt("y a a d e i n   b a n   j a a t i   h a i n", 3.2, 4.6),
              txt("p o h a n c h   g a y e", 7.25, 8.05),
              txt("p h i r   m i l e n g e", 16.6, 17.9, y="h*0.47", size=62)]
 vf = ",".join(post)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "joined.mp4", "-i", S + "ref/song.mp3",
-                "-vf", vf, "-af", "afade=t=out:st=16.8:d=1.2", "-map", "0:v", "-map", "1:a",
-                "-t", "18", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "joined.mp4", "-i", SONG,
+                "-vf", vf, "-af", f"afade=t=out:st={TOTAL-1.2}:d=1.2", "-map", "0:v", "-map", "1:a",
+                "-t", str(TOTAL), "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", S + NAME], check=True)
 print("done", NAME)

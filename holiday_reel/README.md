@@ -4,3 +4,4 @@ Preview 2026-12-14: reel_text.mp4 / reel_no_text.mp4 (18s, 1080x1920, Snyder-sty
 Videos gitignored (bade files); chat mein bheje gaye. Rebuild: `python3 build.py text reel_text.mp4`.
 v2 (2026-12-14): text hata diya, tasveerein normal, sirf roshan clips par halka andhera (luma ke hisaab se). Status: feedback ka intezar.
 v3: reel_v2 + gaane ki lyrics (The Marías – No One Noticed), reference reel jaisi timing aur style.
+v5: poora gaana (98.8s-124.3s), reel 25.5s, wahi tarteeb, lyrics nayi timing par.
