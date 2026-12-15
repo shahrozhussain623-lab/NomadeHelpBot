@@ -22,3 +22,4 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - Frame 0 = the hook text over real moving footage. Never open on an animation (Ghussa: 11% hold).
 - Final cut 12–18 s; main point by second 8.
 - Show "Comment mein 'Ameen' likhein" at ~60% of the reel.
+- 2026-12-15: User: voice too heavy (even pitch 0.92). New disguise = raise formants, keep pitch near natural: `aresample=48000,asetrate=48000*1.09,aresample=48000,atempo=0.9174,rubberband=pitch=0.97:formant=preserved,highpass=f=110,equalizer=f=220:t=q:w=1:g=-4,equalizer=f=2800:t=q:w=1:g=3,equalizer=f=7000:t=q:w=1:g=2,acompressor=threshold=-18dB:ratio=3:attack=5:release=80` (timbre changed, not deep). Replaces the 0.84/0.92 pitch lines.
