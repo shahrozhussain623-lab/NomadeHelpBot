@@ -6,8 +6,8 @@ WITH_TEXT = sys.argv[1] == "text"
 NAME = sys.argv[2]
 
 # (kind, file, src_start, start_on_timeline, end_on_timeline, speed)
-B = [0.0, 2.72, 4.62, 6.46, 8.24, 10.01, 11.33, 12.54, 14.37, 15.0, 15.6,
-     16.18, 16.81, 19.23, 19.78, 20.48, 22.31, 23.55, 25.5]
+B = [0.0, 2.72, 4.62, 6.46, 8.24, 10.01, 11.33, 12.54, 13.77, 14.37, 15.0,
+     15.6, 16.81, 19.23, 20.48, 21.11, 22.31, 23.55, 25.5]
 TOTAL = B[-1]
 SONG = S + "song25.mp3"  # full song 98.8s-124.3s ("come on, don't leave me" ... "that easy babe")
 segs = [
@@ -22,7 +22,7 @@ segs = [
  ("v", "72f29c99-VID-20261025-WA00162.mp4", 2.0, 1.0),# cards dinner
  ("v", "91cfb667-20261031_2133472.mp4", 1.0, 1.0),    # friends
  ("v", "2cb11c2e-20261031_2209192.mp4", 1.5, 1.0),    # chai
- ("v", "982deade-20261101_205721.mp4", 2.6, 1.0),     # family
+ ("v", "982deade-20261101_205721.mp4", 1.59, 1.0),    # family, ends while he is still sitting
  ("v", "eb63767f-VID-20261109-WA0050.mp4", 4.4, 1.0), # boys, camera pan
  ("v", "9486ca70-VID-20261109-WA00522.mp4", 1.0, 1.0),# cricket
  ("v", "0232d0b4-VID-20261109-WA0057.mp4", 3.0, 1.0), # room laughs

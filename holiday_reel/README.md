@@ -7,3 +7,4 @@ v3: reel_v2 + gaane ki lyrics (The Marías – No One Noticed), reference reel j
 v5: poora gaana (98.8s-124.3s), reel 25.5s, wahi tarteeb, lyrics nayi timing par.
 FINAL (2026-12-15): Holiday_reel_final.mp4 + collage_4.jpg / collage_6.jpg (chat mein bheje; personal tasveerein, git mein nahi).
 Final v2 (2026-12-15): tissue wala shot 2.4s tak lamba, dua wale bande tak; cards/dost/family/cricket chhote.
+Final v3: lift photo 1.23s, family shot baithe bande par khatam, cricket wapas 1.25s.
