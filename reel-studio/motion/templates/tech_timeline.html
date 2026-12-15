@@ -69,7 +69,7 @@ function inner(d, t) {
   d.querySelectorAll('[data-count]').forEach(s => {
     const p = eo(cl((t - +s.dataset.t0) / +(s.dataset.dur || 1)));
     const v = +s.dataset.from + (+s.dataset.to - +s.dataset.from) * p;
-    s.textContent = (s.dataset.prefix || '') + (Number.isInteger(+s.dataset.to) ? Math.round(v) : v.toFixed(1)) + (s.dataset.suffix || '');
+    s.textContent = (s.dataset.prefix || '') + (Number.isInteger(+s.dataset.to) ? Math.round(v).toLocaleString('en-US') : v.toFixed(1)) + (s.dataset.suffix || '');
   });
   d.querySelectorAll('[data-bar]').forEach(b => { b.style.width = (+b.dataset.to * eo(cl((t - +b.dataset.t0) / +(b.dataset.dur || 1)))) + '%'; });
   d.querySelectorAll('[data-in]').forEach(x => { const p = eo(cl((t - +x.dataset.in) / .35));
