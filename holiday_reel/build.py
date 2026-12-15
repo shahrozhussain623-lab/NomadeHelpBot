@@ -6,8 +6,8 @@ WITH_TEXT = sys.argv[1] == "text"
 NAME = sys.argv[2]
 
 # (kind, file, src_start, start_on_timeline, end_on_timeline, speed)
-B = [0.0, 2.72, 4.62, 6.46, 8.24, 10.01, 11.33, 12.54, 14.37, 15.6, 16.81,
-     17.44, 18.62, 19.23, 20.48, 21.11, 22.31, 23.55, 25.5]
+B = [0.0, 2.72, 4.62, 6.46, 8.24, 10.01, 11.33, 12.54, 14.37, 15.0, 15.6,
+     16.18, 16.81, 19.23, 19.78, 20.48, 22.31, 23.55, 25.5]
 TOTAL = B[-1]
 SONG = S + "song25.mp3"  # full song 98.8s-124.3s ("come on, don't leave me" ... "that easy babe")
 segs = [
