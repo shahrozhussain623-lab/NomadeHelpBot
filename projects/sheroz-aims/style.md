@@ -45,3 +45,4 @@ Add short, dated lessons from the user's feedback here (newest last). Read befor
 - First frame = the loss/result line on screen + spoken at once. No intro, no logo/animation opening.
 - Final cut 15–25 s; cut anything outside the one point.
 - One CTA end card: "Jis dost ke ads chal rahe hain, usko bhejo".
+- 2026-12-15 (STRICT, user): text/chip colours follow the TOPIC. Platform-specific video → that platform's brand colours: Google = #4285F4 blue / #EA4335 red / #FBBC05 yellow (dark text) / #34A853 green; Meta = #0866FF/#0081FB blue; TikTok = #25F4EE cyan / #FE2C55 pink-red on black; Snapchat = #FFFC00 yellow (dark text). General marketing → the brand tech look (dark navy + electric blue, red only for loss). Always solid chips / outlined text so colours stay visible on the outdoor background; panels stay dark. Pass them as `theme` in tech_timeline params.
