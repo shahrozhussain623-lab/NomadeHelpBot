@@ -69,7 +69,7 @@ const els = P.events.map(e => {
     d.innerHTML = `<div class="phone" style="zoom:${e.scale || 1}"><div class="scr"><div class="notch"></div>${e.screens.map(s => `<div class="sc">${s.html}</div>`).join('')}</div></div>`;
   } else if (e.type === 'panel') { d.innerHTML = e.html; }
   else if (e.type === 'cta') { d.style.top = (e.y || 1500) + 'px'; d.innerHTML = e.html; }
-  else if (e.type === 'follow') { d.className = 'ev card'; d.style.left = '0px'; d.style.top = '0px'; d.innerHTML = e.html; }
+  else if (e.type === 'follow') { d.className = e.bare ? 'ev' : 'ev card'; d.style.left = '0px'; d.style.top = '0px'; d.innerHTML = e.html; }
   else if (e.type === 'orbit') { d.className = 'ev'; Object.assign(d.style, {left: 0, top: 0, width: '1080px', height: '1920px'});
     d.innerHTML = e.items.map(h => `<div class="card ob" style="position:absolute;padding:14px 22px">${h}</div>`).join(''); }
   else if (e.type === 'free') { d.className = 'ev'; Object.assign(d.style, {left: 0, top: 0, width: '1080px', height: '1920px'}); d.innerHTML = e.html; }
