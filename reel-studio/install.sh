@@ -13,3 +13,9 @@ if want rembg && ! python3 -c "import rembg" 2>/dev/null; then pip install -q "r
 if want hyperframes && [ ! -x "$TOOLS/node_modules/.bin/hyperframes" ]; then (cd "$TOOLS" && npm i -s --no-fund --no-audit hyperframes@0.10.1); fi
 if want remotion && [ ! -x "$TOOLS/node_modules/.bin/remotion" ]; then (cd "$TOOLS" && npm i -s --no-fund --no-audit @remotion/cli@4.0.548); fi
 echo "tools ready (CLIs in $TOOLS/node_modules/.bin)"
+
+# hand tracking (text that follows his hand) — free MediaPipe Hand Landmarker, cloud only
+if [ "${1:-}" = "hands" ]; then
+  pip install -q mediapipe opencv-python-headless && (apt-get install -y -qq libegl1 libgles2 >/dev/null 2>&1 || true)
+  mkdir -p ~/.reel-models && [ -f ~/.reel-models/hand_landmarker.task ] || curl -sfL -o ~/.reel-models/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
+fi

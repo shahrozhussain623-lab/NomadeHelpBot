@@ -5,7 +5,8 @@ person via rembg, standing left/right on the same real background).
 usage: camera.py in.mp4 out.mp4 camera.json
 camera.json: {"keys":[{"t":0,"s":1.0,"dx":0}, ...],          # s = zoom, dx = px shift (+ = person to the right)
               "anchor_y":0.3,                                   # zoom anchor (face height, 0-1)
-              "clones":[{"start":11.9,"end":14.0,"scale":0.74,"dx":330,"offsets":[-0.6,0.6]}]}"""
+              "clones":[{"start":11.9,"end":14.0,"scale":0.74,"dx":330,"offsets":[-0.6,0.6]}],
+              "outlines":[{"start":22.3,"end":25,"color":[255,255,255],"width":9}]}   # "doodle boil" outline around him"""
 import sys, json, subprocess, numpy as np, cv2
 W, H, FPS = 1080, 1920, 30
 src, out, cfg = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3]))
@@ -23,9 +24,9 @@ def xform(img, s, dx):
     s = max(1.0, s); lim = (s - 1) * W / 2; dx = max(-lim, min(lim, dx))
     M = np.float32([[s, 0, W / 2 * (1 - s) + dx], [0, s, H * ay * (1 - s)]])
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
-clones = cfg.get("clones", []); sess = None
+clones = cfg.get("clones", []); outlines = cfg.get("outlines", []); sess = None
 frames = None
-if clones:
+if clones or outlines:
     from rembg import new_session, remove
     from PIL import Image
     sess = new_session("u2net_human_seg")
@@ -33,6 +34,7 @@ if clones:
         sm = Image.fromarray(cv2.cvtColor(cv2.resize(img, (360, 640)), cv2.COLOR_BGR2RGB))
         m = np.asarray(remove(sm, session=sess, only_mask=True), np.float32) / 255
         return cv2.GaussianBlur(cv2.resize(m, (W, H)), (5, 5), 0)
+if clones:
     cap0 = cv2.VideoCapture(src); frames = []          # keep frames near clone windows for time-offset copies
     need = set()
     for c in clones:
@@ -64,6 +66,14 @@ for i in range(n):
                 gw = (gw * c.get("dim", .9)).astype(np.uint8)
                 base = (base * (1 - mw) + gw * mw).astype(np.uint8)
             m3 = mo[..., None]; f = (base * (1 - m3) + f * m3).astype(np.uint8)   # original person stays in front
+    for o in outlines:
+        if o["start"] <= t <= o["end"]:
+            m = (mask(f) > .5).astype(np.uint8); w = o.get("width", 9); j = int(t * 8) % 3   # boil: re-drawn 8x/s
+            k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * (w + j) + 1, 2 * (w + j) + 1))
+            ring = (cv2.dilate(m, k) - m).astype(bool)
+            p = min(1, (t - o["start"]) / .2, (o["end"] - t) / .2)
+            col = np.array(o.get("color", [255, 255, 255])[::-1], np.float32)
+            f = f.copy(); f[ring] = (f[ring] * (1 - p) + col * p).astype(np.uint8)
     s, dx = cam(t)
     enc.stdin.write(xform(f, s, dx).tobytes())
 enc.stdin.close(); enc.wait(); print("ok", out, n)
