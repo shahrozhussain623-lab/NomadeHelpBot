@@ -16,10 +16,9 @@ BEAT = 0.5
 SHOTS = [
     ("1000011920.mp4", 1.0, 3, 1.0),   # Makkah - Kaaba (first)
     ("1000011705.jpg", None, 2, 1),    # Makkah clock tower photo
+    ("1000011698.jpg", None, 3, 1),    # road sign to Masjid Nabawi (longer)
     ("1000011919.mp4", 0.8, 3, 1.0),   # Madina - Masjid Nabawi (second)
     ("1000011917.mp4", 2.0, 2, 1.0),   # Nabawi gold grill
-    ("1000011918.mp4", 3.0, 2, 1.0),   # Quran
-    ("1000011698.jpg", None, 1, 1),    # Madina road sign
     ("1000011670.mp4", None, 1, 1.0),
     ("1000011932.mp4", None, 1, 1.0),  # tunnel drive
     ("1000011933.mp4", None, 2, 1.0),  # celebration in mall
@@ -56,6 +55,16 @@ SHOTS = [
     ("1000011925.mp4", None, 2, 1.0),  # clouds
     ("1000011926.mp4", 0.0, 6, 0.45), # END: sun from the window seat (slow)
 ]
+import random
+_names = [x[0] for x in SHOTS]
+_a, _b = _names.index("1000011670.mp4"), _names.index("1000013936.jpg") + 1
+_mid = SHOTS[_a:_b]
+random.Random(int(os.environ.get("SEED", "2026"))).shuffle(_mid)
+for _ in range(50):  # avoid two photos back to back
+    bad = [i for i in range(1, len(_mid)) if _mid[i][0].endswith(".jpg") and _mid[i-1][0].endswith(".jpg")]
+    if not bad: break
+    i = bad[0]; j = random.Random(i).randrange(len(_mid)); _mid[i], _mid[j] = _mid[j], _mid[i]
+SHOTS = SHOTS[:_a] + _mid + SHOTS[_b:]
 INTRO = 5 * BEAT  # "2026" reveal
 
 def run(cmd):
@@ -152,52 +161,87 @@ with open(W + "list.txt", "w") as fh:
 run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", W + "list.txt", "-c", "copy", W + "joined.mp4"])
 TOTAL = INTRO + sum(b for _, _, b, _ in SHOTS) * BEAT
 
-# ---------- pure melody (no song, no nasheed): soft pad + bell tones ----------
+# ---------- pure melody (no song, no nasheed, no beat) ----------
 SR = 44100
 n = int(SR * (TOTAL + 0.5))
 t = np.arange(n) / SR
 def hz(m): return 440.0 * 2 ** ((m - 69) / 12)
-chords = [[50, 57, 62, 66], [47, 54, 59, 62], [43, 50, 55, 59], [45, 52, 57, 61]]  # D  Bm  G  A
-pad = np.zeros(n)
-cl = 4.0
-for ci in range(int(TOTAL / cl) + 2):
-    ch = chords[ci % 4]
-    a, b = int(ci * cl * SR), int(min(n, (ci + 1) * cl * SR + SR))
-    if a >= n: break
-    tt = t[a:b] - t[a]
-    env = np.minimum(1, tt / 1.2) * np.minimum(1, np.maximum(0, (cl + 1 - tt)) / 1.2)
-    for m in ch:
-        f0 = hz(m)
-        pad[a:b] += env * (np.sin(2 * np.pi * f0 * tt) + 0.3 * np.sin(2 * np.pi * f0 * 1.003 * tt)) / len(ch)
-scale = [62, 64, 66, 69, 71, 74, 76, 78]      # D major pentatonic
-rng = np.random.default_rng(7)
-bell = np.zeros(n)
-pattern = [0, 2, 4, 3, 5, 4, 2, 1]
-step = 2 * BEAT
-for k in range(int(TOTAL / step)):
-    m = scale[pattern[k % len(pattern)] + (1 if (k // 8) % 2 else 0)]
-    a = int(k * step * SR)
-    L = int(min(n - a, 2.5 * SR))
+
+def note(f0, L, kind):
     tt = np.arange(L) / SR
-    f0 = hz(m)
-    env = np.exp(-tt * 2.2) * np.minimum(1, tt / 0.01)
-    bell[a:a + L] += env * (np.sin(2 * np.pi * f0 * tt) + 0.25 * np.sin(2 * np.pi * 2 * f0 * tt))
-mix = 0.55 * pad + 0.35 * bell
-# simple echo/reverb
-for dl, g in [(0.23, 0.35), (0.41, 0.25), (0.67, 0.18), (1.1, 0.1)]:
-    s = int(dl * SR)
-    mix[s:] += g * mix[:-s].copy()
-fade = np.ones(n)
-fi, fo = int(1.0 * SR), int(2.5 * SR)
-fade[:fi] = np.linspace(0, 1, fi)
-end = int(TOTAL * SR)
-fade[end - fo:end] = np.linspace(1, 0, fo)
-fade[end:] = 0
-mix *= fade
-mix = mix / (np.abs(mix).max() + 1e-9) * 0.8
-st = np.stack([mix, np.roll(mix, int(0.012 * SR))], 1)
-(st * 32767).astype(np.int16).tofile(W + "melody.raw")
-run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", W + "melody.raw", W + "melody.wav"])
+    if kind == "piano":   # soft piano-like tone: decaying harmonics
+        y = sum((1 / k ** 1.6) * np.exp(-tt * (1.2 + 0.9 * k)) * np.sin(2 * np.pi * f0 * k * (1 + 0.0004 * k * k) * tt)
+                for k in range(1, 7))
+        return y * np.minimum(1, tt / 0.006)
+    return np.exp(-tt * 2.2) * np.minimum(1, tt / 0.01) * (np.sin(2 * np.pi * f0 * tt) + 0.25 * np.sin(4 * np.pi * f0 * tt))
+
+def pad_layer(chords, cl, warm):
+    pad = np.zeros(n)
+    for ci in range(int(TOTAL / cl) + 2):
+        ch = chords[ci % len(chords)]
+        a0, b0 = int(ci * cl * SR), int(min(n, (ci + 1) * cl * SR + SR))
+        if a0 >= n: break
+        tt = t[a0:b0] - t[a0]
+        env = np.minimum(1, tt / 1.5) * np.minimum(1, np.maximum(0, (cl + 1 - tt)) / 1.5)
+        for m in ch:
+            f0 = hz(m)
+            v = np.sin(2 * np.pi * f0 * tt) + 0.35 * np.sin(2 * np.pi * f0 * 1.004 * tt)
+            if warm: v += 0.15 * np.sin(2 * np.pi * 2 * f0 * tt)
+            pad[a0:b0] += env * v / len(ch)
+    return pad
+
+def reverb(x, taps):
+    x = x.copy()
+    for dl, g in taps:
+        s_ = int(dl * SR)
+        x[s_:] += g * x[:-s_].copy()
+    return x
+
+def melody(kind):
+    if kind == "piano":   # emotional A minor: Am F C G
+        chords = [[45, 52, 57, 60], [41, 48, 53, 57], [48, 55, 60, 64], [43, 50, 55, 59]]
+        pad = pad_layer(chords, 4.0, True)
+        line = [76, 72, 74, 76, None, 79, 76, 74, 72, None, 69, 72, 74, None, 71, 67]   # one slot per beat pair
+        mel = np.zeros(n)
+        for k in range(int(TOTAL / (2 * BEAT))):
+            m = line[k % len(line)]
+            if m is None: continue
+            a0 = int(k * 2 * BEAT * SR); L = int(min(n - a0, 3.0 * SR))
+            mel[a0:a0 + L] += note(hz(m), L, "piano")
+            if k % 4 == 0:   # soft bass note on each chord
+                bm = chords[(k // 4) % 4][0] - 12
+                mel[a0:a0 + L] += 0.6 * note(hz(bm), L, "piano")
+        mix = 0.35 * pad + 0.6 * mel
+        return reverb(mix, [(0.11, 0.3), (0.29, 0.25), (0.53, 0.2), (0.9, 0.14), (1.4, 0.08)])
+    # "pad": airy, D major, bell tones
+    chords = [[50, 57, 62, 66], [47, 54, 59, 62], [43, 50, 55, 59], [45, 52, 57, 61]]
+    pad = pad_layer(chords, 4.0, False)
+    scale = [62, 64, 66, 69, 71, 74, 76, 78]
+    pattern = [0, 2, 4, 3, 5, 4, 2, 1]
+    bell = np.zeros(n)
+    for k in range(int(TOTAL / (2 * BEAT))):
+        m = scale[pattern[k % 8] + (1 if (k // 8) % 2 else 0)]
+        a0 = int(k * 2 * BEAT * SR); L = int(min(n - a0, 2.5 * SR))
+        bell[a0:a0 + L] += note(hz(m), L, "bell")
+    return reverb(0.55 * pad + 0.35 * bell, [(0.23, 0.35), (0.41, 0.25), (0.67, 0.18), (1.1, 0.1)])
+
+def finish(mix, path):
+    fade = np.ones(n)
+    fi, fo = int(1.0 * SR), int(2.5 * SR)
+    fade[:fi] = np.linspace(0, 1, fi)
+    end = int(TOTAL * SR)
+    fade[end - fo:end] = np.linspace(1, 0, fo)
+    fade[end:] = 0
+    mix = mix * fade
+    mix = mix / (np.abs(mix).max() + 1e-9) * 0.8
+    st = np.stack([mix, np.roll(mix, int(0.012 * SR))], 1)
+    (st * 32767).astype(np.int16).tofile(W + "m.raw")
+    run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", W + "m.raw", path])
+
+for kind in ("piano", "pad"):
+    finish(melody(kind), W + f"melody_{kind}.wav")
+KIND = os.environ.get("MELODY", "piano")
+os.replace(W + f"melody_{KIND}.wav", W + "melody.wav")
 
 run(["ffmpeg", "-v", "error", "-y", "-i", W + "joined.mp4", "-i", W + "melody.wav",
      "-vf", f"fade=t=in:st=0:d=0.3,fade=t=out:st={TOTAL - 1.0}:d=1.0", "-map", "0:v", "-map", "1:a",
