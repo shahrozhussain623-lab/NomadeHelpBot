@@ -268,3 +268,6 @@ After each run, commit `growth/history.md`, any new report, and changes to `prof
 session branch, open a PR, mark it ready and squash-merge it yourself (allowed in
 `.claude/settings.json`). If the merge is refused, keep collecting on the same PR and mention it
 once, at the end. Never commit tokens or personal data of commenters beyond what is needed.
+
+## Test & track (FXJ, user approved 2026-12-19) — when asked for analysis
+Check per video: first-3-second views (hook works? → try another hook style), average watch time (middle holds? → more pattern interrupts), drop-off point (cut/speed up that part), shares + saves (payoff useful?), comments (CTA lands? → simpler question). Give 3 rules for the next script and save them in `handoff/<brand>/` so Scripting reads them; note winning hooks for `scripting/brands/<brand>/hook-swipe.md`.
