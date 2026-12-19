@@ -33,6 +33,10 @@ Top 3:
 - #7: sawal achha hai, lekin pehli line mein jawab nahi deta.
 Note: #5 mat use karna — "bade brand kam discount dete hain" ka source nahi.
 
+**Tricks used:** Stakes / loss (munafa ka do tihai jana — Sheroz ke liye paisa hi stakes hai) · Contrast (log sochte hain 20% off = 20% kam; asal mein munafa 2/3 kam — wahi "aha" share karwata hai). Sirf 2, kyunke topic hisaab wala hai; curiosity trailer ki zarurat nahi.
+**4 S's check (hook #1):** Subject: discount ✅ · Stakes: munafa gaya ✅ · Simple: aam lafz ✅ · Super clear: ek active line ✅.
+**Post type (goal):** Shares — "jo dost har hafte sale lagata hai, usko bhejo".
+
 ## 3. Script table (Time | Voiceover | On-screen + visuals)
 | Time | Voiceover (Roman Urdu) | On-screen text + visuals |
 |---|---|---|
