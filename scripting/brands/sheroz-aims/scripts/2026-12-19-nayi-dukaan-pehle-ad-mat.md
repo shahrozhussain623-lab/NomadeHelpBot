@@ -26,16 +26,16 @@ status: draft
 10. (contrast) Log ad dekh kar aate hain, aur khaali page dekh kar jaate hain.
 
 Top 3:
-- **#8 (PICK):** authority + contrarian ek line mein; marketer ke munh se "ad mat chalao" sab se zyada chonkata hai.
-- #1: seedha aur saaf, lekin authority wali chot nahi.
+- **#1 (PICK, user ne #8 badalwaya 2026-12-19):** subject pehle lafz mein (nayi dukaan), sawal se seedha target dukaandar ruk jata hai, phir ulti salah.
+- #8: authority + contrarian (pehla pick, user ne badalwaya).
 - #6: mind reading achha, lekin "Ruko" thora kamzor ending.
-**4 S's (#8):** Subject: ad / dukaan ✅ · Stakes: paisa (agli line mein) ✅ · Simple ✅ · Super clear, active ✅.
+**4 S's (#1):** Subject: nayi dukaan ✅ · Stakes: pehla paisa ✅ · Simple ✅ · Super clear ✅. (Purana #8:) Subject: ad / dukaan ✅ · Stakes: paisa (agli line mein) ✅ · Simple ✅ · Super clear, active ✅.
 
 ## 3. Script table
 | Time | Voiceover (Roman Urdu) | On-screen text + visuals |
 |---|---|---|
-| 0–3s (Hook) | Marketer hoon, phir bhi kehta hoon: pehle ad mat chalao. | Frame 0: bada text "MARKETER HOON… AD MAT CHALAO ❌", "AD" laal box mein. Sound hit. |
-| 3–8s (Setup) | Socho, nayi dukaan ne bees hazaar ka ad chalaya. Log aaye, aur Google par naam dhoonda. | Card "Ad: Rs 20,000" · phone par Google search bar, dukaan ka naam type hota hua. |
+| 0–3s (Hook) | Nayi dukaan hai? To pehla paisa ad par mat lagao. | Frame 0: bada text "NAYI DUKAAN? PEHLA PAISA AD PAR NAHI ❌", "AD" laal box mein. Sound hit. |
+| 3–8s (Setup) | Socho, aap ne bees hazaar ka ad chalaya. Log aaye, aur Google par naam dhoonda. | Card "Ad: Rs 20,000" · phone par Google search bar, dukaan ka naam type hota hua. |
 | 8–14s (Tension) | Kuch nahi mila. Na address, na phone, na review. Bharosa nahi bana, customer gaya. | **Interrupt:** search result khaali, teen laal ❌ (address/phone/review) ek ek kar ke. "Rs 20,000 → 0 customer" laal. Zoom-in. |
 | 14–26s (Payoff) | Pehle Google Business Profile banao. Yeh bilkul muft hai. Address, phone aur photos daalo, aur pehle customers se review maango. Phir ad chalao. | **Interrupt (angle change):** "MUFT ✅" bada; phir 3 steps screen par list (screenshot ke liye): 1 Address+Phone 2 Photos 3 Reviews. Phir "Ab ad ✅". |
 | 26–30s (CTA) | Steps chahiye? Comment karo GOOGLE, main reply mein bataunga. | Text box: `Comment "GOOGLE" 👇` ungli ke neeche. |
@@ -43,12 +43,12 @@ Top 3:
 Words: ~72 ✅. Interrupts: 8s, 14s, 20s (steps list), 26s ✅.
 
 ## HOOK
-- say: Marketer hoon, phir bhi kehta hoon: pehle ad mat chalao.
-- text: MARKETER HOON… AD MAT CHALAO ❌
+- say: Nayi dukaan hai? To pehla paisa ad par mat lagao.
+- text: NAYI DUKAAN? PEHLA PAISA AD PAR NAHI ❌
 - visual: Frame 0 bada text, sound hit.
 
 ## MIDDLE
-- say: Socho, nayi dukaan ne bees hazaar ka ad chalaya. Log aaye, aur Google par naam dhoonda.
+- say: Socho, aap ne bees hazaar ka ad chalaya. Log aaye, aur Google par naam dhoonda.
 - text: Ad: Rs 20,000 → Google search
 - visual: Phone par search bar.
 - source: Misaal hai, asal data nahi ("socho").
