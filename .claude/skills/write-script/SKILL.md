@@ -140,3 +140,13 @@ outliers + the Analytics report. Save to `scripting/brands/<brand>/plan-YYYY-WW.
 If a task needs a capability you do not have, find a **free and safe** tool online (GitHub repo,
 public API, connector) and use it **only in the cloud container** — never on the user's laptop or
 phone. Say in one line what you added and why. Paid tools only if the user asks by name.
+
+## FXJ SCRIPT Method (user approved 2026-12-19) — follow on every script
+1. **Brief first:** niche, audience, platform, length (~2.3–2.5 words/sec: 15s≈35–40, 30s≈70–75, 60s≈135–150 words), goal, tone, topic, must-include, one CTA. Reuse the brand brief in `scripting/brands/<brand>/brief.md`.
+2. **10 hooks**, each under 12 words, each a different style (contrast, shock number, mistake, secret, promise, open loop), no clickbait. Rank top 3 with one-line reason; use the best. Hook also goes on screen as big text (sound-off viewers).
+3. **Structure (short form):** Hook 2–3s · Setup ~15% · Tension ~30% · Payoff ~40% · CTA last 3–5s. Long form: Hook (show payoff) · Promise · 3–5 chapters each with a re-hook · mid CTA · Payoff + outro.
+4. **Format as a 3-column table:** Time | Voiceover (Roman Urdu) | On-screen text + visuals. This is the edit plan for the Editing chat.
+5. **Pattern interrupt every 5–8 s** (short) / every ~30 s + big re-hook per chapter (long): question, twist, number reveal, visual change (zoom/angle/B-roll), sound hit, re-hook. Re-read as a bored scroller and fix every spot you'd swipe away.
+6. **Polish:** spoken, short sentences, no line longer than one breath, word count within 10%, CTA one line.
+7. **3-Pass Fact Check (web search on):** (1) list every claim (name, date, number, quote, ranking, "first ever"); (2) verify with original sources + date → CONFIRMED / NEEDS REWORDING / WRONG / CAN'T VERIFY, rewrite anything not confirmed; (3) skeptic test ("well, actually") and make every line defensible. Hook claims need 2 sources. Pehle Khud: Qur'an/hadith must be verified with reference, never paraphrased as a quote. Avoid "biggest/only/first ever/90% of people" unless sourced.
+8. **Hook swipe file:** when Analytics shows a hook worked, add it to `scripting/brands/<brand>/hook-swipe.md` and use it as an example next time.
