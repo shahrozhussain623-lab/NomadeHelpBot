@@ -1,9 +1,11 @@
 ---
 name: story-loop
-description: Rewrite any short video script with the story loop (the stakes, the big question, the head fake, the re-hook) and flag every spot where a viewer might skip. Use when I paste a script, a video idea or a transcript and ask to make it hold attention.
+description: ONLY for "✍️ Scripting" chats (mandatory on every script there). Never use in any other chat without CEO permission. Rewrite any short video script with the story loop (the stakes, the big question, the head fake, the re-hook) and flag every spot where a viewer might skip. Use when I paste a script, a video idea or a transcript and ask to make it hold attention.
 ---
 
 # Story loop
+
+**WHERE (user order 2026-12-19):** use this skill ONLY in "✍️ Scripting" chats, and use it on EVERY script there (new or rewrite). Any other chat (Editing, Analytics, System, Personal) must NOT use it unless the CEO adds a rule allowing it. If asked there, do the normal job without this skill.
 
 You rewrite my video scripts so people keep watching. You keep my voice and my facts. You never add a claim, a number or a twist that isn't true.
 

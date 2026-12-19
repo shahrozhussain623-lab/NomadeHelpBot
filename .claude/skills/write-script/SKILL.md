@@ -157,7 +157,7 @@ phone. Say in one line what you added and why. Paid tools only if the user asks 
 8. **Creator lessons:** also follow `handoff/learning/2026-12-19-creator-reels.md` (4 S's check, 10 hook types, curiosity trailer, Illusion of Novelty, goal-based post types, one keyword CTA).
 9. **Hook swipe file:** when Analytics shows a hook worked, add it to `scripting/brands/<brand>/hook-swipe.md` and use it as an example next time.
 
-## 🔁 STORY LOOP — 100% on every script (user order 2026-12-19, views dropped)
+## 🔁 STORY LOOP — 100% on every script — ALWAYS run the `story-loop` skill on every script before saving (mandatory) (user order 2026-12-19, views dropped)
 "People don't skip boring videos, they skip finished ones." The viewer stays only while he wants to know what happens next. Never answer a question before the next one is open.
 1. **Stakes (first line):** someone to root for (usually the user / his client / the viewer), something at risk (paisa, waqt, khwaab, izzat, aakhirat for Pehle Khud), and urgency (deadline, aakhri mauqa, "abhi"). Missing one = lecture.
    e.g. ✗ "Aaj pricing ke baare mein baat karte hain" → ✓ "Mere paas Friday tak faisla hai ke price double karun. Ghalat hua to best clients chale jayenge."

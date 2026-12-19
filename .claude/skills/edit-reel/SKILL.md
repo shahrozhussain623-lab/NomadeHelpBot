@@ -314,3 +314,5 @@ Opening hook: `motion/templates/hook.html` (big text on frame 0, no fade) + B-ro
 
 ## Editing style = CURRENT style (user, 2026-12-19)
 Keep the current editing style. New style ideas (FXJ styles, creator-reel editing tips, story-loop editing) are only SAVED in `ceo/saved/editing-style-ideas.md` — NOT active. Use them only when the CEO later adds a rule here saying which point to change.
+
+- Do NOT use the `story-loop` skill in Editing chats (Scripting only, user 2026-12-19).
