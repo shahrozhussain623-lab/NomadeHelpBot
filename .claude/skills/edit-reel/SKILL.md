@@ -313,3 +313,4 @@ Opening hook: `motion/templates/hook.html` (big text on frame 0, no fade) + B-ro
 - **Personal Account:** pick the style from the user's niche when he gives details; ask once if unclear.
 - **Consistency:** keep one style for at least 10 videos; lock 2 fonts (captions + titles) and 3 colours (background, text, one accent) per brand; same first-frame logic every video so viewers recognise the brand; hook beats style — fix the first 2 seconds first.
 - Follow the script's Time | Voiceover | On-screen table and add a pattern interrupt (zoom, angle, B-roll, SFX, text pop) every 5–8 s.
+- Also follow `handoff/learning/2026-12-19-creator-reels.md` (Editing part): hook text on frame 0, steps on screen, followers reels <15 s, keyword CTA box at the end.

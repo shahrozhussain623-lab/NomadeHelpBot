@@ -271,3 +271,4 @@ once, at the end. Never commit tokens or personal data of commenters beyond what
 
 ## Test & track (FXJ, user approved 2026-12-19) — when asked for analysis
 Check per video: first-3-second views (hook works? → try another hook style), average watch time (middle holds? → more pattern interrupts), drop-off point (cut/speed up that part), shares + saves (payoff useful?), comments (CTA lands? → simpler question). Give 3 rules for the next script and save them in `handoff/<brand>/` so Scripting reads them; note winning hooks for `scripting/brands/<brand>/hook-swipe.md`.
+Also follow `handoff/learning/2026-12-19-creator-reels.md` (Analytics part): judge by goal, first-hour comment replies, keyword DMs, every-other-day rhythm.
