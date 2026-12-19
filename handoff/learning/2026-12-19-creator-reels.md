@@ -1,6 +1,10 @@
 # Creator reels lessons (CEO, 2026-12-19) — all brands, implement from next work
 Sources: Hilary Zuckerman (2 reels), Kallaway (4 S's), Quinn Tests AI (Illusion of Novelty), Sam Gaudet (10 hook types), Joao (curiosity trailer).
 
+## ⚠️ User order (2026-12-19): views dropped drastically — fix NOW
+- Apply from the very next script/edit. Not every trick in every video: pick only the 1–3 psychological tricks THIS topic needs (e.g. curiosity trailer for a story, stakes/loss for Sheroz ads, mind reading/labeling for Pehle Khud). Script and edit must be clearly better in every way: stronger hook, tighter middle, interrupts every 5–8 s, one CTA.
+- In each script, add one line: "Tricks used: … (why)".
+
 ## ✍️ Scripting (main)
 1. **4 S's hook check** — every hook must pass: Subject clear in line 1 · Stakes (desired outcome or pain) · Simple (3rd-grade words) · Super clear (short, active voice).
 2. **10 hook types** (add to the 6 FXJ styles): Contrarian, Curiosity Gap, Story Lead-in, Signaling ("If you … this is for you"), Labeling (give it a name), Framework, Authority, Stakes, Promise Stack, Mind Reading.

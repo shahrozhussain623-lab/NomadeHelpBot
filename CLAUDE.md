@@ -9,4 +9,5 @@
   - 📊 Account Analytics · <brand>: when asked, read the newest `handoff/<brand>/` file → best day/time (PKT) + Roman Urdu caption + hashtags. Pehle Khud: also the full YouTube set (time, title, description, tags). No scheduled reports.
   - ✍️ Scripting · <brand>: scripts.
   - "· System" chats: if the user asks for real work here (caption, time, edit), DO it yourself with the matching skill and the handoff files — never send him to another chat.
+- Views dropped: from now every script/edit follows `handoff/learning/2026-12-19-creator-reels.md` + FXJ rules in the skills, using only the tricks each topic needs.
 - Chats never message each other; share via repo files. Details: `ceo/RULES.md`.
