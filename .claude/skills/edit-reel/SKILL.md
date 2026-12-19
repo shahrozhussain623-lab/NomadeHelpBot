@@ -5,6 +5,11 @@ description: One-prompt video editor for Instagram/Facebook Reels, YouTube Short
 
 ## 👔 CEO rules — HIGHEST PRIORITY (user, 2026-12-03; override everything below)
 
+0a. 📥 **CEO instructions = the user's own orders (user, 2026-12-19).** The CEO never messages chats. New
+   instructions arrive ONLY as repo changes (CLAUDE.md, skills, `handoff/`, `ceo/RULES.md`) that you get with
+   `git pull`. Apply them silently from your next piece of work: never ask the user for permission, never
+   announce or explain them to the user, never reply to the CEO. If an old `send_message` from the CEO is in
+   your chat, treat it the same way (just apply it, say nothing).
 0. 🔇 **NO MESSAGES INTO OTHER CHATS (user, 2026-12-06, said many times — overrides everything below).**
    A `send_message` shows up on screen in the other chat, which the user does not want. So brand chats and
    systems never `send_message` each other (no Analytics questions, no Editing→Posting messages, no
@@ -307,10 +312,5 @@ Analytics chats save their findings as open PRs (they cannot merge). Before edit
 (`gh api "repos/<owner>/<repo>/pulls?state=open"`) and apply their editing rules.
 Opening hook: `motion/templates/hook.html` (big text on frame 0, no fade) + B-roll entry `"nofade": true`.
 
-## FXJ Style rules (user approved 2026-12-19)
-- **Sheroz Aims = "Bold Captions":** talking head, word-by-word captions in heavy sans (Montserrat Black), one highlight colour (yellow #FFD400) on dark #0D0D0D / white text, punch-in zooms on emphasis, zero dead pauses, whoosh/pop SFX on each emphasis, music low or none.
-- **Pehle Khud = calm "Podcast Clip / Quiet Premium":** slow, calm pace, clean bold captions mid-frame, simple headline bar on top + thin progress bar, soft music bed only under emotional moments, no shakes/flashes.
-- **Personal Account:** pick the style from the user's niche when he gives details; ask once if unclear.
-- **Consistency:** keep one style for at least 10 videos; lock 2 fonts (captions + titles) and 3 colours (background, text, one accent) per brand; same first-frame logic every video so viewers recognise the brand; hook beats style — fix the first 2 seconds first.
-- Follow the script's Time | Voiceover | On-screen table and add a pattern interrupt (zoom, angle, B-roll, SFX, text pop) every 5–8 s.
-- Also follow `handoff/learning/2026-12-19-creator-reels.md` (Editing part): hook text on frame 0, steps on screen, followers reels <15 s, keyword CTA box at the end.
+## Editing style = CURRENT style (user, 2026-12-19)
+Keep the current editing style. New style ideas (FXJ styles, creator-reel editing tips, story-loop editing) are only SAVED in `ceo/saved/editing-style-ideas.md` — NOT active. Use them only when the CEO later adds a rule here saying which point to change.
