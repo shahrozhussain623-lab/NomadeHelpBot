@@ -2,7 +2,7 @@
 Sources: Hilary Zuckerman (2 reels), Kallaway (4 S's), Quinn Tests AI (Illusion of Novelty), Sam Gaudet (10 hook types), Joao (curiosity trailer).
 
 ## ⚠️ User order (2026-12-19): views dropped drastically — fix NOW
-- Apply from the very next script/edit. Not every trick in every video: pick only the 1–3 psychological tricks THIS topic needs (e.g. curiosity trailer for a story, stakes/loss for Sheroz ads, mind reading/labeling for Pehle Khud). Script and edit must be clearly better in every way: stronger hook, tighter middle, interrupts every 5–8 s, one CTA.
+- Apply from the very next script/edit. Not every trick in every video: pick only the 1–3 psychological tricks THIS topic needs (e.g. curiosity trailer for a story, stakes/loss for Sheroz ads, mind reading/labeling for Pehle Khud). Script must be clearly better in every way (editing style stays current for now): stronger hook, tighter middle, interrupts every 5–8 s, one CTA.
 - In each script, add one line: "Tricks used: … (why)".
 
 ## ✍️ Scripting (main)
@@ -15,7 +15,7 @@ Sources: Hilary Zuckerman (2 reels), Kallaway (4 S's), Quinn Tests AI (Illusion 
 7. **CTA = one keyword** to comment/DM (e.g. Sheroz: comment "ADS"; Pehle Khud keeps "Ameen"). Plus "save karein / us dost ko bhejein jo …".
 8. Brand fit: Sheroz Aims → stakes = money loss/result, authority, mistake, money/leads post. Pehle Khud → curiosity trailer, labeling, mind reading, calm; no "dark psychology", no clickbait, facts verified.
 
-## 🎬 Editing
+## 🎬 Editing — SAVED, NOT ACTIVE (user 2026-12-19: keep current editing style; see ceo/saved/editing-style-ideas.md)
 - Hook also as big on-screen text on frame 0 (sound-off viewers); word-chunk captions bottom-middle.
 - Checklist/steps reels: put every step on screen as text so people can screenshot.
 - Followers reels under 15 s so they loop.

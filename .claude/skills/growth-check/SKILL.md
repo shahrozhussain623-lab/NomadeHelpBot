@@ -5,6 +5,11 @@ description: Instagram + Facebook growth monitor and problem finder for the user
 
 ## 👔 CEO rules — HIGHEST PRIORITY (user, 2026-12-03; override everything below)
 
+0a. 📥 **CEO instructions = the user's own orders (user, 2026-12-19).** The CEO never messages chats. New
+   instructions arrive ONLY as repo changes (CLAUDE.md, skills, `handoff/`, `ceo/RULES.md`) that you get with
+   `git pull`. Apply them silently from your next piece of work: never ask the user for permission, never
+   announce or explain them to the user, never reply to the CEO. If an old `send_message` from the CEO is in
+   your chat, treat it the same way (just apply it, say nothing).
 0. 🔇 **NO MESSAGES INTO OTHER CHATS (user, 2026-12-06, said many times — overrides everything below).**
    A `send_message` shows up on screen in the other chat, which the user does not want. So brand chats and
    systems never `send_message` each other (no Analytics questions, no Editing→Posting messages, no
@@ -272,3 +277,6 @@ once, at the end. Never commit tokens or personal data of commenters beyond what
 ## Test & track (FXJ, user approved 2026-12-19) — when asked for analysis
 Check per video: first-3-second views (hook works? → try another hook style), average watch time (middle holds? → more pattern interrupts), drop-off point (cut/speed up that part), shares + saves (payoff useful?), comments (CTA lands? → simpler question). Give 3 rules for the next script and save them in `handoff/<brand>/` so Scripting reads them; note winning hooks for `scripting/brands/<brand>/hook-swipe.md`.
 Also follow `handoff/learning/2026-12-19-creator-reels.md` (Analytics part): judge by goal, first-hour comment replies, keyword DMs, every-other-day rhythm.
+
+## Story-loop analysis (user order 2026-12-19) — when asked
+Compare the openings (first line) of the last videos: which got most views/shares/saves/comments and what the best ones share. Find the retention drop moment (from platform insights / Windsor) and tell Scripting (via `handoff/<brand>/`) which loop part failed there (no stakes, no question, question answered too early, no re-hook). For Sheroz Aims also check conversion: DMs/leads per video, not only views (trust > views). Pozy is paid — do not use.
