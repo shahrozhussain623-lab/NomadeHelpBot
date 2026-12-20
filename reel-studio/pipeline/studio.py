@@ -5,7 +5,8 @@ off-white radial backdrop, soft shadow, graphics BEHIND him (back layer) and per
 usage: studio.py in.mp4 out.mp4 studio.json
 studio.json: {"bg":["#f5f3ef","#d9d5cd"], "back":"back.mov" (optional, starts at 0),
   "keys":[{"t":0,"s":0.86,"dx":0,"bz":1.0}, ...],   # s = person scale (bottom anchored), dx px, bz = backdrop zoom (vertigo)
-  "outlines":[{"start":..,"end":..,"color":[13,13,13],"width":7}], "drop_hue":[38,135], "person_tint":[b,g,r]}"""
+  "outlines":[{"start":..,"end":..,"color":[13,13,13],"width":7}], "drop_hue":[38,135], "person_tint":[b,g,r],
+  "temporal":5, "cuts":[clip join times]}"""
 import sys, json, subprocess, numpy as np, cv2
 from rembg import new_session, remove
 from PIL import Image
@@ -39,20 +40,45 @@ def mask(img):
     m = np.asarray(remove(sm, session=sess, only_mask=True), np.float32) / 255
     if DROP:                                       # plants/sky stuck to him: drop green-cyan-blue pixels (skin/shirt are warm hues)
         hsv = cv2.cvtColor(np.asarray(sm)[..., ::-1], cv2.COLOR_BGR2HSV); h, s_, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-        lf = cv2.morphologyEx(((h >= DROP[0]) & (h <= DROP[1]) & (s_ > 35) & (v > 70)).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+        lf = cv2.morphologyEx(((h >= DROP[0]) & (h <= DROP[1]) & (s_ > 25) & (v > 45)).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
         m = m * (1 - cv2.GaussianBlur(lf.astype(np.float32), (5, 5), 0))
     b = cv2.morphologyEx((m > .35).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
     nlab, lab, st, _ = cv2.connectedComponentsWithStats(b)
     if nlab > 1:                                   # keep only the person (largest blob): no leaf/background leaks
         keep = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); m = m * cv2.dilate((lab == keep).astype(np.uint8), np.ones((9, 9), np.uint8))
-    m = cv2.resize(m, (W, H)); m = np.clip((m - .08) / .84, 0, 1)
-    return cv2.GaussianBlur(m, (3, 3), 0)
+    body = (m > .35).astype(np.uint8)              # fill holes inside him (model misses shirt behind a fast/blurred hand)
+    hn, hl, hs, _ = cv2.connectedComponentsWithStats(1 - body, connectivity=4)
+    for j in range(1, hn):
+        x, y, w, h, a = hs[j]
+        if x > 0 and y > 0 and x + w < 540 and y + h < 960 and a < 0.05 * 540 * 960:
+            m[hl == j] = 1.0
+    return m
+TW = int(cfg.get("temporal", 5))                   # frames in the temporal median: kills 1-2 frame dropouts (no flicker)
+def finish(m):                                     # low-res smoothed mask -> full-res clean matte
+    m = cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC)
+    m = np.clip((m - .3) / .45, 0, 1)              # firm edges: no ghost of the old background
+    m = cv2.erode(m, np.ones((3, 3), np.uint8))
+    return cv2.GaussianBlur(m, (5, 5), 0)
 back = None
 if cfg.get("back"):
     back = subprocess.Popen(["ffmpeg", "-v", "error", "-i", cfg["back"], "-f", "rawvideo", "-pix_fmt", "bgra", "-"], stdout=subprocess.PIPE, bufsize=W * H * 4)
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
 cap = cv2.VideoCapture(src); bcache = {}
+MS = np.zeros((n, 960, 540), np.uint8); frames_ok = 0
+for i in range(n):                                 # pass 1: raw masks
+    ok, f = cap.read()
+    if not ok: break
+    MS[i] = np.clip(mask(f) * 255, 0, 255).astype(np.uint8); frames_ok = i + 1
+    if i % 100 == 0: print("mask", i, flush=True)
+n = frames_ok; cap.release(); cap = cv2.VideoCapture(src)
+CUTS = sorted(round(c * FPS) for c in cfg.get("cuts", []))   # clip joins: the median never mixes two different clips
+def smooth_mask(i):
+    a, b = max(0, i - TW // 2), min(n, i + TW // 2 + 1)
+    for c in CUTS:
+        if a < c <= i: a = c
+        if i < c < b: b = c
+    return np.median(MS[a:b], axis=0).astype(np.float32) / 255
 outl = cfg.get("outlines", [])
 for i in range(n):
     ok, f = cap.read()
@@ -69,7 +95,7 @@ for i in range(n):
             if abs(bz - 1) > 1e-3:                       # back layer zooms with the backdrop (vertigo)
                 b = cv2.warpAffine(b, np.float32([[bz, 0, W / 2 * (1 - bz)], [0, bz, H * .42 * (1 - bz)]]), (W, H), flags=cv2.INTER_LINEAR)
             a = b[..., 3:4] / 255; canvas = canvas * (1 - a) + b[..., :3] * a
-    m = mask(f)
+    m = finish(smooth_mask(i))
     M = np.float32([[s, 0, W / 2 * (1 - s) + dx], [0, s, H * (1 - s)]])                 # bottom-anchored
     pf = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     pf = pf * np.array(cfg.get("person_tint", [1.0, 1.0, 1.0]), np.float32)   # BGR gain to match the studio light
