@@ -5,7 +5,7 @@
      screens, full-screen dark "tech" panels, counters, and a CTA pill. Brand look: dark navy glass +
      electric blue (#2F7BFF) / cyan (#3DE0FF); red (#FF4D5E) only for loss/warning.
      PARAMS: { events:[ ... ], theme?:{blue,cyan,red,green,yellow,glow,line}, css?:"extra css" }  (platform colours: Google/Meta/TikTok…)   times in seconds on the video timeline
-       {type:"kt", start,end, lead, key, keyAt, leadAt?, chip?:"blue"|"red"|"green"|"yellow", y?, size?, align?:"left"|"right", cls?}
+       {type:"kt", start,end, lead, key, keyAt, leadAt?, chip?, y?, size?, align?:"left"|"right", cls?, letters?(key letters blur in), letterDur?, sub?, subAt?}
        {type:"card", start,end, x,y,w, html, from?:"left"|"right"|"up"}
        {type:"phone", start,end, x,y, scale?, screens:[{at, html}]}
        {type:"panel", start,end, html}
@@ -16,6 +16,7 @@
      data-boil="amp" on any element: hand-drawn jitter (re-drawn 8x per second)
      Inside any html: <span data-count data-from="0" data-to="7" data-suffix="x" data-t0="22.2" data-dur="1.2"></span>
                       <div data-bar data-to="100" data-t0=".." data-dur=".."></div>   (width %)
+                      data-mv="x0,y0,x1,y1,t0,dur" (move)   data-turn="a0,a1,t0,dur" (rotate, e.g. gauge needle)
                       <div data-fall="700" data-t0="0" data-y0="-200" data-rot="90" style="position:absolute;left:..">💸</div>  falls
                       any element with data-in="<t>" fades/slides in at that time. -->
 <html><head><meta charset="utf-8"><style>
@@ -28,6 +29,8 @@ html,body{margin:0;background:transparent;overflow:hidden;width:1080px;height:19
 .kt{left:0;width:1080px;text-align:center;font-family:Inter}
 .kt .lead{font-family:ISerif;font-size:66px;color:#fff;-webkit-text-stroke:7px #0a1433;paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,8,30,.55);line-height:1.05}
 .kt .lead span{display:inline-block;margin:0 .12em;opacity:0}
+.kt .key .lt{display:inline-block;opacity:0}
+.kt .sub{font-family:ISerif;font-size:44px;color:#555;opacity:0;margin-top:4px}
 .kt .key{display:inline-block;font-weight:900;font-size:122px;letter-spacing:-4px;line-height:1.02;color:#fff;margin-top:6px;
   text-shadow:0 8px 30px rgba(0,10,40,.7),0 0 4px rgba(0,0,0,.45);padding:0 .14em}
 .kt .key.chip{padding:.02em .26em .08em;border-radius:.16em;text-shadow:none;box-shadow:0 14px 40px rgba(0,20,80,.45)}
@@ -64,7 +67,8 @@ const els = P.events.map(e => {
     if (e.align === 'right') Object.assign(d.style, {left: '520px', width: '520px', textAlign: 'right'});
     const lead = (e.lead || '').split(' ').filter(Boolean).map(w => `<span>${w}</span>`).join(' ');
     d.innerHTML = (lead ? `<div class="lead">${lead}</div>` : '') +
-      (e.key ? `<div class="key ${e.chip ? 'chip ' + e.chip : ''}" style="${e.size ? 'font-size:' + e.size + 'px' : ''}">${e.key}</div>` : '');
+      (e.key ? `<div class="key ${e.chip ? 'chip ' + e.chip : ''}" style="${e.size ? 'font-size:' + e.size + 'px' : ''}">${e.letters ? [...e.key].map(c => `<span class="lt">${c === ' ' ? '&nbsp;' : c}</span>`).join('') : e.key}</div>` : '') +
+      (e.sub ? `<div class="sub">${e.sub}</div>` : '');
   } else if (e.type === 'card') {
     Object.assign(d.style, {left: e.x + 'px', top: e.y + 'px', width: (e.w || 420) + 'px'}); d.innerHTML = e.html;
   } else if (e.type === 'phone') {
@@ -82,6 +86,10 @@ function inner(d, t) {
   const fr = Math.floor(t * 8);
   d.querySelectorAll('[data-boil]').forEach((x, i) => { const r = n => { const v = Math.sin((fr + 1) * 12.9898 + (i + 1) * 78.233 + n * 37.7) * 43758.5453; return v - Math.floor(v) - .5; };
     const A = +x.dataset.boil || 3; x.style.transform = `translate(${r(1) * A}px,${r(2) * A}px) rotate(${r(3) * A * .6}deg)`; });
+  d.querySelectorAll('[data-mv]').forEach(x => { const [x0, y0, x1, y1, t0, du] = x.dataset.mv.split(',').map(Number); const q = eo(cl((t - t0) / du));   // move from (x0,y0) to (x1,y1)
+    x.style.transform = `translate(${x0 + (x1 - x0) * q}px,${y0 + (y1 - y0) * q}px)`; });
+  d.querySelectorAll('[data-turn]').forEach(x => { const [a0, a1, t0, du] = x.dataset.turn.split(',').map(Number); const q = eo(cl((t - t0) / du));   // rotate a0 -> a1 deg
+    x.style.transform = `rotate(${a0 + (a1 - a0) * q}deg)`; });
   d.querySelectorAll('[data-fall]').forEach(x => { const dt = t - (+x.dataset.t0 || 0);   // falling items (money rain): px/s, sway, spin
     x.style.transform = `translate(${Math.sin(dt * (+x.dataset.sw || 2) + (+x.dataset.ph || 0)) * 24}px,${(+x.dataset.y0 || -200) + dt * +x.dataset.fall}px) rotate(${(+x.dataset.r0 || 0) + dt * (+x.dataset.rot || 90)}deg)`; });
   d.querySelectorAll('[data-count]').forEach(s => {
@@ -102,8 +110,11 @@ window.seek = t => {
       d.style.opacity = Math.min(1, eo(fout) * 1.0); d.style.transform = 'none';
       const ws = d.querySelectorAll('.lead span'), la = e.leadAt ?? e.start, step = Math.max(.08, ((e.keyAt ?? e.end) - la) / Math.max(1, ws.length + 1));
       ws.forEach((w, i) => { const q = eo(cl((t - la - i * step) / .25)); w.style.opacity = q; w.style.filter = `blur(${(1 - q) * 10}px)`; w.style.transform = `translateY(${(1 - q) * 14}px)`; });
-      const k = d.querySelector('.key'); if (k) { const q = cl((t - (e.keyAt ?? e.start)) / .32);
+      const k = d.querySelector('.key'); if (k && !e.letters) { const q = cl((t - (e.keyAt ?? e.start)) / .32);
         k.style.opacity = eo(q); k.style.filter = `blur(${(1 - eo(q)) * 18}px)`; k.style.transform = `scale(${q > 0 ? back(q) * .25 + .75 : .75})`; }
+      if (k && e.letters) { const ls = k.querySelectorAll('.lt'), st = (e.letterDur || .45) / Math.max(1, ls.length);   // reference look: letters blur in left -> right
+        ls.forEach((l, i) => { const q = eo(cl((t - (e.keyAt ?? e.start) - i * st) / .3)); l.style.opacity = q; l.style.filter = `blur(${(1 - q) * 14}px)`; l.style.transform = `translateX(${(1 - q) * -18}px)`; }); }
+      const sb = d.querySelector('.sub'); if (sb) { const q = eo(cl((t - (e.subAt ?? e.end)) / .3)); sb.style.opacity = q; sb.style.filter = `blur(${(1 - q) * 8}px)`; }
     } else if (e.type === 'follow') {
       const tr = e.track; let x = tr[0][1], y = tr[0][2];
       for (let i = 0; i < tr.length - 1; i++) if (t >= tr[i][0] && t <= tr[i + 1][0]) { const q = (t - tr[i][0]) / (tr[i + 1][0] - tr[i][0]); x = tr[i][1] + (tr[i + 1][1] - tr[i][1]) * q; y = tr[i][2] + (tr[i + 1][2] - tr[i][2]) * q; }
