@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#2a2019}
+#scene{position:absolute;inset:-40px;filter:blur(6px) saturate(1.05)}
+.wall{position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 40%,#7a5f49 0%,#4c3a2d 55%,#2a2019 100%)}
+.slats{position:absolute;top:0;bottom:0;width:330px;background:repeating-linear-gradient(90deg,#8a6646 0 30px,#3a2a1e 30px 40px);box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
+.slats.l{left:0}.slats.r{right:0}
+.led{position:absolute;top:0;bottom:0;width:22px;background:#ffb867;filter:blur(18px);opacity:.85}
+.halo{position:absolute;left:340px;top:540px;width:480px;height:480px;border-radius:50%;border:16px solid #ffd27a;box-shadow:0 0 60px 18px rgba(255,190,90,.7),inset 0 0 50px 10px rgba(255,190,90,.55)}
+.glow{position:absolute;border-radius:50%;filter:blur(40px)}
+.shelf{position:absolute;right:40px;width:360px;height:22px;background:#a57a52;box-shadow:0 18px 30px rgba(0,0,0,.45)}
+.book{position:absolute;bottom:22px;border-radius:3px}
+.lampshade{position:absolute;width:190px;height:120px;border-radius:95px 95px 12px 12px;background:#f2d3a0;box-shadow:0 0 90px 40px rgba(255,200,120,.55)}
+.pot{position:absolute;border-radius:10px 10px 40px 40px;background:#c9b9a3}
+.bokeh{position:absolute;border-radius:50%;background:#ffd9a0;filter:blur(3px)}
+.desk{position:absolute;left:0;right:0;top:1600px;bottom:0;background:linear-gradient(180deg,#5a4130,#3a2a1f)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 45%,rgba(0,0,0,.45) 100%)}
+</style></head><body><div id="scene">
+<div class="wall"></div>
+<div class="slats l"></div><div class="slats r"></div>
+<div class="led" style="left:330px"></div><div class="led" style="right:330px"></div>
+<div class="glow" style="left:300px;top:420px;width:560px;height:700px;background:rgba(255,170,90,.35)"></div>
+<div class="halo"></div>
+<!-- right shelves -->
+<div class="shelf" style="top:700px"></div><div class="shelf" style="top:1000px"></div>
+<div style="position:absolute;right:60px;top:700px;width:340px;height:0">
+ <div class="book" style="left:10px;width:34px;height:150px;background:#d9c7a8"></div><div class="book" style="left:48px;width:28px;height:130px;background:#6b4b35"></div>
+ <div class="book" style="left:80px;width:40px;height:160px;background:#e8dcc4"></div><div class="book" style="left:124px;width:26px;height:120px;background:#2e3b33"></div>
+ <div class="pot" style="left:200px;bottom:22px;width:90px;height:90px"></div></div>
+<svg style="position:absolute;right:70px;top:520px" width="160" height="210" viewBox="0 0 160 210"><g fill="#3f5a3a"><ellipse cx="80" cy="90" rx="22" ry="70" transform="rotate(-25 80 90)"/><ellipse cx="80" cy="90" rx="22" ry="70" transform="rotate(25 80 90)"/><ellipse cx="80" cy="80" rx="20" ry="75"/></g></svg>
+<div style="position:absolute;right:60px;top:1000px;width:340px;height:0">
+ <div class="book" style="left:150px;width:36px;height:140px;background:#b78a5c"></div><div class="book" style="left:190px;width:30px;height:120px;background:#e2d3b8"></div>
+ <div style="position:absolute;left:20px;bottom:22px;width:110px;height:80px;background:#1d1d1d;border-radius:12px"><div style="position:absolute;left:30px;top:15px;width:50px;height:50px;border-radius:50%;background:#333;border:6px solid #555"></div></div></div>
+<div class="lampshade" style="right:120px;top:1180px"></div>
+<div style="position:absolute;right:205px;top:1300px;width:18px;height:320px;background:#2a1f17"></div>
+<!-- left: big plant + arc lamp -->
+<div class="lampshade" style="left:60px;top:260px;width:160px;height:100px"></div>
+<svg style="position:absolute;left:-40px;top:900px" width="520" height="760" viewBox="0 0 520 760"><g fill="#36503a">
+<path d="M250 760 L250 300" stroke="#2c3f2c" stroke-width="12"/>
+<path d="M250 420 C120 380 40 260 70 150 C170 170 250 280 250 420Z"/><path d="M250 360 C380 320 470 200 440 90 C330 120 250 230 250 360Z"/>
+<path d="M250 540 C110 520 20 430 30 330 C140 340 230 430 250 540Z" fill="#2f4733"/><path d="M250 500 C390 480 490 390 480 290 C370 300 270 390 250 500Z" fill="#3d5a40"/>
+<path d="M250 300 C200 220 210 110 260 40 C310 110 300 220 250 300Z" fill="#45644a"/></g></svg>
+<div class="pot" style="left:150px;top:1580px;width:200px;height:170px;background:#d8c8b2"></div>
+<div class="desk"></div>
+<div class="bokeh" style="left:420px;top:180px;width:26px;height:26px;opacity:.55"></div><div class="bokeh" style="left:700px;top:240px;width:18px;height:18px;opacity:.5"></div>
+<div class="bokeh" style="left:560px;top:120px;width:34px;height:34px;opacity:.35"></div><div class="bokeh" style="left:250px;top:620px;width:22px;height:22px;opacity:.45"></div>
+<div class="vig"></div></div>
+<script>window.seek=()=>{}</script></body></html>

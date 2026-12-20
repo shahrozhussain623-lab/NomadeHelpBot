@@ -74,8 +74,8 @@ GREEN = cfg.get("matte")                           # green-screen version of the
 def chroma(gf):
     g = gf.astype(np.float32); B, G, R = g[..., 0], g[..., 1], g[..., 2]
     a = 1 - np.clip((G - np.maximum(R, B) - 25) / 70, 0, 1)                    # green-ness -> alpha
-    a = cv2.GaussianBlur(a, (3, 3), 0)
-    band = cv2.dilate((a < .99).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0   # despill only near the edge
+    a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3), np.uint8)), (3, 3), 0)   # pull the edge in 1px: no green fringe
+    band = cv2.dilate((a < .99).astype(np.uint8), np.ones((11, 11), np.uint8)) > 0   # despill only near the edge
     g[..., 1] = np.where(band, np.minimum(G, np.maximum(R, B)), G)
     return a, g
 MS = np.zeros((1 if GREEN else n, 960, 540), np.uint8); frames_ok = n if GREEN else 0
