@@ -4,9 +4,10 @@ off-white radial backdrop, soft shadow, graphics BEHIND him (back layer) and per
 (scale / side shift / vertigo) on a synthetic set — no zoom-crop limits.
 usage: studio.py in.mp4 out.mp4 studio.json
 studio.json: {"bg":["#f5f3ef","#d9d5cd"], "back":"back.mov" (optional, starts at 0),
-  "keys":[{"t":0,"s":0.86,"dx":0,"bz":1.0}, ...],   # s = person scale (bottom anchored), dx px, bz = backdrop zoom (vertigo)
+  "keys":[{"t":0,"s":0.86,"dx":0,"dy":0,"bz":1.0}, ...],   # s = person scale (bottom anchored), dx/dy px, bz = backdrop zoom (vertigo)
   "outlines":[{"start":..,"end":..,"color":[13,13,13],"width":7}], "drop_hue":[38,135], "person_tint":[b,g,r],
   "temporal":5, "cuts":[clip join times], "flat":true (plain colour = bg[0]), "bg_image":"set.png", outline "boil":false,
+  "clones":[{start,end,s,dx,offset,t2?,dx2?}],
   "matte":"green.mp4" (green-screen copy of in.mp4 -> chroma key instead of AI mask)}"""
 import sys, json, subprocess, numpy as np, cv2
 from rembg import new_session, remove
@@ -93,6 +94,29 @@ def smooth_mask(i):
         if i < c < b: b = c
     return np.median(MS[a:b], axis=0).astype(np.float32) / 255
 outl = cfg.get("outlines", [])
+def person(canvas, f, m, s, dx, dy, t, op):
+    M = np.float32([[s, 0, W / 2 * (1 - s) + dx], [0, s, H * (1 - s) + dy]])          # bottom-anchored (+dy down)
+    pf = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    pf = pf * np.array(cfg.get("person_tint", [1.0, 1.0, 1.0]), np.float32)   # BGR gain to match the studio light
+    pm = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR) * op
+    sh = cv2.GaussianBlur(cv2.warpAffine(pm, np.float32([[1, 0, 18], [0, 1, 14]]), (W, H)), (61, 61), 0)[..., None] * .22   # soft shadow
+    canvas = canvas * (1 - sh)
+    for o in outl:
+        if o["start"] <= t <= o["end"]:
+            w = max(3, int((o.get("width", 7) + (int(t * 8) % 3 if o.get("boil", True) else 0)) * min(1, s / .8)))
+            k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * w + 1, 2 * w + 1))
+            ring = cv2.GaussianBlur(cv2.dilate(np.clip((pm - .3) / .4, 0, 1), k), (3, 3), 0)[..., None]   # smooth (anti-aliased) outline
+            canvas = canvas * (1 - ring) + np.array(o.get("color", [13, 13, 13])[::-1], np.float32) * ring
+    return canvas * (1 - pm[..., None]) + pf * pm[..., None]
+CLONES = cfg.get("clones", [])   # [{start,end,s,dx,dy?,offset(sec, other moment of the same take),opacity?,t2?,dx2?(slide away)}] — needs "matte"
+GLOW = []
+if CLONES:
+    gc = cv2.VideoCapture(GREEN)
+    while True:
+        ok_, g_ = gc.read()
+        if not ok_: break
+        GLOW.append(cv2.resize(g_, (540, 960), interpolation=cv2.INTER_AREA))
+    gc.release()
 gcap = cv2.VideoCapture(GREEN) if GREEN else None; glast = None
 for i in range(n):
     ok, f = cap.read()
@@ -102,7 +126,7 @@ for i in range(n):
         if gok: glast = cv2.resize(gf, (W, H)) if gf.shape[:2] != (H, W) else gf
         m, f = chroma(glast)
     t = i / FPS
-    s, dx, bz = at(t, "s"), at(t, "dx"), at(t, "bz")
+    s, dx, bz, dy = at(t, "s"), at(t, "dx"), at(t, "bz"), at(t, "dy")
     bk = round(bz, 3)
     if bk not in bcache: bcache = {bk: backdrop(bz)}
     canvas = bcache[bk].copy()
@@ -114,18 +138,16 @@ for i in range(n):
                 b = cv2.warpAffine(b, np.float32([[bz, 0, W / 2 * (1 - bz)], [0, bz, H * .42 * (1 - bz)]]), (W, H), flags=cv2.INTER_LINEAR)
             a = b[..., 3:4] / 255; canvas = canvas * (1 - a) + b[..., :3] * a
     if gcap is None: m = finish(smooth_mask(i))
-    M = np.float32([[s, 0, W / 2 * (1 - s) + dx], [0, s, H * (1 - s)]])                 # bottom-anchored
-    pf = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
-    pf = pf * np.array(cfg.get("person_tint", [1.0, 1.0, 1.0]), np.float32)   # BGR gain to match the studio light
-    pm = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR)
-    sh = cv2.GaussianBlur(cv2.warpAffine(pm, np.float32([[1, 0, 18], [0, 1, 14]]), (W, H)), (61, 61), 0)[..., None] * .22   # soft shadow
-    canvas = canvas * (1 - sh)
-    for o in outl:
-        if o["start"] <= t <= o["end"]:
-            w = o.get("width", 7) + (int(t * 8) % 3 if o.get("boil", True) else 0)
-            k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * w + 1, 2 * w + 1))
-            ring = cv2.GaussianBlur(cv2.dilate(np.clip((pm - .3) / .4, 0, 1), k), (3, 3), 0)[..., None]   # smooth (anti-aliased) outline
-            canvas = canvas * (1 - ring) + np.array(o.get("color", [13, 13, 13])[::-1], np.float32) * ring
-    canvas = canvas * (1 - pm[..., None]) + pf * pm[..., None]
+    for c in CLONES:                                # clones of him, drawn behind the main person
+        if not (c["start"] <= t <= c["end"]): continue
+        j = int(np.clip(i + round(c.get("offset", 0) * FPS), 0, len(GLOW) - 1))
+        ca, cg = chroma(cv2.resize(GLOW[j], (W, H), interpolation=cv2.INTER_CUBIC))
+        fa = min(1, (t - c["start"]) / .25, (c["end"] - t) / .3)
+        cdx = c["dx"]
+        if "dx2" in c and t >= c.get("t2", c["end"]):   # slide away (e.g. "customer chala gaya")
+            q = np.clip((t - c["t2"]) / max(.01, c["end"] - c["t2"]), 0, 1); cdx = c["dx"] + (c["dx2"] - c["dx"]) * q * q
+        cs = c["s"] * (.85 + .15 * min(1, (t - c["start"]) / .25))
+        canvas = person(canvas, cg, ca, cs, cdx, c.get("dy", 0), t, fa * c.get("opacity", 1))
+    canvas = person(canvas, f, m, s, dx, dy, t, 1.0)
     enc.stdin.write(np.clip(canvas, 0, 255).astype(np.uint8).tobytes())
 enc.stdin.close(); enc.wait(); print("ok", out, n)

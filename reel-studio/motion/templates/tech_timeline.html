@@ -16,6 +16,7 @@
      data-boil="amp" on any element: hand-drawn jitter (re-drawn 8x per second)
      Inside any html: <span data-count data-from="0" data-to="7" data-suffix="x" data-t0="22.2" data-dur="1.2"></span>
                       <div data-bar data-to="100" data-t0=".." data-dur=".."></div>   (width %)
+                      <div data-fall="700" data-t0="0" data-y0="-200" data-rot="90" style="position:absolute;left:..">💸</div>  falls
                       any element with data-in="<t>" fades/slides in at that time. -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:ISerif;src:url(../../fonts/InstrumentSerif-Italic.woff2)}
@@ -81,6 +82,8 @@ function inner(d, t) {
   const fr = Math.floor(t * 8);
   d.querySelectorAll('[data-boil]').forEach((x, i) => { const r = n => { const v = Math.sin((fr + 1) * 12.9898 + (i + 1) * 78.233 + n * 37.7) * 43758.5453; return v - Math.floor(v) - .5; };
     const A = +x.dataset.boil || 3; x.style.transform = `translate(${r(1) * A}px,${r(2) * A}px) rotate(${r(3) * A * .6}deg)`; });
+  d.querySelectorAll('[data-fall]').forEach(x => { const dt = t - (+x.dataset.t0 || 0);   // falling items (money rain): px/s, sway, spin
+    x.style.transform = `translate(${Math.sin(dt * (+x.dataset.sw || 2) + (+x.dataset.ph || 0)) * 24}px,${(+x.dataset.y0 || -200) + dt * +x.dataset.fall}px) rotate(${(+x.dataset.r0 || 0) + dt * (+x.dataset.rot || 90)}deg)`; });
   d.querySelectorAll('[data-count]').forEach(s => {
     const p = eo(cl((t - +s.dataset.t0) / +(s.dataset.dur || 1)));
     const v = +s.dataset.from + (+s.dataset.to - +s.dataset.from) * p;
