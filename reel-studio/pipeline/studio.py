@@ -6,7 +6,7 @@ usage: studio.py in.mp4 out.mp4 studio.json
 studio.json: {"bg":["#f5f3ef","#d9d5cd"], "back":"back.mov" (optional, starts at 0),
   "keys":[{"t":0,"s":0.86,"dx":0,"bz":1.0}, ...],   # s = person scale (bottom anchored), dx px, bz = backdrop zoom (vertigo)
   "outlines":[{"start":..,"end":..,"color":[13,13,13],"width":7}], "drop_hue":[38,135], "person_tint":[b,g,r],
-  "temporal":5, "cuts":[clip join times]}"""
+  "temporal":5, "cuts":[clip join times], "matte":"green.mp4" (green-screen copy of in.mp4 -> chroma key instead of AI mask)}"""
 import sys, json, subprocess, numpy as np, cv2
 from rembg import new_session, remove
 from PIL import Image
@@ -65,8 +65,16 @@ if cfg.get("back"):
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
 cap = cv2.VideoCapture(src); bcache = {}
-MS = np.zeros((n, 960, 540), np.uint8); frames_ok = 0
-for i in range(n):                                 # pass 1: raw masks
+GREEN = cfg.get("matte")                           # green-screen version of the same edit (e.g. Canva bg remover): chroma key, no AI mask
+def chroma(gf):
+    g = gf.astype(np.float32); B, G, R = g[..., 0], g[..., 1], g[..., 2]
+    a = 1 - np.clip((G - np.maximum(R, B) - 25) / 70, 0, 1)                    # green-ness -> alpha
+    a = cv2.GaussianBlur(a, (3, 3), 0)
+    band = cv2.dilate((a < .99).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0   # despill only near the edge
+    g[..., 1] = np.where(band, np.minimum(G, np.maximum(R, B)), G)
+    return a, g
+MS = np.zeros((1 if GREEN else n, 960, 540), np.uint8); frames_ok = n if GREEN else 0
+for i in range(0 if GREEN else n):                 # pass 1: raw masks (AI mode only)
     ok, f = cap.read()
     if not ok: break
     MS[i] = np.clip(mask(f) * 255, 0, 255).astype(np.uint8); frames_ok = i + 1
@@ -80,9 +88,14 @@ def smooth_mask(i):
         if i < c < b: b = c
     return np.median(MS[a:b], axis=0).astype(np.float32) / 255
 outl = cfg.get("outlines", [])
+gcap = cv2.VideoCapture(GREEN) if GREEN else None; glast = None
 for i in range(n):
     ok, f = cap.read()
     if not ok: break
+    if gcap is not None:
+        gok, gf = gcap.read()
+        if gok: glast = cv2.resize(gf, (W, H)) if gf.shape[:2] != (H, W) else gf
+        m, f = chroma(glast)
     t = i / FPS
     s, dx, bz = at(t, "s"), at(t, "dx"), at(t, "bz")
     bk = round(bz, 3)
@@ -95,7 +108,7 @@ for i in range(n):
             if abs(bz - 1) > 1e-3:                       # back layer zooms with the backdrop (vertigo)
                 b = cv2.warpAffine(b, np.float32([[bz, 0, W / 2 * (1 - bz)], [0, bz, H * .42 * (1 - bz)]]), (W, H), flags=cv2.INTER_LINEAR)
             a = b[..., 3:4] / 255; canvas = canvas * (1 - a) + b[..., :3] * a
-    m = finish(smooth_mask(i))
+    if gcap is None: m = finish(smooth_mask(i))
     M = np.float32([[s, 0, W / 2 * (1 - s) + dx], [0, s, H * (1 - s)]])                 # bottom-anchored
     pf = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     pf = pf * np.array(cfg.get("person_tint", [1.0, 1.0, 1.0]), np.float32)   # BGR gain to match the studio light
