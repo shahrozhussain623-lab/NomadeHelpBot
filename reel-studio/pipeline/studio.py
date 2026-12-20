@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Put the person on a clean studio backdrop (reference-reel look): rembg cut-out per frame,
+off-white radial backdrop, soft shadow, graphics BEHIND him (back layer) and person moves
+(scale / side shift / vertigo) on a synthetic set — no zoom-crop limits.
+usage: studio.py in.mp4 out.mp4 studio.json
+studio.json: {"bg":["#f5f3ef","#d9d5cd"], "back":"back.mov" (optional, starts at 0),
+  "keys":[{"t":0,"s":0.86,"dx":0,"bz":1.0}, ...],   # s = person scale (bottom anchored), dx px, bz = backdrop zoom (vertigo)
+  "outlines":[{"start":..,"end":..,"color":[13,13,13],"width":7}], "drop_hue":[38,135], "person_tint":[b,g,r]}"""
+import sys, json, subprocess, numpy as np, cv2
+from rembg import new_session, remove
+from PIL import Image
+W, H, FPS = 1080, 1920, 30
+src, out, cfg = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3]))
+keys = sorted(cfg["keys"], key=lambda k: k["t"])
+dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]))
+n = int(dur * FPS)
+ss = lambda x: x * x * (3 - 2 * x)
+def at(t, k):
+    if t <= keys[0]["t"]: return keys[0].get(k, 1.0 if k in ("s", "bz") else 0)
+    for a, b in zip(keys, keys[1:]):
+        if a["t"] <= t <= b["t"]:
+            p = ss((t - a["t"]) / max(1e-6, b["t"] - a["t"]))
+            va, vb = a.get(k, 1.0 if k in ("s", "bz") else 0), b.get(k, 1.0 if k in ("s", "bz") else 0)
+            return va + (vb - va) * p
+    return keys[-1].get(k, 1.0 if k in ("s", "bz") else 0)
+hx = lambda c: np.array([int(c[i:i + 2], 16) for i in (5, 3, 1)], np.float32)   # #rrggbb -> BGR
+c1, c2 = hx(cfg.get("bg", ["#f5f3ef", "#d9d5cd"])[0]), hx(cfg.get("bg", ["#f5f3ef", "#d9d5cd"])[1])
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+def backdrop(bz):
+    r = np.sqrt(((xx - W / 2) / (W * .75 / bz)) ** 2 + ((yy - H * .42) / (H * .62 / bz)) ** 2)
+    r = np.clip(r, 0, 1)[..., None]
+    img = c1 * (1 - r) + c2 * r
+    floor = np.clip((yy - H * .78) / (H * .22), 0, 1)[..., None] * .06      # slightly darker floor
+    return img * (1 - floor)
+sess = new_session("u2net_human_seg")
+DROP = cfg.get("drop_hue")   # e.g. [38,135] (OpenCV hue 0-180) to cut leaves/sky that the model glues to him
+def mask(img):
+    sm = Image.fromarray(cv2.cvtColor(cv2.resize(img, (540, 960)), cv2.COLOR_BGR2RGB))
+    m = np.asarray(remove(sm, session=sess, only_mask=True), np.float32) / 255
+    if DROP:                                       # plants/sky stuck to him: drop green-cyan-blue pixels (skin/shirt are warm hues)
+        hsv = cv2.cvtColor(np.asarray(sm)[..., ::-1], cv2.COLOR_BGR2HSV); h, s_, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+        lf = cv2.morphologyEx(((h >= DROP[0]) & (h <= DROP[1]) & (s_ > 35) & (v > 70)).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+        m = m * (1 - cv2.GaussianBlur(lf.astype(np.float32), (5, 5), 0))
+    b = cv2.morphologyEx((m > .35).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    nlab, lab, st, _ = cv2.connectedComponentsWithStats(b)
+    if nlab > 1:                                   # keep only the person (largest blob): no leaf/background leaks
+        keep = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); m = m * cv2.dilate((lab == keep).astype(np.uint8), np.ones((9, 9), np.uint8))
+    m = cv2.resize(m, (W, H)); m = np.clip((m - .08) / .84, 0, 1)
+    return cv2.GaussianBlur(m, (3, 3), 0)
+back = None
+if cfg.get("back"):
+    back = subprocess.Popen(["ffmpeg", "-v", "error", "-i", cfg["back"], "-f", "rawvideo", "-pix_fmt", "bgra", "-"], stdout=subprocess.PIPE, bufsize=W * H * 4)
+enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                        "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+cap = cv2.VideoCapture(src); bcache = {}
+outl = cfg.get("outlines", [])
+for i in range(n):
+    ok, f = cap.read()
+    if not ok: break
+    t = i / FPS
+    s, dx, bz = at(t, "s"), at(t, "dx"), at(t, "bz")
+    bk = round(bz, 3)
+    if bk not in bcache: bcache = {bk: backdrop(bz)}
+    canvas = bcache[bk].copy()
+    if back is not None:
+        raw = back.stdout.read(W * H * 4)
+        if len(raw) == W * H * 4:
+            b = np.frombuffer(raw, np.uint8).reshape(H, W, 4).astype(np.float32)
+            if abs(bz - 1) > 1e-3:                       # back layer zooms with the backdrop (vertigo)
+                b = cv2.warpAffine(b, np.float32([[bz, 0, W / 2 * (1 - bz)], [0, bz, H * .42 * (1 - bz)]]), (W, H), flags=cv2.INTER_LINEAR)
+            a = b[..., 3:4] / 255; canvas = canvas * (1 - a) + b[..., :3] * a
+    m = mask(f)
+    M = np.float32([[s, 0, W / 2 * (1 - s) + dx], [0, s, H * (1 - s)]])                 # bottom-anchored
+    pf = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    pf = pf * np.array(cfg.get("person_tint", [1.0, 1.0, 1.0]), np.float32)   # BGR gain to match the studio light
+    pm = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR)
+    sh = cv2.GaussianBlur(cv2.warpAffine(pm, np.float32([[1, 0, 18], [0, 1, 14]]), (W, H)), (61, 61), 0)[..., None] * .22   # soft shadow
+    canvas = canvas * (1 - sh)
+    for o in outl:
+        if o["start"] <= t <= o["end"]:
+            w = o.get("width", 7) + int(t * 8) % 3
+            k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * w + 1, 2 * w + 1))
+            ring = (cv2.dilate((pm > .5).astype(np.uint8), k) > 0) & ~(pm > .5)
+            canvas[ring] = np.array(o.get("color", [13, 13, 13])[::-1], np.float32)
+    canvas = canvas * (1 - pm[..., None]) + pf * pm[..., None]
+    enc.stdin.write(np.clip(canvas, 0, 255).astype(np.uint8).tobytes())
+enc.stdin.close(); enc.wait(); print("ok", out, n)

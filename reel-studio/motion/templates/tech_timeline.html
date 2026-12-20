@@ -4,8 +4,8 @@
      words + big bold Inter key word with blur-in), dark-glass UI cards, a phone mockup with changing
      screens, full-screen dark "tech" panels, counters, and a CTA pill. Brand look: dark navy glass +
      electric blue (#2F7BFF) / cyan (#3DE0FF); red (#FF4D5E) only for loss/warning.
-     PARAMS: { events:[ ... ], theme?:{blue,cyan,red,green,yellow,glow,line} }  (platform colours: Google/Meta/TikTok…)   times in seconds on the video timeline
-       {type:"kt", start,end, lead, key, keyAt, leadAt?, chip?:"blue"|"red"|"green"|"yellow", y?, size?, align?:"left"|"right"}
+     PARAMS: { events:[ ... ], theme?:{blue,cyan,red,green,yellow,glow,line}, css?:"extra css" }  (platform colours: Google/Meta/TikTok…)   times in seconds on the video timeline
+       {type:"kt", start,end, lead, key, keyAt, leadAt?, chip?:"blue"|"red"|"green"|"yellow", y?, size?, align?:"left"|"right", cls?}
        {type:"card", start,end, x,y,w, html, from?:"left"|"right"|"up"}
        {type:"phone", start,end, x,y, scale?, screens:[{at, html}]}
        {type:"panel", start,end, html}
@@ -50,6 +50,7 @@ html,body{margin:0;background:transparent;overflow:hidden;width:1080px;height:19
 const P = Object.assign({events:[]}, window.PARAMS);
 // optional platform/brand theme: {blue,cyan,red,green,yellow,glow,line}
 for (const [k, v] of Object.entries(P.theme || {})) document.documentElement.style.setProperty('--' + k, v);
+if (P.css) { const st = document.createElement('style'); st.textContent = P.css; document.head.appendChild(st); }   // extra CSS (e.g. light-studio kinetic type)
 const root = document.getElementById('root');
 const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - x, 3);
 const back = t => { const k = 1.6; return 1 + (k + 1) * Math.pow(t - 1, 3) + k * Math.pow(t - 1, 2); };
@@ -57,6 +58,7 @@ const els = P.events.map(e => {
   const d = document.createElement('div'); d.className = 'ev ' + (e.type === 'phone' ? 'ph' : e.type);
   if (e.type === 'kt') {
     d.style.top = (e.y || 300) + 'px';
+    if (e.cls) d.className += ' ' + e.cls;
     if (e.align === 'left') Object.assign(d.style, {left: '40px', width: '520px', textAlign: 'left'});
     if (e.align === 'right') Object.assign(d.style, {left: '520px', width: '520px', textAlign: 'right'});
     const lead = (e.lead || '').split(' ').filter(Boolean).map(w => `<span>${w}</span>`).join(' ');
