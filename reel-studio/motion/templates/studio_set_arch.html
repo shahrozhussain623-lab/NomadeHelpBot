@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+.wall{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 38%,#efe6da 0%,#e4d6c5 55%,#cfbda8 100%)}
+.arch{position:absolute;left:150px;top:230px;width:780px;height:1700px;border-radius:390px 390px 0 0;
+  background:linear-gradient(180deg,#e2d2bf 0%,#d8c6b1 100%);box-shadow:inset 0 30px 60px rgba(120,90,60,.18),inset 0 -10px 40px rgba(255,255,255,.15)}
+.arch2{position:absolute;left:150px;top:230px;width:780px;height:1700px;border-radius:390px 390px 0 0;border:2px solid rgba(255,255,255,.35)}
+.floor{position:absolute;left:0;right:0;top:1500px;bottom:0;background:linear-gradient(180deg,#d6c4ae 0%,#c8b49d 100%)}
+.sweep{position:absolute;left:-200px;right:-200px;top:1420px;height:200px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(110,80,50,.10));filter:blur(20px)}
+.win{position:absolute;left:-120px;top:120px;width:520px;height:1300px;transform:skewX(-14deg);
+  background:repeating-linear-gradient(90deg,rgba(255,246,228,.55) 0 110px,rgba(0,0,0,0) 110px 135px);filter:blur(14px);opacity:.75;mix-blend-mode:screen}
+.leaf{position:absolute;right:-60px;top:260px;width:420px;height:900px;filter:blur(10px);opacity:.16}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(70,50,30,.22) 100%)}
+.grain{position:absolute;inset:0;opacity:.05;background-image:repeating-radial-gradient(circle at 17% 32%,#000 0 1px,transparent 1px 3px)}
+</style></head><body>
+<div class="wall"></div><div class="win"></div><div class="arch"></div><div class="arch2"></div>
+<svg class="leaf" viewBox="0 0 420 900"><g fill="#3b2a18">
+<path d="M210 900 C200 600 220 300 260 60" stroke="#3b2a18" stroke-width="10" fill="none"/>
+<ellipse cx="300" cy="140" rx="110" ry="38" transform="rotate(-30 300 140)"/><ellipse cx="150" cy="250" rx="120" ry="40" transform="rotate(25 150 250)"/>
+<ellipse cx="320" cy="360" rx="120" ry="40" transform="rotate(-20 320 360)"/><ellipse cx="130" cy="480" rx="130" ry="42" transform="rotate(30 130 480)"/>
+<ellipse cx="310" cy="600" rx="120" ry="40" transform="rotate(-25 310 600)"/></g></svg>
+<div class="vig"></div><div class="grain"></div>
+<script>window.seek=()=>{}</script></body></html>

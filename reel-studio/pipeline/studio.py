@@ -6,7 +6,8 @@ usage: studio.py in.mp4 out.mp4 studio.json
 studio.json: {"bg":["#f5f3ef","#d9d5cd"], "back":"back.mov" (optional, starts at 0),
   "keys":[{"t":0,"s":0.86,"dx":0,"bz":1.0}, ...],   # s = person scale (bottom anchored), dx px, bz = backdrop zoom (vertigo)
   "outlines":[{"start":..,"end":..,"color":[13,13,13],"width":7}], "drop_hue":[38,135], "person_tint":[b,g,r],
-  "temporal":5, "cuts":[clip join times], "matte":"green.mp4" (green-screen copy of in.mp4 -> chroma key instead of AI mask)}"""
+  "temporal":5, "cuts":[clip join times], "flat":true (plain colour = bg[0]), "bg_image":"set.png", outline "boil":false,
+  "matte":"green.mp4" (green-screen copy of in.mp4 -> chroma key instead of AI mask)}"""
 import sys, json, subprocess, numpy as np, cv2
 from rembg import new_session, remove
 from PIL import Image
@@ -27,7 +28,11 @@ def at(t, k):
 hx = lambda c: np.array([int(c[i:i + 2], 16) for i in (5, 3, 1)], np.float32)   # #rrggbb -> BGR
 c1, c2 = hx(cfg.get("bg", ["#f5f3ef", "#d9d5cd"])[0]), hx(cfg.get("bg", ["#f5f3ef", "#d9d5cd"])[1])
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+BGI = cv2.resize(cv2.imread(cfg["bg_image"]), (W, H)).astype(np.float32) if cfg.get("bg_image") else None   # designed studio set (png/jpg)
 def backdrop(bz):
+    if BGI is not None:
+        return cv2.warpAffine(BGI, np.float32([[bz, 0, W / 2 * (1 - bz)], [0, bz, H * .42 * (1 - bz)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if cfg.get("flat"): return np.ones((H, W, 3), np.float32) * c1          # plain single-colour background
     r = np.sqrt(((xx - W / 2) / (W * .75 / bz)) ** 2 + ((yy - H * .42) / (H * .62 / bz)) ** 2)
     r = np.clip(r, 0, 1)[..., None]
     img = c1 * (1 - r) + c2 * r
@@ -117,10 +122,10 @@ for i in range(n):
     canvas = canvas * (1 - sh)
     for o in outl:
         if o["start"] <= t <= o["end"]:
-            w = o.get("width", 7) + int(t * 8) % 3
+            w = o.get("width", 7) + (int(t * 8) % 3 if o.get("boil", True) else 0)
             k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * w + 1, 2 * w + 1))
-            ring = (cv2.dilate((pm > .5).astype(np.uint8), k) > 0) & ~(pm > .5)
-            canvas[ring] = np.array(o.get("color", [13, 13, 13])[::-1], np.float32)
+            ring = cv2.GaussianBlur(cv2.dilate(np.clip((pm - .3) / .4, 0, 1), k), (3, 3), 0)[..., None]   # smooth (anti-aliased) outline
+            canvas = canvas * (1 - ring) + np.array(o.get("color", [13, 13, 13])[::-1], np.float32) * ring
     canvas = canvas * (1 - pm[..., None]) + pf * pm[..., None]
     enc.stdin.write(np.clip(canvas, 0, 255).astype(np.uint8).tobytes())
 enc.stdin.close(); enc.wait(); print("ok", out, n)
