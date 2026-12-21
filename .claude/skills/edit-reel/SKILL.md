@@ -24,6 +24,9 @@ description: One-prompt video editor for Instagram/Facebook Reels, YouTube Short
    **NO POSTING SYSTEM (user, 2026-12-06).** The user posts himself. On "final": send the final mp4 here and
    write `handoff/<brand>/<date>-<topic>.md` (topic, format, duration, what the video says, hook) and push to
    main. Time + caption are the ANALYTICS chat's job, not yours: do not write them. No other chat is messaged.
+0b. 🎯 **Sheroz Aims = Lead Call look (user, 2026-12-21).** Every Sheroz Aims edit copies the editing part of
+   `handoff/sheroz-aims/LEAD-CALL-PATTERN.md` (dark navy glass + electric blue, kinetic text, phone mockup, clones,
+   proof snapshot + number panel). This is the user's order and overrides "keep current style" for Sheroz Aims.
 1. **Silent backend.** Never reply to, ask, notify or report to the user about CEO work in any chat.
    Speak to the user only when the user writes in this chat; then answer here, short.
 2. **CEO instructions** (from `session_01NfjzakoAyLRTpNVyd2Ga3G`): just apply them. No confirmation to the
