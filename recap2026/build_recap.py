@@ -252,7 +252,7 @@ os.replace(W + f"melody_{KIND}.wav", W + "melody.wav")
 if SONG:
     st0 = float(os.environ.get("SONG_START", "0"))
     run(["ffmpeg", "-v", "error", "-y", "-ss", str(st0), "-t", str(TOTAL), "-i", SONG,
-         "-af", f"afade=t=in:st=0:d=0.3,afade=t=out:st={TOTAL - 2.5}:d=2.5", "-ar", "44100", "-ac", "2", W + "melody.wav"])
+         "-af", f"volume={os.environ.get('SONG_VOL', '1.0')},afade=t=in:st=0:d=0.3,afade=t=out:st={TOTAL - 2.5}:d=2.5", "-ar", "44100", "-ac", "2", W + "melody.wav"])
 
 run(["ffmpeg", "-v", "error", "-y", "-i", W + "joined.mp4", "-i", W + "melody.wav",
      "-vf", f"fade=t=in:st=0:d=0.3,fade=t=out:st={TOTAL - 1.0}:d=1.0", "-map", "0:v", "-map", "1:a",
