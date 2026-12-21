@@ -65,7 +65,14 @@ for _ in range(50):  # avoid two photos back to back
     if not bad: break
     i = bad[0]; j = random.Random(i).randrange(len(_mid)); _mid[i], _mid[j] = _mid[j], _mid[i]
 SHOTS = SHOTS[:_a] + _mid + SHOTS[_b:]
-INTRO = 5 * BEAT  # "2026" reveal
+SONG = os.environ.get("SONG")          # optional real song as background
+if SONG:
+    UNIT = float(os.environ.get("UNIT", "0.3517"))   # half a beat of the song
+    SHOTS = [(f, ss, max(2, round(b * BEAT / UNIT)), sp) for f, ss, b, sp in SHOTS]
+    INTRO = 8 * UNIT
+    BEAT = UNIT
+else:
+    INTRO = 5 * BEAT  # "2026" reveal
 
 def run(cmd):
     subprocess.run(cmd, check=True)
@@ -242,6 +249,10 @@ for kind in ("piano", "pad"):
     finish(melody(kind), W + f"melody_{kind}.wav")
 KIND = os.environ.get("MELODY", "piano")
 os.replace(W + f"melody_{KIND}.wav", W + "melody.wav")
+if SONG:
+    st0 = float(os.environ.get("SONG_START", "0"))
+    run(["ffmpeg", "-v", "error", "-y", "-ss", str(st0), "-t", str(TOTAL), "-i", SONG,
+         "-af", f"afade=t=in:st=0:d=0.3,afade=t=out:st={TOTAL - 2.5}:d=2.5", "-ar", "44100", "-ac", "2", W + "melody.wav"])
 
 run(["ffmpeg", "-v", "error", "-y", "-i", W + "joined.mp4", "-i", W + "melody.wav",
      "-vf", f"fade=t=in:st=0:d=0.3,fade=t=out:st={TOTAL - 1.0}:d=1.0", "-map", "0:v", "-map", "1:a",
