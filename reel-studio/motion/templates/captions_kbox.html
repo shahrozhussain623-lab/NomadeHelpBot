@@ -5,7 +5,7 @@
      boxes cycling yellow / aqua / pink, slight tilt, bounce-in.
      Used by reel.py when captions.look = "kbox".
      PARAMS: words [{word,start,end,emphasis?}], max_words, max_gap, size, key_size, center_y (px),
-             box_colors [..] -->
+             box_colors [..], key_text? (keyword text colour, default #111) -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
   html,body{margin:0;background:transparent;overflow:hidden}
   #c{position:absolute;left:50%;transform:translate(-50%,-50%);width:92%;text-align:center;
@@ -38,7 +38,7 @@ window.seek = t => {
     if (gi >= 0) groups[gi].forEach((w, i) => {
       const s = document.createElement('span');
       s.textContent = w.emphasis ? w.word.toUpperCase() : w.word;
-      if (w.emphasis) { s.className = 'k'; s.style.background = keyColor.get(w); s.style.fontSize = P.key_size + 'px'; }
+      if (w.emphasis) { s.className = 'k'; s.style.background = keyColor.get(w); s.style.fontSize = P.key_size + 'px'; if (P.key_text) s.style.color = P.key_text; }
       else { s.className = 'w'; s.style.fontSize = P.size + 'px'; }
       c.appendChild(s); els.push([s, w, i]);
     });
