@@ -45,17 +45,36 @@ def swoosh(path, dur, rising):
         w.writeframes((st * 32767).astype("<i2").tobytes())
 
 
+def make_whoosh(path, dur, f_lo, f_hi, peak_at=0.5):
+    """Swept band-pass noise (STFT shaping), normalised to -3 dB peak. The loudest point is at peak_at*dur."""
+    import wave
+    import numpy as np
+    rng, n, win, hop = np.random.default_rng(3), int(dur * SR), 1024, 256
+    noise, w = rng.standard_normal(n + 2 * win), np.hanning(win)
+    out, f = np.zeros(n + 2 * win), np.fft.rfftfreq(win, 1 / SR)
+    for i in range(0, n + win, hop):
+        t = min(1.0, max(0.0, (i - win / 2) / n))
+        up = t / peak_at if t < peak_at else (1 - t) / (1 - peak_at)          # 0 -> 1 -> 0
+        fc = f_lo * (f_hi / f_lo) ** up
+        band = np.exp(-(np.log2(np.maximum(f, 1) / fc) ** 2) / (2 * 0.75 ** 2))
+        out[i:i + win] += np.fft.irfft(np.fft.rfft(noise[i:i + win] * w) * band) * w * (up ** 1.6)
+    y = out[win // 2:win // 2 + n]
+    fade = int(0.02 * SR); y[:fade] *= np.linspace(0, 1, fade); y[-fade:] *= np.linspace(1, 0, fade)
+    y = y / np.abs(y).max() * 10 ** (-3 / 20)
+    with wave.open(path, "wb") as o:
+        o.setnchannels(1); o.setsampwidth(2); o.setframerate(int(SR)); o.writeframes((y * 32767).astype("<i2").tobytes())
+
+
 def main(root):
     sfx, music = os.path.join(root, "sfx"), os.path.join(root, "music")
     os.makedirs(sfx, exist_ok=True)
     os.makedirs(music, exist_ok=True)
-    # whoosh: band-passed noise sweeping up then down
-    ff(f"{sfx}/whoosh.wav", f"anoisesrc=c=pink:r={SR}:d=0.45",
-       "bandpass=f=1200:w=900,volume='sin(PI*t/0.45)^2*3':eval=frame,"
-       "afade=t=out:st=0.35:d=0.1")
+    # whoosh: airy noise whose pitch sweeps up then down (peak -3 dB, so a -10..-15 dB mix gain is clearly heard)
+    make_whoosh(f"{sfx}/whoosh.wav", 0.55, 350, 3800)
+    make_whoosh(f"{sfx}/swipe.wav", 0.32, 900, 6000)   # short, light one for small text/card changes
     # pop: short pitched blip
     ff(f"{sfx}/pop.wav", f"sine=f=880:r={SR}:d=0.09",
-       "volume='exp(-t*45)*1.5':eval=frame,vibrato=f=30:d=0.4")
+       "volume='exp(-t*45)*1.5':eval=frame,vibrato=f=30:d=0.4,volume=13dB")
     # ding: bell-like with harmonics
     ff(f"{sfx}/ding.wav",
        f"aevalsrc='0.6*sin(2*PI*1320*t)*exp(-4*t)+0.3*sin(2*PI*2640*t)*exp(-6*t)"
