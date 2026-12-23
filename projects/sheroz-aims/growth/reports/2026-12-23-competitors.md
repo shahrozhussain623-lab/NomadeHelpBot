@@ -57,12 +57,32 @@ Short se kitna guna. Hadd: yeh YouTube hai, Instagram nahi; views round hain; ku
 - Kisi creator ka jumla, misaal, tarteeb ya thumbnail copy nahi. Sirf upar wala tareeqa, apni Pakistani misaal aur apne asli source ke saath.
 - Ek reel = ek tareeqa. "Ghalti" kaho to kaun si aur kitne ka nuqsaan, seedha pehle jumle mein.
 
+# Pakistani creators — kis ko look up karna hai (23 Dec 2026)
+Data: YouTube Shorts (har ek ke 48 tak) aur RaisPerhar ka TikTok (80 videos, 25 Nov–20 Dec). Instagram data kisi ka nahi mila.
+"Usama Khan" = @AdtalksbyUsamaKhan maana gaya hai; user confirm kare.
+
+| Creator | Kaam | YouTube | Match |
+|---|---|---|---|
+| Sohaib Ali, @raisperhar | Meta ads + ecommerce, Urdu, akela | 78.2K | Sab se zyada: topic |
+| Usama Khan, @AdtalksbyUsamaKhan | Ads + brand kahaniyan, Urdu | 5.71K | Andaaz aur impression |
+| Summia Jamshed | Shopify, Facebook ads, AI | 110K | Aadha: tools zyada |
+| Shoaib Ahmed Baig | Business motivation | 244K | Kam |
+| Ecommerce with Awais, Hafiz Ahmed, Enablers, eCommerceWala | Gaariyan, celebrity podcast, courses | 132K–983K | Nahi |
+
+RaisPerhar TikTok (darmiyana 3,016): Returns 39.8K (13.2x, 36 s, 290 saves) · Meta ne masla theek kiya 14.7K (4.9x, 44 s, 587 saves) ·
+No sales, 2 wajahen 14.5K (4.8x, 67 s) · Quality leads nahi aa rahi 7.4K (2.5x, 52 s) · Discount strategy nahi 7.4K (2.5x, 37 s).
+Sab se bari (77.3K, 14 s) ka caption khali hai, topic maloom nahi.
+Usama Khan Shorts (darmiyana 979): Chinese bamboo 9.7K · Steve Jobs 8K · Netflix ki awaaz 6K · Coca-Cola 4.2K · TUC + Talha Anjum 4K.
+Neeche: Rapid Fire 177, "Success takes time" 193, work-life balance 225.
+
+**Faisla:** topic RaisPerhar jaisa, andaaz Usama Khan jaisa, look Lead Call wala. Jumle, misaalein aur tarteeb apni.
+
 ## Plan (user approve kare to Scripting/Editing ko)
-| Din | Topic | Tareeqa |
+| Din | Topic | Kis ka tareeqa |
 |---|---|---|
-| 25 Dec | Kapre online bechte ho? Ad mein yeh ek cheez pehle dikhao | Ek product |
-| 27 Dec | 3 nayi Meta Ads tabdeeliyan (Scripting official source se verify kare) | Nayi cheez + ginti |
+| 25 Dec | Har mahine discount: customer poori qeemat par kyun nahi leta | RaisPerhar (discount) |
+| 27 Dec | COD parcel wapas: ek order ka asli nuqsaan kitna | RaisPerhar (returns) |
 | 29 Dec | Landing Page (tayyar) | Apni |
-| 1 Jan | COD parcel wapas: ek order ka asli nuqsaan kitna | Nuqsaan + number |
-| 3 Jan | Do dukaanein, ek hi cheez, do qeematein | Brand kahani |
-| 5 Jan | 3 AI tools jo chhoti dukaan ka roz ka kaam karein | AI tool |
+| 1 Jan | Ek Pakistani brand ki asli kahani (Scripting source verify kare) | Usama Khan |
+| 3 Jan | Leads aati hain, khareedta koi nahi | RaisPerhar (quality leads) + apni Lead Call |
+| 5 Jan | Meta ki ek nayi tabdeeli (official source) | RaisPerhar (Meta update) |
