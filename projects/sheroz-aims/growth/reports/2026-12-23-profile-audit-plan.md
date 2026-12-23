@@ -29,7 +29,7 @@ Business owners ke liye Meta, Google, TikTok Ads
 - **Category:** "Digital creator" ya "Marketing consultant" jaisi, profile par nazar aaye
 - **Profile picture:** sirf chehra aur kandhe, seedhi nazar, halki muskurahat, saaf ek rang ka background, chehra
   dairay ka ~70%. Text ya logo nahi. IG aur FB par ek hi tasveer.
-- **Pinned 3:** Lead Call, Customer Gaya, "Main Sheroz hoon" (26 Dec wali static). Six Flags reel pinned ho to unpin (2 Dec ko thi).
+- **Pinned 3:** Lead Call, Customer Gaya, "Main Sheroz hoon" (24 Dec wali static). Six Flags reel pinned ho to unpin (2 Dec ko thi).
 - **Purani off-niche posts** (Ramadan, Madina, Six Flags): Archive karein, delete nahi.
 - **Highlights (is tarteeb mein):** Shuru Yahan · Free Tips · Sawal Jawab · Results (sirf asli, client ki ijazat se) · Contact
 - **Facebook Page:** wahi picture, bio aur WhatsApp button; doston ko Page follow ki dawat.
@@ -44,25 +44,22 @@ Spelling:
 - 2 Metrics (24 Nov): `Sirf 2 metrics matter karte hain`
 - Boost Post (9 Dec): `Warna paisa jayega aur order bhi nahi aayega.`
 
-## 4. Plan: 24 Dec – 5 Jan (sab posts raat 8:00 PM PKT)
-6 reels, 3 carousels, 2 static, roz stories. Waqt kam ho to pehle reels aur stories.
-Carousel/static ka is account par koi purana data nahi: yeh test hai, 5 Jan ke baad saves/shares dekh kar faisla.
+## 4. Plan: 24 Dec – 5 Jan (raat 8:00 PM PKT) — CHHOTA KIYA GAYA (user, 23 Dec)
+User ne rozana posting aur sawal box par aitraaz kiya, aur woh sahi hai: 32 followers, story replies 0, aur rozana
+posting ke haq mein is account ka koi data nahi. 6 reels, 1 static, 1 carousel (test).
 
-| Din | Format | Topic | Maqsad |
-|---|---|---|---|
-| Jumeraat 24 Dec | Carousel | 5 aadatein jo customer bhagati hain | Saves |
-| Jumma 25 Dec | Reel (banani hai) | "Price?" ka jawab "inbox check karein" | Comments |
-| Hafta 26 Dec | Static, pin | Main Sheroz hoon | Follows |
-| Itwaar 27 Dec | Reel (banani hai) | "Soch kar batata hoon", phir follow-up nahi | Reach |
-| Peer 28 Dec | Carousel | Ad se pehle 7 cheezein (checklist) | Saves |
-| Mangal 29 Dec | Reel (tayyar) | Landing Page | DMs |
-| Budh 30 Dec | Carousel | 5 WhatsApp replies jo order bachate hain | Shares |
-| Jumeraat 31 Dec | Sirf stories | Saal ka aakhri sawal | Replies |
-| Jumma 1 Jan | Reel (banani hai) | COD order confirm nahi kiya, parcel wapas | Shares |
-| Hafta 2 Jan | Static | Opinion: ads nahi, jaldi reply | Comments |
-| Itwaar 3 Jan | Reel (banani hai) | Kharab review ignore kiya | Reach |
-| Peer 4 Jan | Sirf stories | Sawal Jawab | Replies |
-| Mangal 5 Jan | Reel (banani hai) | Stock khatam, ad chalta raha | Shares |
+| Din | Format | Topic |
+|---|---|---|
+| Jumeraat 24 Dec | Static, pin | Main Sheroz hoon |
+| Jumma 25 Dec | Reel (banani hai) | "Price?" ka jawab "inbox check karein" |
+| Itwaar 27 Dec | Reel (banani hai) | "Soch kar batata hoon", phir follow-up nahi |
+| Mangal 29 Dec | Reel (tayyar) | Landing Page |
+| Budh 30 Dec | Carousel (test) | 5 WhatsApp replies jo order bachate hain |
+| Jumma 1 Jan | Reel (banani hai) | COD order confirm nahi kiya, parcel wapas |
+| Itwaar 3 Jan | Reel (banani hai) | Kharab review ignore kiya |
+| Mangal 5 Jan | Reel (banani hai) | Stock khatam, ad chalta raha |
+
+Baqi carousels (5 aadatein, 7 cheezein) aur 2 Jan wali static: idea bank, abhi post nahi karni.
 
 ## 5. Reels: hook + caption (Lead Call pattern, 20–30 s)
 Har reel mein ek asli source ka number chahiye; Scripting source verify kare, number khud se na banaye.
@@ -113,7 +110,7 @@ Paisa phir bhi kat gaya.
 ```
 
 ## 6. Carousels: slides + caption
-**24 Dec — 5 aadatein jo customer bhagati hain**
+**Idea bank — 5 aadatein jo customer bhagati hain**
 1. Customer kyun chala jata hai? 5 chhoti aadatein
 2. Lead aayi, call agle din ki
 3. Price poochi, jawab mila "inbox check karein"
@@ -127,7 +124,7 @@ Aap se in mein se kaun si ghalti hoti hai?
 
 #SmallBusinessPakistan #OnlineBusinessPakistan #SalesTips #CustomerService #DigitalMarketingPakistan #SherozAims
 ```
-**28 Dec — Ad se pehle 7 cheezein**
+**Idea bank — Ad se pehle 7 cheezein**
 1. Ad chalane se pehle yeh 7 cheezein check karein
 2. Product stock mein hai?
 3. Price saaf likhi hai?
@@ -159,14 +156,14 @@ Us dost ko bhejein jo WhatsApp par bechta hai.
 ```
 
 ## 7. Static posts
-**26 Dec — pin karein.** Aap ki saaf photo + "Main Sheroz hoon. Ads ka paisa zaya hone se bachata hoon."
+**24 Dec — pin karein.** Aap ki saaf photo + "Main Sheroz hoon. Ads ka paisa zaya hone se bachata hoon."
 ```
 Aap ke ads ka paisa kahan ja raha hai? 👀
 Main yahan yahi dhoondta hoon. Apna business comment mein likhein.
 
 #PerformanceMarketing #MetaAdsPakistan #GoogleAdsPakistan #DigitalMarketingPakistan #OnlineBusinessPakistan #SherozAims
 ```
-**2 Jan.** "Aap ko zyada ads nahi, jaldi reply chahiye."
+**Idea bank (abhi post nahi).** "Aap ko zyada ads nahi, jaldi reply chahiye."
 ```
 Yeh baat bohat logon ko buri lagegi 👀
 Aap maante hain ya nahi? Comment mein likhein.
@@ -174,23 +171,10 @@ Aap maante hain ya nahi? Comment mein likhein.
 #OnlineBusinessPakistan #SmallBusinessPakistan #MetaAdsPakistan #SalesTips #DigitalMarketingPakistan #SherozAims
 ```
 
-## 8. Stories (roz 2–3; subah 1, post ke baad 1)
-| Din | Stories |
-|---|---|
-| 23 Dec | Aap ka chehra: "Main kaun hoon, kis ki madad karta hoon" → highlight Shuru Yahan · Sawal box: "Ads mein sab se bara masla?" |
-| 24 Dec | Poll: "Lead ko kab call karte hain? Foran / Baad mein" · Carousel share |
-| 25 Dec | Shooting ki jhalak · Reel share + "Aap kya jawab dete hain?" |
-| 26 Dec | Sawal box ke 2 jawab, camera par → Sawal Jawab · Static share |
-| 27 Dec | Poll: "Follow-up karte hain? Haan / Nahi" · Reel share |
-| 28 Dec | Quiz: "Clicks hain, order nahi. Masla kahan?" · Carousel share |
-| 29 Dec | "Website ka link bhejein, main dekhunga" · Reel share |
-| 30 Dec | 1 WhatsApp reply ka screenshot (naam chhupa kar) · Carousel share |
-| 31 Dec | Sawal box: "2026 mein ads se kya seekha?" · "2027 ka target likhein" |
-| 1 Jan | Poll: "COD parcel wapas aata hai? Aksar / Kabhi" · Reel share |
-| 2 Jan | Poll: "Zyada ads ya jaldi reply?" · Static share |
-| 3 Jan | Kaam ki jhalak (laptop, client data chhupa kar) · Reel share |
-| 4 Jan | Sawal Jawab: 3 jawab camera par · Kal ki reel ka ishara |
-| 5 Jan | Reel share · "Agle 2 hafte kis topic par reel chahiye?" |
+## 8. Stories — sawal box, poll aur quiz NAHI (100+ followers tak)
+- Ek dafa: 4 stories banayein aur highlight "Shuru Yahan" mein rakhein (main kaun hoon · kis ki madad · kaam ka
+  tareeqa · WhatsApp par rabta). Yeh naye profile visitors ke liye hain, followers ke liye nahi.
+- Reel wale din: sirf reel ko story par share karein. Baqi din kuch nahi.
 
 ## 9. Roz ka kaam (20 minute)
 - Post ke baad pehle 1 ghante mein har comment aur DM ka jawab.
@@ -198,4 +182,4 @@ Aap maante hain ya nahi? Comment mein likhein.
 - Naye follower ko DM: "Shukriya. Aap ka business kya hai?" Bechna nahi.
 
 ## 10. 5 Jan ke targets (andaza, data nahi)
-Followers 50+ · har reel ki reach 250+ · 2 hafton mein 10+ comments · link taps 10+ · carousel par 3+ saves
+Followers 50+ · har reel ki reach 250+ · link taps 10+ · carousel par 3+ saves
