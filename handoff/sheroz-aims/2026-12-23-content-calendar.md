@@ -1,0 +1,19 @@
+# ⭐ ACTIVE PLAN — Sheroz Aims content calendar 24 Dec–28 Jan (user order 2026-12-23)
+Source (Analytics, final): `projects/sheroz-aims/growth/reports/Sheroz_Aims_Content_Calendar_Guide.xlsx` (tabs Calendar, Guide, Stories, Profile fix). Text copy: `projects/sheroz-aims/growth/reports/content-calendar-24dec-28jan.md`.
+This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel-topics-plan.md). Follow it in date order. Use the "Guide" tab answers — they are the user's approved fixes.
+
+## ✍️ Scripting · Sheroz Aims
+- When the user asks for "next script", give the NEXT calendar item after the last one done (check `handoff/sheroz-aims/` + open scripting PRs). Say first in one line which date it is, its format (Reel / Static / Carousel) and how it will be made, e.g. "Agla 24 Dec ka Static hai: 1 image, aap ki photo + ek line." Even for a static or carousel, give its text/slides.
+- Keep the calendar's hook, script, CTA, caption as the base; polish with story-loop (mandatory) without changing the topic or the user's Guide-tab decisions. Topic/script changes only when the user asks through the CEO.
+- Pehle Khud has no calendar: its Scripting works as before.
+
+## 🎬 Video Editing · Sheroz Aims
+- Make statics, carousels and stories exactly as the calendar says (text, number of images, story text). Editing STYLE stays the current one.
+- FIRST JOB NOW: 24 Dec static post (1 image: user's photo + "Main ad sab se aakhir mein dekhta hoon.") + 4 story images (saada background, one line each, for highlight "Shuru Yahan"):
+  1 "Main Sheroz. Ads ka kaam karta hoon." 2 "Main maanta hoon: masla aksar ad mein nahi hota." 3 "Pehle rasta dekhta hoon, phir ad." 4 "Guaranteed sales chahiye? Main woh banda nahi."
+- Photo (Analytics Profile-fix rule): chehra aur kandhe, saaf background, koi text nahi — same as the profile picture. The user will send his photo (his profile picture is fine) in the Editing chat. If no photo yet, tell him only this in one line.
+- Sizes: post 1080x1350, story 1080x1920. Free tools only. Give PNGs + save handoff file.
+- After each reel/static on "final", handoff as usual.
+
+## 📊 Account Analytics · Sheroz Aims
+- No reports before. Give ONE full-month analysis report (24 Dec–28 Jan) on 29 Jan, when the user asks / at that time; until then only time+caption when asked (caption = the calendar's caption).

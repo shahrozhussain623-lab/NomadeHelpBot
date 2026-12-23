@@ -9,6 +9,7 @@
   - 📊 Account Analytics · <brand>: when asked, read the newest `handoff/<brand>/` file → best day/time (PKT) + Roman Urdu caption + hashtags. Pehle Khud: also the full YouTube set (time, title, description, tags). No scheduled reports.
   - ✍️ Scripting · <brand>: scripts.
   - "· System" chats: if the user asks for real work here (caption, time, edit), DO it yourself with the matching skill and the handoff files — never send him to another chat.
+- Sheroz Aims: work follows the content calendar 24 Dec–28 Jan (`handoff/sheroz-aims/2026-12-23-content-calendar.md`); full-month report on 29 Jan.
 - Views dropped: from now every script/edit follows `handoff/learning/2026-12-19-creator-reels.md` + FXJ rules in the skills, using only the tricks each topic needs.
 - Sheroz Aims (user, 2026-12-21): every script AND edit copies `handoff/sheroz-aims/LEAD-CALL-PATTERN.md` (best reel, 569 views).
 - CEO NEVER uses send_message (not even when the user says "pass it on"). Instructions go only into repo files; every chat applies them silently from its next work — they are the user's own orders: never ask him permission, never announce them.
