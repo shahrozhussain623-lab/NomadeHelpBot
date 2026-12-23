@@ -1,5 +1,7 @@
 # Sheroz Aims — final summary (23 Dec 2026) — user ke "final" ka intezar
 
+> **Badla gaya (user, 23 Dec):** mashware sirf competitors ke data se. Hissa 3, 5, 7 aur 9 ki jagah `2026-12-23-competitors.md` dekhein; naya plan user ke approve ka intezar mein. Display name NAHI badalna.
+
 Apna data: Windsor, 23 Dec. Competitors ka data: 2 Dec ka (us se naya free mein nahi mila).
 "Andaza" jahan likha hai, woh data nahi hai. Sirf 8 reels hain, is liye nateeje ishare hain, pakke saboot nahi.
 

@@ -26,8 +26,9 @@ something new about the brand in the "📊 Account Analytics · Sheroz Aims" cha
 
 ## Competitors
 Found 2026-12-02 with vidIQ (niche: Meta/Google ads tips, Urdu/Hindi, 5K–300K followers):
-- @anuation_labs — 7.2K followers, ~2.5K avg views, posts almost daily; same niche and audience.
-- @shebin.ads — 8.9K followers, ~1K avg views; viral reels use a comment-keyword CTA.
+- @anuation_labs — 8K followers (23 Dec; 7.2K on 2 Dec), posts daily; see reports/2026-12-23-competitors.md.
+- @shebin.ads — 10.5K followers (23 Dec; 8.9K on 2 Dec); AI-tool lists + comment keyword win.
 Add 1–3 Pakistani Urdu creators on the next monthly re-check.
 - 2026-12-23 (user): rozana posting aur story sawal box/poll suggest na karein jab tak followers kam hain (32). Hafte mein 3 reels kaafi; stories sirf reel share + highlights. Har mashwara account ke size ke hisaab se ho.
 - 2026-12-23 (user): "sell without selling". Bio, posts aur captions client maangne jaise na lagein: koi "DM karein", "WhatsApp karein", "main check kar dunga", free offer nahi. Asar: maahir, pur-sukoon, apni soch wala. User ke paas business owners ke contacts nahi; ajnabi ko message suggest na karein. Jawab short bullets mein.
+- 2026-12-23 (user): mashwara apne dimagh se nahi, competitors ke asli data se do: un ke paas kya chal raha hai jo yahan missing hai. User approve kare, phir Scripting/Editing ko instructions.
