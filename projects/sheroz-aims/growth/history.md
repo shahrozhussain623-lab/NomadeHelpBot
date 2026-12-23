@@ -9,3 +9,4 @@ One line per run, newest last:
 2026-12-03 | 29 | 13 | 37 | 7.7% (1/13) | 0 | 0 (impr.) | 0 | no post for 9 days; reach 0 for 2 days; bio/link unchanged; FB 0 impressions; next reel advised Sun 7 Dec 21:00 PKT
 2026-12-04 | 29 | 7 | 14 | 0% (0/7) | 0 | 0 (impr.) | 0 | no post for 10 days; reach 0 for 3 days; bio/link unchanged; FB 0; Meta Ads Update reel advised Sun 7 Dec 21:00 PKT
 2026-12-05 | 29 | 5 | 11 | 0% (0/5) | 0 | 2 (impr.) | 0 | no post for 11 days; reach 0 for 4 days; bio/link unchanged; FB 0 follows; Meta Ads Update reel due Sun 7 Dec 21:00 PKT
+2026-12-23 | 32 | n/a | n/a | n/a | 3 | n/a | 3 (17–23 Dec) | full audit + 2-week plan: reports/2026-12-23-profile-audit-plan.md; bio/link still unchanged; no live story; 1 comment on 8 reels
