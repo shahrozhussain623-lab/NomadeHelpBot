@@ -9,8 +9,8 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
 
 ## 🎬 Video Editing · Sheroz Aims
 - Make statics, carousels and stories exactly as the calendar says (text, number of images, story text). Editing STYLE stays the current one.
-- FIRST JOB NOW: 24 Dec static post (1 image: user's photo + "Main ad sab se aakhir mein dekhta hoon.") + 4 story images (saada background, one line each, for highlight "Shuru Yahan"):
-  1 "Main Sheroz. Ads ka kaam karta hoon." 2 "Main maanta hoon: masla aksar ad mein nahi hota." 3 "Pehle rasta dekhta hoon, phir ad." 4 "Guaranteed sales chahiye? Main woh banda nahi."
+- FIRST JOB NOW: 24 Dec static post (1 image: user's photo + "Main sirf ad nahi dekhta. Yeh bhi dekhta hoon ke customer khareedta kyun nahi.") + 4 story images (saada background, one line each, for highlight "Shuru Yahan"):
+  1 "Main Sheroz. Ads ka kaam karta hoon." 2 "Kabhi masla ad mein hota hai. Kabhi ad ke baad." 3 "Is liye main dono dekhta hoon." 4 "Guaranteed sales chahiye? Main woh banda nahi."
 - Photo (Analytics Profile-fix rule): chehra aur kandhe, saaf background, koi text nahi — same as the profile picture. The user will send his photo (his profile picture is fine) in the Editing chat. If no photo yet, tell him only this in one line.
 - Sizes: post 1080x1350, story 1080x1920. Free tools only. Give PNGs + save handoff file.
 - After each reel/static on "final", handoff as usual.
@@ -23,3 +23,7 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
 - Scripting/Editing: before each item, read "Changes" below and use the updated version. Script changes come either from the CEO or from these Analytics changes — nothing else.
 
 ## Changes
+- 2026-12-23, 24 Dec static + stories (user approved). Old line "Main ad sab se aakhir mein dekhta hoon" is CANCELLED: wrong claim, ads often are the problem. If anything was already made with it, remake it.
+  - Image line: "Main sirf ad nahi dekhta. Yeh bhi dekhta hoon ke customer khareedta kyun nahi." (break after the first sentence)
+  - Caption: "Kabhi masla ad mein hota hai, kabhi us ke baad 👀" / "Farq pata na ho, to paisa dono jagah jata hai." + same 5 hashtags
+  - Story 2: "Kabhi masla ad mein hota hai. Kabhi ad ke baad." Story 3: "Is liye main dono dekhta hoon." Stories 1 and 4 unchanged.
