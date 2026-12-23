@@ -7,16 +7,15 @@ Apna data: Windsor, 23 Dec. Competitors ka data: 2 Dec ka (us se naya free mein 
 | Cheez | Abhi | Kya karein |
 |---|---|---|
 | Followers | 32 (2 Dec ko 29) | Hissa 5 |
-| Naam | Sheroz Hussain Siddiqui | `Sheroz \| Meta & Google Ads` |
+| Naam | Sheroz Hussain Siddiqui | `Sheroz Hussain \| Meta & Google Ads` |
 | Bio | "Performance Marketer" | Nayi bio (neeche) |
-| Link | Khali | `https://wa.me/<number>?text=ADS` |
-| Facebook Page | 3 follows | Wahi photo, bio, WhatsApp button |
+| Link | Khali | Abhi khali rehne dein; Message button kaafi hai (user: client maangne jaisa na lage) |
+| Facebook Page | 3 follows | Wahi photo aur bio line Intro mein, saada cover, Lead Call pinned |
 | Photo, highlights, pinned | Main nahi dekh saka (login chahiye) | Rules: `2026-12-23-profile-audit-plan.md` hissa 2 |
 
 ```
-Ads se sirf likes nahi, orders 📈
-Business owners ke liye Meta, Google, TikTok Ads
-👇 WhatsApp par "ADS" likhein
+Aap ka ad shayad theek hai.
+Customer kahin aur se ja raha hai.
 ```
 
 ## 2. Content analysis (8 reels, 24 Nov – 22 Dec)
@@ -46,21 +45,20 @@ Average: 291 views, 225 reach.
 - Hadd: sirf 2 competitors, 3 hafte purana data, koi Pakistani creator nahi. 25 Dec ke baad dobara check ho sakta hai.
 
 ## 4. Kahan aur kyun peeche hain
-1. **Profile follow nahi karwati.** 7 reels, jama reach ~1,600 (kuch log dohray), +3 followers. Bio aur link khali jaise.
+1. **Profile follow nahi karwati.** 7 reels, jama reach ~1,600 (kuch log dohray), +3 followers. Bio kuch nahi batati.
 2. **Log reel aage nahi bhejte.** 8 reels par 4 shares. Instagram ke head ke mutabiq naye logon tak pohanch mein share sab se aham isharon mein hai.
 3. **Shuru mein log nikal jate hain.** 58–75% pehle 3 second mein, baqi ne bhi reel ka 15–23% dekha.
 4. **Topics.** Platform settings wali reels (Google, TikTok, GBP) 145–199 reach. Customer khone wali Lead Call 488. (Customer Gaya abhi nayi hai.)
 5. **Lambi reels.** 8 mein se 6 reels 36 s ya zyada.
 6. **Comments ki wajah nahi.** 8 reels par 1 comment.
 
-## 5. Followers barhane ka tareeqa (32 se shuru)
-1. **Aaj:** naam, bio, WhatsApp link, 3 pinned posts. Is ke baghair reach zaya hoti hai.
-2. **Business owners ke groups** (user ke paas koi contact nahi, 23 Dec): 2–3 Facebook groups jahan Pakistani online
-   sellers hain. Roz 2 sawalon ka asli jawab, link ya bechna nahi. FB profile ke intro mein Instagram ka link.
-3. **(HOLD, user baad mein discuss karega) Series "Customer Gaya".** Har reel par chhota badge (#3, #4…). Agli qist follow karne ki wajah hai.
-4. **Roz 5 asli comments** business aur marketing pages ki nayi posts par, apne tajurbe ki baat ke saath.
-5. **Collab** kisi client ya business owner ke saath, sirf marketing wali reel par.
-6. **Nahi karna:** followers khareedna, follow-for-follow, giveaway. Ghalat log aayenge aur reach girti hai.
+## 5. Followers barhane ka tareeqa (32 se shuru) — user ke jawab ke baad
+1. **Profile (IG + FB):** naya naam, nayi bio, ek hi photo, pinned reels. Koi "DM karein / WhatsApp karein" nahi.
+2. **Business owners ko message: KHATAM.** User ke paas contacts nahi, aur ajnabi ko message client maangne jaisa hai.
+   Is ki jagah: 2–3 Facebook groups (Pakistani online sellers) mein roz 1 sawal ka mukammal jawab, link ke baghair.
+3. **Series "Customer Gaya":** user baad mein discuss karega. Abhi kisi ko instruction nahi.
+4. **Roz 5 comments:** mushahida + ek wajah, bas. Apni service ka zikr nahi.
+5. Followers khareedna / follow-for-follow: user karta hi nahi.
 - Trial Reels abhi nahi: guides ke mutabiq professional account par 200 followers chahiye.
 
 ## 6. Reels ki reach barhane ka tareeqa

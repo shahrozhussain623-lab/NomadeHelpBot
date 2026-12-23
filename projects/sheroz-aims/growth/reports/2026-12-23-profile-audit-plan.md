@@ -17,22 +17,17 @@ dikhata aur Instagram login maangta hai, is liye woh **check nahi hue**; un ke l
 | Nayi audience | Post wale din 88–92% reach non-followers | Log aa rahe hain, profile unhein rok nahi rahi |
 | Facebook Page | 3 follows | Customer Gaya reel 242 plays, FB par sab se zyada |
 
-## 2. Profile fix (copy-paste)
-- **Name field:** `Sheroz | Meta & Google Ads`
-- **Bio:**
+## 2. Profile fix (user ke jawab ke baad, 23 Dec): bechna nahi, asar chhorna
+- **Name field (IG):** `Sheroz Hussain | Meta & Google Ads`
+- **Bio (IG) aur Intro (FB):**
 ```
-Ads se sirf likes nahi, orders 📈
-Business owners ke liye Meta, Google, TikTok Ads
-👇 WhatsApp par "ADS" likhein
+Aap ka ad shayad theek hai.
+Customer kahin aur se ja raha hai.
 ```
-- **Link:** `https://wa.me/<country code + number>?text=ADS` (number + aur 0 ke baghair)
-- **Category:** "Digital creator" ya "Marketing consultant" jaisi, profile par nazar aaye
-- **Profile picture:** sirf chehra aur kandhe, seedhi nazar, halki muskurahat, saaf ek rang ka background, chehra
-  dairay ka ~70%. Text ya logo nahi. IG aur FB par ek hi tasveer.
-- **Pinned 3:** Lead Call, Customer Gaya, "Main Sheroz hoon" (24 Dec wali static). Six Flags reel pinned ho to unpin (2 Dec ko thi).
-- **Purani off-niche posts** (Ramadan, Madina, Six Flags): Archive karein, delete nahi.
-- **Highlights (is tarteeb mein):** Shuru Yahan · Free Tips · Sawal Jawab · Results (sirf asli, client ki ijazat se) · Contact
-- **Facebook Page:** wahi picture, bio aur WhatsApp button; doston ko Page follow ki dawat.
+- Link khali; IG/FB ka apna Message button kaafi. "DM", "WhatsApp", "free", "guaranteed" jaise lafz nahi.
+- Ek hi photo dono par: chehra aur kandhe, saaf background, koi text nahi.
+- Pinned: Lead Call, Customer Gaya, 24 Dec wali static. Purani travel posts archive.
+- FB cover: saada, sirf bio wali line. Koi service list, number ya offer nahi.
 
 ## 3. Purane captions theek karein (Edit → Caption)
 Teen reels mein music credit rah gaya hai; license ki shart hai, aakhir mein jor dein:
@@ -156,10 +151,10 @@ Us dost ko bhejein jo WhatsApp par bechta hai.
 ```
 
 ## 7. Static posts
-**24 Dec — pin karein.** Aap ki saaf photo + "Main Sheroz hoon. Ads ka paisa zaya hone se bachata hoon."
+**24 Dec — pin karein.** Aap ki saaf photo + "Main ad sab se aakhir mein dekhta hoon."
 ```
-Aap ke ads ka paisa kahan ja raha hai? 👀
-Main yahan yahi dhoondta hoon. Apna business comment mein likhein.
+Zyada tar log ad badalte hain 👀
+Masla aksar wahan hota hi nahi.
 
 #PerformanceMarketing #MetaAdsPakistan #GoogleAdsPakistan #DigitalMarketingPakistan #OnlineBusinessPakistan
 ```
