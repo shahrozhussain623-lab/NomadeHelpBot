@@ -32,3 +32,37 @@ Anuation: Starbucks value (545), Meta AI targeting (519), aam brand baatein (1.3
 1. Nayi cheez (Meta update, AI tool) + ginti (3, 5). 2. Hook mein asli number/raqam. 3. Comment keyword, badle mein koi cheez.
 4. Chali hui reel dobara banana (5 AI tools: 130.8K, phir 20K). 5. Sab se barhi reels pinned. 6. Bio mein saboot + website.
 Length wajah nahi lagti: chalne wali 41–72 s ki hain.
+
+# Niche ke mazeed creators (YouTube Shorts, public data, 23 Dec 2026)
+Tareeqa: niche ki 16 searches se 142 channels ke taaza Shorts (har ek ke 48 tak); 18 qareeb se dekhe. "x" = us creator ke apne darmiyane
+Short se kitna guna. Hadd: yeh YouTube hai, Instagram nahi; views round hain; kuch views ads se bhi ho sakte hain.
+
+## Tareeqe jo ek se zyada creators par chale
+| Tareeqa | Misaal |
+|---|---|
+| Ek product, seedha faida | Summia Jamshed (PK): dresses online bechna 43K (3.6x) |
+| Order wapas / nuqsaan, number ke saath | Ecommerce Doctor: customer order wapas kare 57K (6.5x), 5,34,000 ka loss 26K (3x); Shebin COD 12.3K |
+| Sach vs khayal | Damini Tripathi: "Think E-commerce is Easy?" 1.2M (60x) |
+| AI tool jo asli kaam kare | Summia AI ads 57K (4.8x); D2C by Nikhil 10 AI tools 12K (5x); Shebin 130.8K |
+| Ek tabdeeli, number wala nateeja | Summia: ONE change, 100+ orders/day 103K (8.6x) |
+| Brand/packaging ki kahani | Marketing by Vaibhav: same juice, 10x price 29K (24x); Shebin KFC 28.8K |
+
+## Jo sab se neeche rahe
+- Gol-mol ghalti: RaisPerhar "Stop making this mistake in your ads" 310; Vaibhav "Stop wasting money on meta ads" 46.
+- Client ki kamyabi jatana: RaisPerhar "client's 4X sales" 466, "3 million per day" 399.
+- Offer/sale ka elaan: Umar Tazkeer 1,300–1,900 (darmiyana 7,400).
+- Technical: Vaibhav campaign structure 28.
+
+## Rules (user: tareeqa lena hai, script NAHI)
+- Kisi creator ka jumla, misaal, tarteeb ya thumbnail copy nahi. Sirf upar wala tareeqa, apni Pakistani misaal aur apne asli source ke saath.
+- Ek reel = ek tareeqa. "Ghalti" kaho to kaun si aur kitne ka nuqsaan, seedha pehle jumle mein.
+
+## Plan (user approve kare to Scripting/Editing ko)
+| Din | Topic | Tareeqa |
+|---|---|---|
+| 25 Dec | Kapre online bechte ho? Ad mein yeh ek cheez pehle dikhao | Ek product |
+| 27 Dec | 3 nayi Meta Ads tabdeeliyan (Scripting official source se verify kare) | Nayi cheez + ginti |
+| 29 Dec | Landing Page (tayyar) | Apni |
+| 1 Jan | COD parcel wapas: ek order ka asli nuqsaan kitna | Nuqsaan + number |
+| 3 Jan | Do dukaanein, ek hi cheez, do qeematein | Brand kahani |
+| 5 Jan | 3 AI tools jo chhoti dukaan ka roz ka kaam karein | AI tool |
