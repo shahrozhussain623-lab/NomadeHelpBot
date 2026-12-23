@@ -55,8 +55,9 @@ Average: 291 views, 225 reach.
 
 ## 5. Followers barhane ka tareeqa (32 se shuru)
 1. **Aaj:** naam, bio, WhatsApp link, 3 pinned posts. Is ke baghair reach zaya hoti hai.
-2. **Jaan-pehchan ke 30–50 business owners** (clients, dukaandar, colleagues) ko khud message: "Main ads par reels banata hoon, dekh kar batayein kaam ki hain ya nahi." Har kisi ko nahi, sirf jin ka business hai.
-3. **Series banayein: "Customer Gaya".** Har reel par chhota badge (#3, #4…). Agli qist follow karne ki wajah hai.
+2. **Business owners ke groups** (user ke paas koi contact nahi, 23 Dec): 2–3 Facebook groups jahan Pakistani online
+   sellers hain. Roz 2 sawalon ka asli jawab, link ya bechna nahi. FB profile ke intro mein Instagram ka link.
+3. **(HOLD, user baad mein discuss karega) Series "Customer Gaya".** Har reel par chhota badge (#3, #4…). Agli qist follow karne ki wajah hai.
 4. **Roz 5 asli comments** business aur marketing pages ki nayi posts par, apne tajurbe ki baat ke saath.
 5. **Collab** kisi client ya business owner ke saath, sirf marketing wali reel par.
 6. **Nahi karna:** followers khareedna, follow-for-follow, giveaway. Ghalat log aayenge aur reach girti hai.
@@ -67,7 +68,7 @@ Average: 291 views, 225 reach.
 2. **20–25 second, ek baat.** 5 second tak nuqsaan samajh aa jaye.
 3. **Topic:** customer, order ya paisa hath se gaya. Platform settings nahi.
 4. **CTA sirf ek, share wala:** "Us dost ko bhejo jis ka business hai."
-5. **Pehla ghanta:** reel 10–15 business owners ko khud bhejein, har comment ka jawab dein.
+5. **Pehla ghanta:** reel WhatsApp status aur story par lagayein, har comment ka jawab dein.
 6. **Hashtags 5 se zyada nahi** (Instagram ki hadd). Koi doosri app ka logo/watermark nahi.
 7. **Waqt:** 8 PM. 8 aur 9 baje mein data farq nahi dikhata.
 
@@ -99,7 +100,6 @@ jo 150 se neeche rahe, chhor dein.
 **Editing**
 - Frame 0 par nuqsaan wala jumla bara likha ho; pehle 1 s mein harkat (zoom ya phone mockup).
 - Final 25 s se upar na jaye; har khali saans aur dohraya lafz kaatein.
-- Kone mein chhota badge "Customer Gaya #N" (Lead Call #1, Customer Gaya #2, agli #3).
 - End card: "Us dost ko bhejo jis ka business hai". Koi doosri app ka logo nahi. Baqi look Lead Call wala.
 
 Sources: [Mosseri, sends per reach (2024)](https://www.searchenginejournal.com/instagram-algorithm-shift-why-sends-matter-more-than-ever/521389/) ·
