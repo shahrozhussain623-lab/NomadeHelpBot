@@ -4,7 +4,7 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
 
 ## ✍️ Scripting · Sheroz Aims
 - When the user asks for "next script", give the NEXT calendar item after the last one done (check `handoff/sheroz-aims/` + open scripting PRs). Say first in one line which date it is, its format (Reel / Static / Carousel) and how it will be made, e.g. "Agla 24 Dec ka Static hai: 1 image, aap ki photo + ek line." Even for a static or carousel, give its text/slides.
-- Keep the calendar's hook, script, CTA, caption as the base; polish with story-loop (mandatory) without changing the topic or the user's Guide-tab decisions. Topic/script changes only when the user asks through the CEO.
+- Keep the calendar's hook, script, CTA, caption as the base; polish with story-loop (mandatory) without changing the topic or the user's Guide-tab decisions. Topic/script changes only when the user asks through the CEO, or via the Analytics "Changes" list at the end of this file.
 - Pehle Khud has no calendar: its Scripting works as before.
 
 ## 🎬 Video Editing · Sheroz Aims
@@ -17,3 +17,9 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
 
 ## 📊 Account Analytics · Sheroz Aims
 - No reports before. Give ONE full-month analysis report (24 Dec–28 Jan) on 29 Jan, when the user asks / at that time; until then only time+caption when asked (caption = the calendar's caption).
+
+## 💬 Mid-way discussion with Analytics (user order 2026-12-23)
+- If the user doesn't understand a calendar script/point, he will discuss it directly in 📊 Analytics · Sheroz Aims. Analytics explains in simple Roman Urdu and, when the user agrees a change, updates that item in the calendar files (xlsx + `projects/sheroz-aims/growth/reports/content-calendar-24dec-28jan.md`) and adds one line here under "Changes" (date, item, what changed). This is not a report; the full report is still on 29 Jan.
+- Scripting/Editing: before each item, read "Changes" below and use the updated version. Script changes come either from the CEO or from these Analytics changes — nothing else.
+
+## Changes
