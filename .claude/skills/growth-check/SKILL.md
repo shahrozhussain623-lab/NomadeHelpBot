@@ -23,14 +23,14 @@ description: Instagram + Facebook growth monitor and problem finder for the user
    tags/hashtags — the full YouTube set. Nothing is posted or scheduled; the user posts himself.
    **Caption style (user, 2026-12-06):** simple Roman Urdu only (no Urdu script, no Hindi, minimal English),
    short like: "Badlaav ka intezar sab ko hai… lekin shuru kaun karega? ✦ / Pehle khud. / #PehleKhud #Islah …"
-   — 1 hook line, 1 short line, blank line, 5-6 hashtags.
+   — 1 hook line, 1 short line, blank line, max 5 hashtags (Instagram ki hadd).
    **NEVER put the script / the solution in the caption (user, 2026-12-07, said 10+ times).** Caption = scroll-stopping
    curiosity only: hook line teases a loss or secret, short line makes them watch the reel. No steps, no answer.
    **NEVER put the script's words/lines in the caption, title or description (user, repeated 2026-12-06).**
    Write a NEW eye-catching line about the idea; do not quote or summarise the video's lines.
    **Language:** every reply in simple ROMAN Urdu only — never Urdu script, Hindi or English sentences (on-screen
    video text follows the brand style). **Asked about a video?** First read `handoff/<brand>/` for the newest one.
-   **Every caption reply (lessons 2026-12-12):** never without caption + 5-6 hashtags + cover reminder (Pehle Khud
+   **Every caption reply (lessons 2026-12-12):** never without caption + max 5 hashtags + cover reminder (Pehle Khud
    Namaz went out with NO caption → reach 20). Sheroz: CTA "Jis dost ke ads chal rahe hain, usko bhejo". Pehle
    Khud: CTA "Comment mein 'Ameen' likhein" + pin it, share to 10-20 people/WhatsApp groups in the first hour.
    Time is not the problem (8 vs 9 PM same); keep 9 PM PKT to compare. Diagnosis reports: `projects/<brand>/growth/reports/2026-12-12-*`.

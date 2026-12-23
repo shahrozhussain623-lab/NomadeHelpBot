@@ -69,21 +69,21 @@ Har reel mein ek asli source ka number chahiye; Scripting source verify kare, nu
 Customer ne sirf price poochi thi… aur chala gaya 😳
 Aap bhi yahi jawab dete hain?
 
-#OnlineBusinessPakistan #SmallBusinessPakistan #WhatsAppBusiness #SalesTips #DigitalMarketingPakistan #SherozAims
+#OnlineBusinessPakistan #SmallBusinessPakistan #WhatsAppBusiness #SalesTips #DigitalMarketingPakistan
 ```
 2. **27 Dec** — Hook: "Customer ne kaha 'soch kar batata hoon', aap ne dobara poocha hi nahi… order gaya."
 ```
 "Soch kar batata hoon"… aur woh kabhi wapas nahi aaya 😳
 Ghalti customer ki nahi thi.
 
-#SalesTips #LeadGeneration #OnlineBusinessPakistan #SmallBusinessPakistan #DigitalMarketingPakistan #SherozAims
+#SalesTips #LeadGeneration #OnlineBusinessPakistan #SmallBusinessPakistan #DigitalMarketingPakistan
 ```
 3. **29 Dec** — Landing Page (tayyar)
 ```
 Ad par clicks aa rahe hain… lekin ek bhi order nahi 😳
 Ghalti ad ki nahi hai. Apni website ka link DM karein, main check kar dunga.
 
-#LandingPage #FacebookAdsPakistan #EcommercePakistan #DigitalMarketingPakistan #OnlineBusinessPakistan #SherozAims
+#LandingPage #FacebookAdsPakistan #EcommercePakistan #DigitalMarketingPakistan #OnlineBusinessPakistan
 
 Music: "Upbeat Corporate" by Soundrider/Dope (Jamendo, CC BY 3.0)
 ```
@@ -92,21 +92,21 @@ Music: "Upbeat Corporate" by Soundrider/Dope (Jamendo, CC BY 3.0)
 Order aaya, parcel gaya… aur wapas aa gaya 😳
 Delivery ka paisa kis ki jeb se gaya?
 
-#CashOnDelivery #EcommercePakistan #OnlineBusinessPakistan #SmallBusinessPakistan #DigitalMarketingPakistan #SherozAims
+#CashOnDelivery #EcommercePakistan #OnlineBusinessPakistan #SmallBusinessPakistan #DigitalMarketingPakistan
 ```
 5. **3 Jan** — Hook: "Ek kharab review aaya, aap ne ignore kar diya… agla customer bhi gaya."
 ```
 Ek review ne agla customer bhi bhaga diya 😳
 Aur aap ko pata bhi nahi chala.
 
-#CustomerReviews #LocalBusiness #SmallBusinessPakistan #OnlineBusinessPakistan #DigitalMarketingPakistan #SherozAims
+#CustomerReviews #LocalBusiness #SmallBusinessPakistan #OnlineBusinessPakistan #DigitalMarketingPakistan
 ```
 6. **5 Jan** — Hook: "Stock khatam ho gaya, ad chalta raha… customer aaya aur khali haath gaya."
 ```
 Ad chal raha tha, customer bhi aaya… phir bhi order nahi 😳
 Paisa phir bhi kat gaya.
 
-#MetaAdsPakistan #EcommercePakistan #OnlineBusinessPakistan #SmallBusinessPakistan #DigitalMarketingPakistan #SherozAims
+#MetaAdsPakistan #EcommercePakistan #OnlineBusinessPakistan #SmallBusinessPakistan #DigitalMarketingPakistan
 ```
 
 ## 6. Carousels: slides + caption
@@ -122,7 +122,7 @@ Paisa phir bhi kat gaya.
 Customer aata hai, poochta hai… aur chup chaap chala jata hai 😳
 Aap se in mein se kaun si ghalti hoti hai?
 
-#SmallBusinessPakistan #OnlineBusinessPakistan #SalesTips #CustomerService #DigitalMarketingPakistan #SherozAims
+#SmallBusinessPakistan #OnlineBusinessPakistan #SalesTips #CustomerService #DigitalMarketingPakistan
 ```
 **Idea bank — Ad se pehle 7 cheezein**
 1. Ad chalane se pehle yeh 7 cheezein check karein
@@ -138,7 +138,7 @@ Aap se in mein se kaun si ghalti hoti hai?
 Agla ad chalane se pehle ruk jayein ✋
 Ek cheez bhi rah gayi to paisa jayega.
 
-#MetaAdsPakistan #FacebookAdsPakistan #GoogleAdsPakistan #OnlineBusinessPakistan #DigitalMarketingPakistan #SherozAims
+#MetaAdsPakistan #FacebookAdsPakistan #GoogleAdsPakistan #OnlineBusinessPakistan #DigitalMarketingPakistan
 ```
 **30 Dec — 5 WhatsApp replies jo order bachate hain**
 1. 5 WhatsApp replies jo order bachate hain (copy kar lein)
@@ -152,7 +152,7 @@ Ek cheez bhi rah gayi to paisa jayega.
 Order ek message ki wajah se jata hai… aur ek message se bachta bhi hai 👀
 Us dost ko bhejein jo WhatsApp par bechta hai.
 
-#WhatsAppBusiness #OnlineBusinessPakistan #SmallBusinessPakistan #SalesTips #EcommercePakistan #SherozAims
+#WhatsAppBusiness #OnlineBusinessPakistan #SmallBusinessPakistan #SalesTips #EcommercePakistan
 ```
 
 ## 7. Static posts
@@ -161,14 +161,14 @@ Us dost ko bhejein jo WhatsApp par bechta hai.
 Aap ke ads ka paisa kahan ja raha hai? 👀
 Main yahan yahi dhoondta hoon. Apna business comment mein likhein.
 
-#PerformanceMarketing #MetaAdsPakistan #GoogleAdsPakistan #DigitalMarketingPakistan #OnlineBusinessPakistan #SherozAims
+#PerformanceMarketing #MetaAdsPakistan #GoogleAdsPakistan #DigitalMarketingPakistan #OnlineBusinessPakistan
 ```
 **Idea bank (abhi post nahi).** "Aap ko zyada ads nahi, jaldi reply chahiye."
 ```
 Yeh baat bohat logon ko buri lagegi 👀
 Aap maante hain ya nahi? Comment mein likhein.
 
-#OnlineBusinessPakistan #SmallBusinessPakistan #MetaAdsPakistan #SalesTips #DigitalMarketingPakistan #SherozAims
+#OnlineBusinessPakistan #SmallBusinessPakistan #MetaAdsPakistan #SalesTips #DigitalMarketingPakistan
 ```
 
 ## 8. Stories — sawal box, poll aur quiz NAHI (100+ followers tak)
