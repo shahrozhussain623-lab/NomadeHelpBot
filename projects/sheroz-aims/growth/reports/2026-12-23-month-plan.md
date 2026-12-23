@@ -1,4 +1,6 @@
 # Sheroz Aims — mahine ka plan, 24 Dec 2026 – 21 Jan 2027 (user ke approve ka intezar)
+
+> **Naya version:** `Sheroz_Aims_Content_Calendar.docx` (24 Dec – 30 Jan, poori scripts ke saath). Farq ho to Word file sahi hai. User ke "final" se pehle Scripting/Editing istemal na karein.
 Yeh pehle ke sab plans ki jagah hai.
 
 **Goal (user):** sell without selling. Khud ko market karna, bechna nahi; log khud approach karein.
