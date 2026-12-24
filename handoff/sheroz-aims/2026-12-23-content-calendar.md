@@ -27,6 +27,7 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
   - Image line: "Main sirf ad nahi dekhta. Yeh bhi dekhta hoon ke customer khareedta kyun nahi." (break after the first sentence)
   - Caption: "Kabhi masla ad mein hota hai, kabhi us ke baad 👀" / "Farq pata na ho, to paisa dono jagah jata hai." + same 5 hashtags
   - Story 2: "Kabhi masla ad mein hota hai. Kabhi ad ke baad." Story 3: "Is liye main dono dekhta hoon." Stories 1 and 4 unchanged.
+- ⏸️ ON HOLD, user is still reviewing the new dates (27 Dec part 1, 3 Jan part 2, boost reel to 31 Jan). Scripting/Editing: do not start these three until this HOLD mark is removed.
 - 2026-12-24, parcel reel is now 2 parts (user approved the script; the split was left to Analytics). Full text in the calendar files; it replaces every older 27 Dec version, including any Scripting draft.
   - 27 Dec = part 1: call was already made, parcel still came back, Ads Manager still counts it as a sale. No "sasta/mehnga ad" line. Ends: "Yeh check kaise karna hai, agle hafte bataunga. Follow kar lo."
   - 3 Jan = part 2 (NEW reel): find the ad behind returned parcels with URL parameters + Shopify conversion summary. Keep it simple, the code only on screen: `utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`
