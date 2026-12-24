@@ -16,10 +16,10 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
 - After each reel/static on "final", handoff as usual.
 
 ## 📊 Account Analytics · Sheroz Aims
-- No reports before. Give ONE full-month analysis report (24 Dec–28 Jan) on 29 Jan, when the user asks / at that time; until then only time+caption when asked (caption = the calendar's caption).
+- No reports before. Give ONE full-month analysis report (24 Dec–30 Jan) on 31 Jan, when the user asks / at that time; until then only time+caption when asked (caption = the calendar's caption).
 
 ## 💬 Mid-way discussion with Analytics (user order 2026-12-23)
-- If the user doesn't understand a calendar script/point, he will discuss it directly in 📊 Analytics · Sheroz Aims. Analytics explains in simple Roman Urdu and, when the user agrees a change, updates that item in the calendar files (xlsx + `projects/sheroz-aims/growth/reports/content-calendar-24dec-28jan.md`) and adds one line here under "Changes" (date, item, what changed). This is not a report; the full report is still on 29 Jan.
+- If the user doesn't understand a calendar script/point, he will discuss it directly in 📊 Analytics · Sheroz Aims. Analytics explains in simple Roman Urdu and, when the user agrees a change, updates that item in the calendar files (xlsx + `projects/sheroz-aims/growth/reports/content-calendar-24dec-28jan.md`) and adds one line here under "Changes" (date, item, what changed). This is not a report; the full report is on 31 Jan.
 - Scripting/Editing: before each item, read "Changes" below and use the updated version. Script changes come either from the CEO or from these Analytics changes — nothing else.
 
 ## Changes
@@ -27,8 +27,9 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
   - Image line: "Main sirf ad nahi dekhta. Yeh bhi dekhta hoon ke customer khareedta kyun nahi." (break after the first sentence)
   - Caption: "Kabhi masla ad mein hota hai, kabhi us ke baad 👀" / "Farq pata na ho, to paisa dono jagah jata hai." + same 5 hashtags
   - Story 2: "Kabhi masla ad mein hota hai. Kabhi ad ke baad." Story 3: "Is liye main dono dekhta hoon." Stories 1 and 4 unchanged.
-- ⏸️ ON HOLD, user is still reviewing the new dates (27 Dec part 1, 3 Jan part 2, boost reel to 5 Jan, Guaranteed sales to 31 Jan). Scripting/Editing: do not start these four until this HOLD mark is removed.
+- ⏸️ ON HOLD, user is still reviewing the new dates (27 Dec part 1, 3 Jan part 2, boost reel to 5 Jan, Guaranteed sales to 30 Jan). Scripting/Editing: do not start these four until this HOLD mark is removed.
 - 2026-12-24, parcel reel is now 2 parts (user approved the script; the split was left to Analytics). Full text in the calendar files; it replaces every older 27 Dec version, including any Scripting draft.
   - 27 Dec = part 1: call was already made, parcel still came back, Ads Manager still counts it as a sale. No "sasta/mehnga ad" line. Ends: "Yeh check kaise karna hai, agle hafte bataunga. Follow kar lo."
   - 3 Jan = part 2 (NEW reel): find the ad behind returned parcels with URL parameters + Shopify conversion summary. Keep it simple, the code only on screen: `utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`
-  - "Bas boost kar do bhai" moved from 3 Jan to Mangal 5 Jan; "Guaranteed sales" moved from 5 Jan to Itwaar 31 Jan (keeps the two funny reels apart). Scripts unchanged.
+  - "Bas boost kar do bhai" moved from 3 Jan to Mangal 5 Jan; "Guaranteed sales" moved from 5 Jan to Hafta (Saturday) 30 Jan, the last post (keeps the two funny reels apart). Scripts unchanged.
+  - 31 Jan has no post: it is the day for the full report and the new calendar (user, 2026-12-24). Replaces the older "29 Jan" report date everywhere.
