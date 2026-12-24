@@ -1,4 +1,4 @@
-# ⭐ ACTIVE PLAN — Sheroz Aims content calendar 24 Dec–28 Jan (user order 2026-12-23)
+# ⭐ ACTIVE PLAN — Sheroz Aims content calendar 24 Dec–30 Jan (user order 2026-12-23; last post Sat 30 Jan, report 31 Jan — updated 2026-12-24)
 Source (Analytics, final): `projects/sheroz-aims/growth/reports/Sheroz_Aims_Content_Calendar_Guide.xlsx` (tabs Calendar, Guide, Stories, Profile fix). Text copy: `projects/sheroz-aims/growth/reports/content-calendar-24dec-28jan.md`.
 This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel-topics-plan.md). Follow it in date order. Use the "Guide" tab answers — they are the user's approved fixes.
 
