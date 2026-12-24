@@ -4,7 +4,7 @@ format: reel
 language: roman-urdu
 topic-type: mistake/loss (Nuqsaan)
 date: Itwaar 27 Dec, 8:00 PM (calendar, user FINAL 24 Dec, hold removed)
-target: ~28s
+target: ~30–35s (checker ~35s; table times are approximate)
 status: draft
 
 Base: calendar 27 Dec row + Changes (2026-12-24: parcel reel 2 parts). Ye purane 27 Dec draft (PR #142) ki jagah hai. Text calendar ka, badla nahi.
