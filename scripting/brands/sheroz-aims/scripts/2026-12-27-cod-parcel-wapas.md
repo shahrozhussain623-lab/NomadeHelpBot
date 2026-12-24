@@ -4,7 +4,7 @@ format: reel
 language: roman-urdu
 topic-type: mistake/loss (Nuqsaan)
 date: Itwaar 27 Dec, 8:00 PM (calendar)
-target: ~35s (calendar script, user-approved)
+target: ~40–44s (calendar script, user-approved; checker says long — cut only via Analytics Changes)
 status: draft
 
 Base: `projects/sheroz-aims/growth/reports/content-calendar-24dec-28jan.md` (27 Dec row + Guide tab). Topic, hisaab (550), hal aur CTA calendar ke hain — badle nahi. Sirf story-loop polish: ek re-hook ("To kya karein?").
