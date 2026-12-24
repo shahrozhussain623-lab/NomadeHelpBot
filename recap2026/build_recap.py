@@ -65,6 +65,8 @@ for _ in range(50):  # avoid two photos back to back
     if not bad: break
     i = bad[0]; j = random.Random(i).randrange(len(_mid)); _mid[i], _mid[j] = _mid[j], _mid[i]
 SHOTS = SHOTS[:_a] + _mid + SHOTS[_b:]
+_drop = set(x for x in os.environ.get("DROP", "").split(",") if x)
+SHOTS = [x for x in SHOTS if x[0].split(".")[0] not in _drop]
 SONG = os.environ.get("SONG")          # optional real song as background
 if SONG:
     UNIT = float(os.environ.get("UNIT", "0.3517"))   # half a beat of the song
