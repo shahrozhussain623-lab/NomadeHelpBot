@@ -30,6 +30,11 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
 - ✅ 2026-12-24: user said FINAL on the whole calendar (17 posts, 24 Dec–30 Jan, 31 Jan free for report + new calendar). No hold on any item. CEO: CLAUDE.md and ceo/RULES.md still say "28 Jan" and "report 29 Jan"; the right dates are 30 Jan and 31 Jan.
 - 2026-12-24, parcel reel is now 2 parts (user approved the script; the split was left to Analytics). Full text in the calendar files; it replaces every older 27 Dec version, including any Scripting draft.
   - 27 Dec = part 1: call was already made, parcel still came back, Ads Manager still counts it as a sale. No "sasta/mehnga ad" line. Ends: "Yeh check kaise karna hai, agle hafte bataunga. Follow kar lo."
-  - 3 Jan = part 2 (NEW reel): find the ad behind returned parcels with URL parameters + Shopify conversion summary. Keep it simple, the code only on screen: `utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`
+  - 3 Jan = part 2 (NEW reel): find the ad behind returned parcels with URL parameters + Shopify conversion summary. See the 2026-12-26 FINAL below.
   - "Bas boost kar do bhai" moved from 3 Jan to Mangal 5 Jan; "Guaranteed sales" moved from 5 Jan to Hafta (Saturday) 30 Jan, the last post (keeps the two funny reels apart). Scripts unchanged.
   - 31 Jan has no post: it is the day for the full report and the new calendar (user, 2026-12-24). Replaces the older "29 Jan" report date everywhere.
+- ✅ 2026-12-26, 3 Jan parcel part 2: user said FINAL. Use the calendar text word for word; replaces the 24 Dec version.
+  - NEVER show or say the UTM code (user: giving it away kills his goal of getting clients). Only the empty URL parameters box in Ads Manager is shown.
+  - Returned parcel = the customer never accepted it. Never say or show that they opened it or that something wrong was inside.
+  - Caption line 2 is now "Thora sa hisaab sab khol deta hai."
+- 2026-12-26, how to handle his script feedback: change ONLY the lines he names, leave the rest as it is.
