@@ -38,3 +38,5 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
   - Returned parcel = the customer never accepted it. Never say or show that they opened it or that something wrong was inside.
   - Caption line 2 is now "Thora sa hisaab sab khol deta hai."
 - 2026-12-26, how to handle his script feedback: change ONLY the lines he names, leave the rest as it is.
+- 2026-12-27, 31 Dec carousel: Editing must fix image 6, see `handoff/sheroz-aims/2026-12-31-carousel.md`.
+- 2026-12-27 (user): Analytics never makes or edits designs. It only reviews; changes go to Editing through the CEO.
