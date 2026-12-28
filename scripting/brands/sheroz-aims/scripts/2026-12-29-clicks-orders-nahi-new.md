@@ -7,7 +7,7 @@ date: Mangal 29 Dec, 8:00 PM (calendar)
 target: ~35–39s (checker ~39s; proof line hata do to ~30s)
 status: draft
 
-Calendar mein 29 Dec ki video "tayyar" thi (21 Dec Landing Page reel, sirf CTA badalna). User ne 28 Dec ko is chat mein nayi script maangi. Topic, CTA aur caption calendar wale rakhe; "business" likha, "dukaan" nahi (Changes 2026-12-28). Lead Call pattern: nuqsaan hook → ghari wali kahani → ek proof + number → ek rule → ek CTA.
+Calendar mein 29 Dec ki video "tayyar" thi (21 Dec Landing Page reel, sirf CTA badalna). User ne 28 Dec ko is chat mein nayi script maangi. Topic aur caption calendar wale rakhe; CTA user ne 28 Dec ko purana (21 Dec reel wala, DM) wapas chuna; "business" likha, "dukaan" nahi (Changes 2026-12-28). Lead Call pattern: nuqsaan hook → ghari wali kahani → ek proof + number → ek rule → ek CTA.
 
 **Tricks used:** (1) Head fake — "sab ad ko ilzaam dete hain… lekin ad ne kaam kar diya". (2) Story with a clock — "raat gyarah baje" (Lead Call jaisa). (3) Authority proof — Baymard, "das mein se saat".
 
@@ -19,7 +19,7 @@ Calendar mein 29 Dec ki video "tayyar" thi (21 Dec Landing Page reel, sirf CTA b
 | 8–17s | Socho, raat gyarah baje kisi ne click kiya. Page khula. Price kahin nahi. Order kaise karein, samajh nahi aaya. Number par call ki, kisi ne nahi uthaya. Woh wapas scroll par. | **Clock story:** ghari "11:00 PM". Phone mockup: page → "Price ?" → "Order kaise?" → call "no answer" → wapas feed. Teen laal ❌ ek ek kar ke. Kone mein "Misaal". |
 | 17–23s | Aur yeh sirf aap ke saath nahi. Baymard Institute ke mutabiq, das mein se taqreeban saat log cheez cart mein daal kar bhi order nahi karte. | **Proof snapshot** (Baymard page title) + bada panel **7/10**. |
 | 23–28s | Rule: page par teen cheezein: price, order ka tareeqa, aur aisa number jo uthaya jaye. | 3 hare ✅: PRICE · ORDER KAISE · NUMBER (jo uthe). |
-| 28–31s | Us dost ko bhejo jis ke clicks aate hain, orders nahi. | CTA box ungli ke neeche. |
+| 28–33s | Apni website ka link DM karo, main check kar ke bataunga ke yeh cheezein missing to nahi. | CTA box: "Website link DM karo 📩" ungli ke neeche. |
 
 ## HOOK
 - say: Clicks aa rahe hain, orders nahi. Aur sab ad ko ilzaam dete hain.
@@ -38,8 +38,8 @@ Calendar mein 29 Dec ki video "tayyar" thi (21 Dec Landing Page reel, sirf CTA b
 - text: PRICE ✅ ORDER KAISE ✅ NUMBER ✅
 
 ## CTA
-- say: Us dost ko bhejo jis ke clicks aate hain, orders nahi.
-- text: DOST KO BHEJO 📤
+- say: Apni website ka link DM karo, main check kar ke bataunga ke yeh cheezein missing to nahi.
+- text: WEBSITE LINK DM KARO 📩
 
 ## Story loop (skill run)
 | Line | Kya badla | Part |
