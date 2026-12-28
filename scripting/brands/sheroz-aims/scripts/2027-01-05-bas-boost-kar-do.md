@@ -7,7 +7,7 @@ date: Mangal 5 Jan, 8:00 PM (calendar)
 target: ~20–25s
 status: draft
 
-Base: calendar 5 Jan row (user approved; "Script wahi hai, date 3 Jan se 5 Jan"). Asli dukaan ka scene hai, is liye "dukaan" rakh sakte hain (Changes 2026-12-28). Neeche Version A = calendar (word for word), Version B = naya option (user ne "new" maanga) — user chune.
+Base: calendar 5 Jan row (user approved; "Script wahi hai, date 3 Jan se 5 Jan"). Asli dukaan ka scene hai, is liye "dukaan" rakh sakte hain (Changes 2026-12-28). **User ne Version A chuna (2026-12-28).**
 
 **Tricks used:** (1) Mirror/relatable — har marketer ne yeh guftagu suni hai (comments: "aap kis taraf the?"). (2) Head fake punchline — client samajh ke bhi budget hi badhata hai.
 
@@ -25,17 +25,22 @@ Base: calendar 5 Jan row (user approved; "Script wahi hai, date 3 Jan se 5 Jan")
 | 21–24s | Client (soch kar) | …Achha, to hazaar ka kar do. | 1 sec pause, phir "Rs 500 → 1000" |
 | 24–26s | Aap | (khamoshi se camera dekhein, 2 sec) | "Us dost ko bhejo jo yahi kehta hai." |
 
-## Version B — naya option (same format, nayi baat: "sab ko dikhao")
-| Time | Kaun | Line | Screen |
-|---|---|---|---|
-| 0–3s | Client | Bhai, bas boost kar do. Paanch sau ka. | "BAS BOOST KAR DO 😅" |
-| 3–5s | Aap | Bechte kya ho? | |
-| 5–7s | Client | Bachon ke kapre. | |
-| 7–9s | Aap | Dikhana kis ko hai? | |
-| 9–11s | Client | Sab ko. | |
-| 11–15s | Aap | Sab ko? Jin ke bachay hi nahi, unko bhi? | Laal ❌ par "no kids" icons |
-| 15–19s | Client (soch kar) | …Haan, shayad woh gift le lein. | 1 sec pause |
-| 19–21s | Aap | (khamoshi se camera dekhein, 2 sec) | "Us dost ko bhejo jo 'sab ko' dikhata hai." |
+## Recording list (shoot guide step 4: pehle client ki saari lines, phir apni)
+### 🎩 Client (topi/chashma, left par khare, right ki taraf dekhein, josh mein)
+1. Bhai, bas boost kar do. Paanch sau ka.
+2. Sab ke liye.
+3. Gulshan mein.
+4. Nahi, dukaan par aana parega.
+5. (soch kar, 1 sec ruk kar) …Achha, to hazaar ka kar do.
+
+### 😐 Aap / Sheroz (aam kapre, right par khare, left ki taraf dekhein, thande)
+1. Kis ke liye?
+2. Dukaan kahan hai?
+3. Delivery?
+4. To Peshawar wala paanch sau ke boost par Gulshan aayega?
+5. (koi line nahi) 2 second khamoshi se camera ko dekhein.
+
+Har line ke baad 1 second chup. Editing order: C1 → A1 → C2 → A2 → C3 → A3 → C4 → A4 → C5 → A5.
 
 ## HOOK (Version A)
 - say: Bhai, bas boost kar do. Paanch sau ka.
