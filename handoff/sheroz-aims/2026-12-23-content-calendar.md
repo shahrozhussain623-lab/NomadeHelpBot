@@ -42,4 +42,4 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
 - 2026-12-27 (user): Analytics never makes or edits designs. It only reviews; changes go to Editing through the CEO.
 - 2026-12-28 (user): say "business" or "brand", NOT "dukaan", in every caption, script and design. Only a scene set in a real shop (5 Jan, 24 Jan) may keep it unless he says otherwise.
   - Changed: 29 Dec caption "Ad chal raha hai, business nahi 😳"; 19 Jan "Ab apna business dekho."; 28 Jan image 2 "Reach: kitne logon ne aap ka ad dekha."
-  - 31 Dec carousel image 3 still says "dukaan": Editing must fix it, see `handoff/sheroz-aims/2026-12-31-carousel.md`.
+  - 31 Dec carousel image 3 said "dukaan": fixed by Editing 28 Dec, see `handoff/sheroz-aims/2026-12-31-carousel.md`.
