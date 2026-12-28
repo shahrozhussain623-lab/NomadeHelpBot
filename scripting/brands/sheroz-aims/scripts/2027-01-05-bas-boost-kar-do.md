@@ -60,7 +60,6 @@ Har line ke baad 1 second chup. Editing order: C1 → A1 → C2 → A2 → C3 �
 
 ## Story loop
 Version A: stakes ✅ (paisa + boost) · big question ✅ ("kis ke liye?") · head fake ✅ (punchline: samajh ke bhi budget double) · re-hook ✅ (har sawal agla kholta). Koi badlaav nahi (approved).
-Version B: same four; head fake = "gift le lein" (bahana).
 3 alternative first lines: (1) "Client: 'Bhai, sab ko dikha do.'" (2) "Client: 'Paanch sau mein kitne customer aayenge?'" (3) "Client: 'Bas boost, ziyada kuch nahi.'"
 
 ## Fact check
