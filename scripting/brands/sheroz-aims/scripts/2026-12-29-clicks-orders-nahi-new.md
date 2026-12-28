@@ -4,7 +4,7 @@ format: reel
 language: roman-urdu
 topic-type: mistake/loss (Gyan)
 date: Mangal 29 Dec, 8:00 PM (calendar)
-target: ~30s
+target: ~35–39s (checker ~39s; proof line hata do to ~30s)
 status: draft
 
 Calendar mein 29 Dec ki video "tayyar" thi (21 Dec Landing Page reel, sirf CTA badalna). User ne 28 Dec ko is chat mein nayi script maangi. Topic, CTA aur caption calendar wale rakhe; "business" likha, "dukaan" nahi (Changes 2026-12-28). Lead Call pattern: nuqsaan hook → ghari wali kahani → ek proof + number → ek rule → ek CTA.
