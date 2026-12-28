@@ -43,3 +43,4 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
 - 2026-12-28 (user): say "business" or "brand", NOT "dukaan", in every caption, script and design. Only a scene set in a real shop (5 Jan, 24 Jan) may keep it unless he says otherwise.
   - Changed: 29 Dec caption "Ad chal raha hai, business nahi 😳"; 19 Jan "Ab apna business dekho."; 28 Jan image 2 "Reach: kitne logon ne aap ka ad dekha."
   - 31 Dec carousel image 3 said "dukaan": fixed by Editing 28 Dec, see `handoff/sheroz-aims/2026-12-31-carousel.md`.
+- 2026-12-28, 29 Dec reel (user, via CEO): keep the OLD CTA already in the ready video. Do NOT change the last line; the calendar's new CTA is cancelled. The reel is ready as it is (caption stays as in the calendar).
