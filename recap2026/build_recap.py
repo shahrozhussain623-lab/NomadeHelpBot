@@ -68,7 +68,16 @@ SHOTS = SHOTS[:_a] + _mid + SHOTS[_b:]
 _drop = set(x for x in os.environ.get("DROP", "").split(",") if x)
 SHOTS = [x for x in SHOTS if x[0].split(".")[0] not in _drop]
 SONG = os.environ.get("SONG")          # optional real song as background
-if SONG:
+if SONG and os.environ.get("BEATS"):     # cut on the real beat times of the track
+    _bt = [x for x in json.load(open(os.environ["BEATS"])) if x > 0.2]
+    snap = lambda x: round(x * FPS) / FPS
+    k = min(range(len(_bt)), key=lambda i: abs(_bt[i] - 2.8))
+    INTRO, new = snap(_bt[k]), []
+    for f, ss, b, sp in SHOTS:
+        e_ = min(k + b, len(_bt) - 1)
+        new.append((f, ss, snap(_bt[e_]) - snap(_bt[k]), sp)); k = e_
+    SHOTS, BEAT = new, 1.0
+elif SONG:
     UNIT = float(os.environ.get("UNIT", "0.3517"))   # half a beat of the song
     SHOTS = [(f, ss, max(2, round(b * BEAT / UNIT)), sp) for f, ss, b, sp in SHOTS]
     INTRO = 8 * UNIT
