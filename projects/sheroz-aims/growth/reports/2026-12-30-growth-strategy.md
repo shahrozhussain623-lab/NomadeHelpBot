@@ -114,7 +114,7 @@ Pakistani online business ke liye Meta & Google Ads
 - **Link:** WhatsApp link (`wa.me/<number>?text=ADS`).
 - **Profile picture:** face and shoulders, looking straight at the camera, plain background. Use the same picture on IG and FB. Not checked, so check it yourself.
 - **Highlights:** Shuru Yahan · Free Tips · Sawal Jawab · Results (real only) · Contact
-- **Pinned 3:** Lead Call, Customer Gaya, the 24 Dec static ("Main sirf ad nahi dekhta").
+- **Pinned 3:** Lead Call, ABO vs CBO, the 24 Dec static (user decision in calendar Guide tab).
 - **Positioning:** "Pakistani online sellers ke ads + sales ki ghaltiyan theek karne wala."
 
 ## 9. TOP 5 GROWTH PROBLEMS (most important first)
@@ -205,7 +205,7 @@ Name stays "Sheroz Hussain Siddiqui". Link: WhatsApp `wa.me/<number>?text=ADS`.
 1. **Profile (today):**
    - Bio + link.
    - Archive Madina, Ramadan and Six Flags (Eid stays).
-   - Pin 3: Lead Call, Parcel Wapas, 24 Dec static.
+   - Pin 3: Lead Call, ABO vs CBO, 24 Dec static (user decision in calendar Guide tab).
 2. **Highlights (3 only):**
    - "Results": 6 case-study slides from `projects/sheroz-aims/case-studies.md`
    - "Shuru Yahan": the 24 Dec static
