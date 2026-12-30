@@ -189,3 +189,45 @@ Pakistani online business ke liye Meta & Google Ads
 ## Needed for a better audit
 1. **Windsor:** select only `sheroz.aims` at onboard.windsor.ai (Instagram), so the latest numbers can be read automatically.
 2. Or screenshots: the profile (bio + grid), Insights → last 30 days overview, insights of the last 5 reels (skip rate, watch time, shares), and Audience (city, age, active times).
+
+## ✅ FINAL follower action list (CEO, 30 Dec) — Analytics follows THIS, no different advice
+Based on Graph API data (84 profile visits → ~4 follows; 3 shares / 10 reels) + user rules (3 reels/week, no daily posts, no story question boxes while small).
+
+**Bio (user chose, 30 Dec):**
+```
+Ads that bring orders, not just likes 📈
+3M → 10M | 120K → 1.5M | 4x–6x ROAS
+Meta & Google Ads for Pakistani businesses
+DM "ADS" 👇
+```
+Name stays "Sheroz Hussain Siddiqui". Link: WhatsApp `wa.me/<number>?text=ADS`.
+
+1. **Profile (today):**
+   - Bio + link.
+   - Archive Madina, Ramadan and Six Flags (Eid stays).
+   - Pin 3: Lead Call, Parcel Wapas, 24 Dec static.
+2. **Highlights (3 only):**
+   - "Results": 6 case-study slides from `projects/sheroz-aims/case-studies.md`
+   - "Shuru Yahan": the 24 Dec static
+   - "Contact": WhatsApp
+3. **Every reel:**
+   - Share CTA ("us dost ko bhejo jo…").
+   - Series ending ("Part 2 mein bataunga… follow karo") when there is a part 2.
+4. **Proof content:**
+   - 1 case-study reel or carousel every 2 weeks, using real numbers only.
+   - Ideas: "Brand ka naam likha, ad band", "Masla targeting nahi, hook tha".
+5. **Collab post:**
+   - Ask 1 happy client (e.g. the perfume brand) for an Instagram Collab on a case-study reel.
+   - It shows to their followers too. This is the biggest free follower lever for a small account.
+6. **Daily 15 min:**
+   - Reply to every comment within 1 hour.
+   - Leave 5 useful comments (no links) on Pakistani business, ad and eCom posts.
+7. **Share every reel:**
+   - FB Page, personal FB and WhatsApp status (friends who own businesses).
+8. **Posting:** 3 reels a week at 8 PM PKT (calendar).
+9. **Not yet:** Trial Reels (needs ~1K followers) and paid promotion.
+
+**Check after 2 weeks (Graph API):**
+- Profile visits → follows above 10%
+- Shares above 3 per reel
+- Avg watch above 8 s
