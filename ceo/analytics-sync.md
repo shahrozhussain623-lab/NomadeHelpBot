@@ -25,3 +25,4 @@ How it works:
   - Big Pakistani audiences (business owners and learners): @hishamsarwar 123K, @extremecommerce 87.6K (eCom community), @azadchaiwala 524K (business)
   - eCom sellers: @ecommercewithsaqib 9.6K (Amazon)
   - Meta token renewed 30 Dec (60 days).
+- 2026-12-30: First lead came from the 29 Dec reel CTA ("website ka link DM karein") → this CTA type works; Analytics count leads per reel from leads/sheroz-aims/LEADS.md in the 31 Jan report.
