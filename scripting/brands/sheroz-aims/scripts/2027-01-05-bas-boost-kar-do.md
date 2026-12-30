@@ -14,7 +14,7 @@ Base: calendar 5 Jan row (user approved; "Script wahi hai, date 3 Jan se 5 Jan")
 ## Version A — calendar (approved)
 | Time | Kaun | Line | Screen |
 |---|---|---|---|
-| 0–3s | Client (topi/chashma, left) | Bhai, bas boost kar do. Paanch sau ka. | Frame 0: "BAS BOOST KAR DO 😅" |
+| 0–3s | Client (topi/chashma, left) | Bhai, bas boost kar do. Paanch sau ka. | Frame 0 TEXT HOOK (alag): "Har marketer ka ek aisa client hota hai 😅". Visual: client phone aage karke josh mein, Sheroz bina hile dekhta hua (split frame). |
 | 3–6s | Aap (right) | Kis ke liye? | |
 | 6–8s | Client | Sab ke liye. | |
 | 8–10s | Aap | Dukaan kahan hai? | |
@@ -44,7 +44,7 @@ Har line ke baad 1 second chup. Editing order: C1 → A1 → C2 → A2 → C3 �
 
 ## HOOK (Version A)
 - say: Bhai, bas boost kar do. Paanch sau ka.
-- text: BAS BOOST KAR DO 😅
+- text: Har marketer ka ek aisa client hota hai 😅 (text hook ≠ spoken hook)
 
 ## MIDDLE (Version A)
 - say: Kis ke liye? Sab ke liye. Dukaan kahan hai? Gulshan mein. Delivery? Nahi, dukaan par aana parega.
@@ -73,3 +73,12 @@ Aap kis taraf the?
 
 ## Shoot guide (calendar Guide)
 1. Phone tripod par, jagah na badle. 2. Client: topi/chashma, left, right dekhe. 3. Aap: aam kapre, right, left dekhein. 4. Pehle client ki saari lines, phir kapre badal kar apni. 5. Har line ke baad 1 sec chup. 6. Client josh mein, aap thande. 7. Aakhri shot: 2 sec khamoshi se camera.
+
+## 7-reels pack (CEO 2026-12-30: 5 Jan se har script par; calendar text same, sirf hook + editing)
+- Audience first: buyer = chhota business owner jo "bas boost" ko hi marketing samajhta hai; problem = paisa sab ko dikhane mein zaya; unke lafz: "boost kar do", "sab ke liye", "paanch sau ka".
+- Text hook + spoken hook: text "Har marketer ka ek aisa client hota hai 😅" (curiosity/mirror) · spoken "Bhai, bas boost kar do. Paanch sau ka." (claim/scene).
+- Novelty: lagu nahi (mazaak hai, boring topic nahi). Reloop: punchline ("…to hazaar ka kar do") khud reloop hai.
+- Keyword CTA: nahi — goal shares hai, calendar CTA "Us dost ko bhejo jo yahi kehta hai." (bhejne wala keyword ki zarurat nahi).
+- Honest note: Matrix box = opinion + aadha actionable (seekh: "sab ke liye" boost bekaar; kya karna hai seedha nahi bataya). Calendar text locked hai, is liye angle nahi badla; actionable hissa caption/pinned comment mein ja sakta hai (user chahe to): "Boost se pehle: kis ke liye, kahan, delivery?".
+
+Rules used: Matrix box = opinion + half-actionable (calendar locked); hooks = text "Har marketer ka ek aisa client hota hai 😅" / spoken "Bhai, bas boost kar do. Paanch sau ka."; story-loop ✔; novelty ✘ (mazaak) / reloop ✔ (punchline) / keyword ✘ (share CTA).
