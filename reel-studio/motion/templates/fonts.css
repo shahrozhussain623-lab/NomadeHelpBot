@@ -3,3 +3,6 @@
 @font-face { font-family: "Amiri"; src: url("../../fonts/Amiri.ttf"); }
 @font-face { font-family: "Montserrat"; src: url("../../fonts/Montserrat.ttf"); font-weight: 900; }
 @font-face { font-family: "Bangers"; src: url("../../fonts/Bangers.ttf"); }
+@font-face { font-family: "Anton"; src: url("../../fonts/Anton.ttf"); }
+@font-face { font-family: "Inter"; src: url("../../fonts/Inter.woff2"); font-weight: 100 900; }
+@font-face { font-family: "InstrumentSerif"; src: url("../../fonts/InstrumentSerif-Italic.woff2"); font-style: italic; }

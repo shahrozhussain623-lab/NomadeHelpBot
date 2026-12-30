@@ -44,3 +44,4 @@ This calendar REPLACES every older Sheroz plan/topic list (incl. 2026-12-23-reel
   - Changed: 29 Dec caption "Ad chal raha hai, business nahi 😳"; 19 Jan "Ab apna business dekho."; 28 Jan image 2 "Reach: kitne logon ne aap ka ad dekha."
   - 31 Dec carousel image 3 said "dukaan": fixed by Editing 28 Dec, see `handoff/sheroz-aims/2026-12-31-carousel.md`.
 - 2026-12-28, 29 Dec reel (user, via CEO): keep the OLD CTA already in the ready video. Do NOT change the last line; the calendar's new CTA is cancelled. The reel is ready as it is (caption stays as in the calendar).
+- 2026-12-30 (user, via CEO): from 5 Jan onward every calendar script uses the write-script "7-reels scripting pack" (ends with `Rules used:`) and every edit uses the edit-reel "10-effects pack" (handoff line `Effects used:`). Calendar text/topics stay the same; only the hook (text + spoken) and the editing get these.

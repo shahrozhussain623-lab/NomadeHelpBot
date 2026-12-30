@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- "10 effects" pack (studied from a talking-head reel, 2026-12-30). Transparent overlays, one effect per render.
+PARAMS: fx = blur_in | giant | arc | tag | color_bars | halftone | ring | icons | stack
+  common: dur (s), color (accent, default cyan #2EC4F1), x,y (0-1 centre), size (px, optional)
+  blur_in   : words[]                       words fade in one by one out of blur
+  giant     : text, small[] (top words)     huge condensed word; run behind.py on it => "Text Behind"
+  arc       : words[], r (radius px), a0,a1 (start/end angle deg, 0 = right, -90 = top)  words curve round the head
+  tag       : text, icon (emoji/char)       small rounded tag card pops next to the key word
+  color_bars: text, sub, colors[]           strips slide in and build the word, word stays split
+  halftone  : text                          diagonal dotted beam sweeps in, text rides along it
+  ring      : r, a0, a1, width              a ring draws itself round the person (put behind.py on it for depth)
+  icons     : items[] [{icon,label}]        glossy tiles pop in one by one (cut, motion, colour, sound...)
+  stack     : words[] (big->small or mixed), sizes[] optional   words stack up one under another
+-->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;background:transparent;overflow:hidden}
+#root{position:absolute;inset:0}
+.w{position:absolute;white-space:nowrap;will-change:transform,opacity,filter}
+.big{font-family:"Anton",sans-serif;text-transform:uppercase;line-height:.9;letter-spacing:.01em}
+.thin{font-family:"Inter",sans-serif;font-weight:600}
+.tag{font-family:"Inter",sans-serif;font-weight:800;display:flex;align-items:center;gap:.35em;padding:.35em .7em;border-radius:.45em;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tile{position:absolute;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:"Inter",sans-serif;font-weight:800;
+  background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 45%,rgba(0,0,0,.05));backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,.6);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+</style></head><body><div id="root"></div>
+<script>
+const P = Object.assign({fx:"giant", dur:2.5, color:"#2EC4F1", x:.5, y:.3}, window.PARAMS);
+const R = document.getElementById('root'), C = P.color;
+const clamp = v => Math.max(0, Math.min(1, v)), ease = v => 1 - Math.pow(1 - clamp(v), 3);
+const back = v => { v = clamp(v); const c = 1.7; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); };
+const out = t => 1 - clamp((t - (P.dur - .25)) / .25);            // fade out in the last 0.25 s
+const el = (cls, txt, css) => { const d = document.createElement('div'); d.className = cls; if (txt != null) d.textContent = txt; Object.assign(d.style, css || {}); R.appendChild(d); return d; };
+const X = P.x * W, Y = P.y * H;
+let draw;
+
+if (P.fx === 'blur_in') {
+  const ws = P.words || ["So", "I'm"], fs = P.size || 120, step = P.step || .18;
+  const line = el('w thin', null, {left: X + 'px', top: Y + 'px', transform: 'translate(-50%,-50%)', fontSize: fs + 'px', color: '#fff', display: 'flex', gap: '.25em', textShadow: '0 6px 24px rgba(0,0,0,.45)'});
+  const sp = ws.map(w => { const s = document.createElement('span'); s.textContent = w; line.appendChild(s); return s; });
+  draw = t => sp.forEach((s, i) => { const p = ease((t - i * step) / .4); s.style.opacity = p * out(t); s.style.filter = `blur(${(1 - p) * 22}px)`; s.style.transform = `scale(${1.25 - .25 * p})`; s.style.display = 'inline-block'; });
+}
+if (P.fx === 'giant') {
+  const fit = (txt, want, maxW) => { const m = el('w big', txt, {fontSize: want + 'px', visibility: 'hidden'}); const w = m.offsetWidth; m.remove(); return w > maxW ? want * maxW / w : want; };
+  const fs = fit(P.text || 'TRUTH', P.size || 520, W * .92), d = el('w big', P.text || 'TRUTH', {left: X + 'px', top: Y + 'px', fontSize: fs + 'px', color: C, transformOrigin: 'center'});
+  const sm = (P.small || []).map((w, i, a) => el('w thin', w, {fontSize: Math.round(fs * .09) + 'px', color: '#fff', top: (Y - fs * .52) + 'px', left: (X + (i - (a.length - 1) / 2) * fs * .55) + 'px', transform: 'translateX(-50%)'}));
+  draw = t => { const p = back(t / .45); d.style.transform = `translate(-50%,-50%) scaleY(${.2 + .8 * p}) scaleX(${.9 + .1 * p})`; d.style.opacity = clamp(t / .15) * out(t); sm.forEach((s, i) => s.style.opacity = ease((t - .25 - i * .12) / .25) * out(t)); };
+}
+if (P.fx === 'arc') {
+  const ws = P.words || ["no", "one", "stops"], r = P.r || 330, a0 = P.a0 ?? -150, a1 = P.a1 ?? -30, fs = P.size || 64;
+  const text = ws.join(' '), chars = [...text];
+  const sp = chars.map(ch => el('w thin', ch, {fontSize: fs + 'px', color: P.textColor || C, fontWeight: 800}));
+  draw = t => { const vis = clamp(t / (P.reveal || .6)) * chars.length; sp.forEach((s, i) => { const a = (a0 + (a1 - a0) * (i + .5) / chars.length) * Math.PI / 180;
+      s.style.left = (X + Math.cos(a) * r) + 'px'; s.style.top = (Y + Math.sin(a) * r) + 'px';
+      s.style.transform = `translate(-50%,-50%) rotate(${a * 180 / Math.PI + 90}deg)`; s.style.opacity = clamp(vis - i) * out(t); }); };
+}
+if (P.fx === 'tag') {
+  const fs = P.size || 54, d = el('tag', null, {position: 'absolute', left: X + 'px', top: Y + 'px', fontSize: fs + 'px', background: C});
+  d.innerHTML = `<span>${P.icon || '▶'}</span><span>${(P.text || 'VIDEO').toUpperCase()}</span>`;
+  draw = t => { const p = back(t / .35); d.style.transform = `translate(-50%,-50%) scale(${p}) rotate(${(P.rot ?? -6) + Math.sin(t * 5) * 1.5}deg)`; d.style.opacity = (p > .01) * out(t); };
+}
+if (P.fx === 'color_bars') {
+  const fs0 = P.size || 260, m0 = el('w big', P.text || 'CAMERAS', {fontSize: fs0 + 'px', visibility: 'hidden'}), fs = Math.min(fs0, fs0 * W * .9 / m0.offsetWidth); m0.remove();
+  const cols = P.colors || [C, '#ffffff', C, '#0b3d55'], n = cols.length, txt = P.text || 'CAMERAS';
+  const box = el('w', null, {left: X + 'px', top: Y + 'px', transform: 'translate(-50%,-50%)'});
+  const meas = el('w big', txt, {fontSize: fs + 'px', visibility: 'hidden'}); const bw = meas.offsetWidth, bh = fs * .95; meas.remove();
+  box.style.width = bw + 'px'; box.style.height = bh + 'px';
+  const strips = cols.map((c, i) => { const s = document.createElement('div'); Object.assign(s.style, {position: 'absolute', left: 0, width: bw + 'px', top: (i * bh / n) + 'px', height: (bh / n + 1) + 'px', overflow: 'hidden'});
+    const bar = document.createElement('div'); Object.assign(bar.style, {position: 'absolute', inset: 0, background: c}); s.appendChild(bar);
+    const w = document.createElement('div'); w.className = 'big'; w.textContent = txt; Object.assign(w.style, {position: 'absolute', left: 0, top: (-i * bh / n) + 'px', fontSize: fs + 'px', color: i % 2 ? C : '#fff', whiteSpace: 'nowrap'}); s.appendChild(w);
+    box.appendChild(s); return {s, bar, w}; });
+  const sub = P.sub ? el('w thin', P.sub, {fontSize: Math.round(fs * .2) + 'px', color: '#fff', left: X + 'px', top: (Y + bh * .62) + 'px', transform: 'translateX(-50%)'}) : null;
+  draw = t => { strips.forEach((o, i) => { const p = ease((t - i * .07) / .35), dir = i % 2 ? 1 : -1;
+      o.s.style.transform = `translateX(${(1 - p) * dir * W}px) translateX(${dir * 10 * p}px)`; o.bar.style.opacity = 1 - ease((t - .35 - i * .05) / .3); });
+    box.style.opacity = out(t); if (sub) sub.style.opacity = ease((t - .5) / .3) * out(t); };
+}
+if (P.fx === 'halftone') {
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; Object.assign(cv.style, {position: 'absolute', inset: 0}); R.appendChild(cv); const g = cv.getContext('2d');
+  const ang = (P.angle ?? -35) * Math.PI / 180, len = Math.hypot(W, H), bw = P.width || 300;
+  const txt = el('w thin', P.text || 'stays watchable to the very last', {fontSize: (P.size || 44) + 'px', color: '#fff', fontWeight: 800, left: X + 'px', top: Y + 'px', textShadow: '0 3px 12px rgba(0,0,0,.5)'});
+  draw = t => { const p = ease(t / .5); g.clearRect(0, 0, W, H); g.save(); g.translate(X, Y); g.rotate(ang); g.globalAlpha = out(t); g.fillStyle = C;
+    const L = len * p, sp = 22; for (let u = -len / 2; u < -len / 2 + L; u += sp) for (let v = -bw / 2; v <= bw / 2; v += sp) { const rr = 8.5 * (1 - Math.abs(v) / (bw / 2 + 20)) * (0.6 + .4 * Math.sin(u / 40 + t * 8)); if (rr > .6) { g.beginPath(); g.arc(u, v, rr, 0, 7); g.fill(); } }
+    g.restore(); txt.style.transform = `translate(-50%,-50%) rotate(${ang * 180 / Math.PI}deg) translateX(${(1 - p) * -200}px) translateY(${-bw / 2 - 30}px)`; txt.style.opacity = ease((t - .2) / .3) * out(t); };
+}
+if (P.fx === 'ring') {
+  const r = P.r || 420, lw = P.width || 22, a0 = P.a0 ?? 120, a1 = P.a1 ?? 420;
+  R.innerHTML += `<svg width="${W}" height="${H}" style="position:absolute;inset:0"><path id="rp" fill="none" stroke="${C}" stroke-width="${lw}" stroke-linecap="round"/></svg>`;
+  const pth = document.getElementById('rp');
+  draw = t => { const p = ease(t / .7), e = a0 + (a1 - a0) * p, rad = d => d * Math.PI / 180;
+    const big = (e - a0) > 180 ? 1 : 0, sx = X + r * Math.cos(rad(a0)), sy = Y + r * Math.sin(rad(a0)), ex = X + r * Math.cos(rad(e)), ey = Y + r * Math.sin(rad(e));
+    pth.setAttribute('d', p > .001 ? `M${sx},${sy} A${r},${r} 0 ${big} 1 ${ex},${ey}` : ''); pth.style.opacity = out(t); };
+}
+if (P.fx === 'icons') {
+  const items = P.items || [{icon: '✂', label: 'CUTS'}, {icon: '▶', label: 'MOTION'}, {icon: '◐', label: 'COLOUR'}, {icon: '♫', label: 'SOUND'}];
+  const sz = P.size || 230, gap = 26, cols = P.cols || 2, rows = Math.ceil(items.length / cols), step = P.step || .35;
+  const tiles = items.map((it, i) => { const cx = X + ((i % cols) - (cols - 1) / 2) * (sz + gap), cy = Y + (Math.floor(i / cols) - (rows - 1) / 2) * (sz + gap);
+    const d = el('tile', null, {left: (cx - sz / 2) + 'px', top: (cy - sz / 2) + 'px', width: sz + 'px', height: sz + 'px'});
+    d.innerHTML = `<div style="font-size:${sz * .42}px;line-height:1">${it.icon}</div><div style="font-size:${sz * .11}px;margin-top:${sz * .05}px;letter-spacing:.06em">${it.label}</div>`; return d; });
+  draw = t => tiles.forEach((d, i) => { const p = back((t - i * step) / .35), hi = clamp(1 - Math.abs(t - i * step - .25) / .35);
+    d.style.transform = `scale(${p})`; d.style.opacity = (p > .01) * out(t); d.style.background = `linear-gradient(160deg,rgba(255,255,255,${.5 + .3 * hi}),${C}${hi > .2 ? 'cc' : '66'} 60%)`; });
+}
+if (P.fx === 'stack') {
+  const ws = P.words || ['and', "let's", 'get', 'your', 'edits', 'moving'];
+  const sizes = P.sizes || ws.map((w, i) => i === ws.length - 1 ? 150 : 70 + (i % 3) * 25);
+  let y = Y; const parts = ws.map((w, i) => { const d = el('w ' + (sizes[i] >= 110 ? 'big' : 'thin'), w, {fontSize: sizes[i] + 'px', color: i % 2 ? C : '#fff', fontWeight: 800, left: X + 'px', top: y + 'px', lineHeight: .95, textShadow: '0 4px 16px rgba(0,0,0,.45)'}); y += sizes[i] * .92; return d; });
+  const step = P.step || (P.dur - .6) / ws.length;
+  draw = t => parts.forEach((d, i) => { const p = back((t - i * step) / .3); d.style.transform = `translate(-50%,0) translateY(${(1 - p) * 40}px) scale(${.6 + .4 * p})`; d.style.opacity = clamp(p) * out(t); });
+}
+window.seek = t => draw && draw(t);
+window.seek(0);
+</script></body></html>

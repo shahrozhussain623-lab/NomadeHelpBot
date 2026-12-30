@@ -12,7 +12,7 @@
 - Hook line as big on-screen text; visual change on the head-fake "snap" line; small SFX/zoom on each re-hook line; keep biggest payoff visual for the end.
 - Check the platform retention graph; the drop moment = the part to fix.
 
-## edita.visuals "10 effects in one talking-head reel" (IG DhbsqUKh6FR, studied 2026-12-30) — SAVED, NOT ACTIVE
+## edita.visuals "10 effects in one talking-head reel" (IG DhbsqUKh6FR, studied 2026-12-30) — ✅ NOW ACTIVE (user 2026-12-30), see edit-reel "10-effects pack"
 One talking-head shot (no cuts), 34 s; every 2–3 s a new effect, tied to the spoken word:
 1. Blur-In Title: first words fade in from blur.
 2. Text Behind: huge word ("TRUTH") placed BEHIND the person (person cut-out on top), small words above.
