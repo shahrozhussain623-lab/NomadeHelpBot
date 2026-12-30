@@ -39,6 +39,16 @@ the ready-to-send message itself is in the LEAD's language (mirror it: Roman Urd
 WhatsApp/DM style: greeting → 1 line appreciation (true) → 2–3 numbered fixes (short) → 1 proof line (only if it fits) → small ask as a question.
 Max ~90 words unless the user asks for more. Emojis max 1–2.
 
+## User rules (2026-12-30, Subhan lead) — always apply
+- Start with a warm greeting + short haal-chaal ("Wa Alaikum Assalam ... kaise hain?").
+- Never write "jaisa maine reel mein kaha tha" / quote our reel back to the lead.
+- Point out ONLY the problems (specific, true). NEVER name the solution or the service before the call
+  (no "revamp", "new website", "ads plan", no price hints) — the lead sees money and runs.
+  Instead: "is par proper discuss kar lete hain call par".
+- Open loop hook: say there are 2–3 more things you will show on the call.
+- Respectful wording: "aap ke products / shop ke items", never "shop ka maal".
+- Category-specific trust gap: electronics → guarantee/warranty must be mentioned; check it.
+
 ## Objections (Roman Urdu base; adapt to lead's language)
 - **"Price kya hai?" (too early):** "Bilkul batata hoon. Pehle 10 min mein aap ka account dekh loon, taake jo price bataun woh aap ke kaam ki ho. Kal 5 ya 8 baje?"
 - **"Soch kar batata hoon":** "Zaroor. Bas itna bata dein, kis cheez pe soch rahe hain — budget, time ya result ka bharosa? Usi ka jawab de deta hoon."
