@@ -3,4 +3,4 @@ No phone numbers or emails here — Instagram handle only.
 
 | Date | Handle | Source | Their problem | Stage | Next step |
 |---|---|---|---|---|---|
-| 2026-12-30 | (IG DM, accessoriesworld.shop owner) | 29 Dec reel "Clicks aa rahe hain, order nahi" (CTA: DM website link) | Mobile accessories site, Karachi: no Meta Pixel, no COD/delivery/return/reviews on home page, first screen explains process not offer, brand-logo product (ad ban risk) | 1 New → reply sent? | Ask for 10-min call; follow-up 31 Dec |
+| 2026-12-30 | subhan_zulfiqar_3 (accessoriesworld.shop, Nazimabad Karachi) | 29 Dec reel "Clicks aa rahe hain, order nahi" (CTA: DM website link) | Asked what to improve on site. Checked 30 Dec: no Meta Pixel/GA, first screen explains WhatsApp process instead of offer, no COD/return/reviews text, Mercedes-AMG logo cover (ad ban risk) | 1 New → reply drafted (3 fixes + perfume proof + 10-min call ask) | Follow-up 31 Dec (Day 1 tip, no ask) |
