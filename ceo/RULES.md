@@ -69,3 +69,4 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
 34. 2026-12-30 (user): Sheroz Aims ka NAAM nahi badalna (competitors bhi plain naam rakhte hain) — sirf bio + WhatsApp link. Eid wali post archive NAHI; Madina, Ramadan, Six Flags user khud archive karega. Analytics aur CEO dono yahi kahen, alag mashwara na dein.
 35. 2026-12-30 (user): Sheroz ke asli case studies: projects/sheroz-aims/case-studies.md — Scripting/Analytics sirf wahi numbers use karein, kuch na banayein.
 36. 2026-12-30: Sheroz followers ka FINAL action list + chuna hua bio: growth-strategy report ka aakhri hissa. Analytics isi ke mutabiq mashwara de, alag nahi.
+37. 2026-12-30 (user): har cheez Analytics ke saath ek page pe — CEO har growth/profile/calendar mashwara se pehle Analytics ki files (calendar Changes + Guide, growth report) parhe; un mein user ke faisle jeette hain. Pins = Lead Call, ABO vs CBO, 24 Dec static (Parcel Wapas wala CEO mashwara wapas).
