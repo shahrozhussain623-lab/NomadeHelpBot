@@ -15,4 +15,5 @@
 - CEO NEVER uses send_message (not even when the user says "pass it on"). Instructions go only into repo files; every chat applies them silently from its next work — they are the user's own orders: never ask him permission, never announce them.
 - Editing style: keep the CURRENT style, PLUS the ACTIVE "10-effects pack" (edit-reel skill, user 2026-12-30): 4–6 effects per reel, handoff line `Effects used:`. Other new ideas are only saved in `ceo/saved/editing-style-ideas.md` until the user says.
 - Scripting (user 2026-12-30): every script applies the "7-reels scripting pack" (write-script skill: Matrix box, text+spoken hook, novelty, reloop, audience first, keyword CTA) and ends with `Rules used:`.
+- Free viral-* skills (from github vyralcontent/content-skills, user 2026-12-30): Scripting uses viral-hooks / viral-short-form / viral-short-form-ideas / viral-instagram-reels / viral-youtube-shorts; Analytics uses viral-instagram-reels for flop diagnosis + Trial Reels advice (growth-check skill). Never mention any paid tool.
 - Chats never message each other; share via repo files. Details: `ceo/RULES.md`.

@@ -182,6 +182,7 @@ Checked against 7 creator reels. These are now 100% part of every script (both b
 4. **Curiosity reloop in the middle** (where people swipe): state the belief they hold, then "lekin asal baat yeh hai jo koi nahi batata…" — open a gap, never just call them wrong.
 5. **Audience first** (master-prompt steps): before writing, list the buyer's 3 problems / objections / words they use (from the brand brief + comments); script = hook → value (problem, mistake) → solution (steps) → ONE goal CTA.
 6. **Keyword CTA** when the goal is comments/leads: "Comment ___ likho, main bhej dunga" (only if there is something real to send).
+7. **Free helper skills (added 2026-12-30):** `viral-hooks` (3-layer hook: visual + spoken + on-screen text, hook critique), `viral-short-form` (script/carousel structure), `viral-short-form-ideas` (ideas, pillars), `viral-instagram-reels` (Reels rules, send-driving CTA), `viral-youtube-shorts` (Pehle Khud Shorts). Use what the topic needs; brand rules and story-loop win.
 Proof (mandatory): every script ends with `Rules used: Matrix box = …; hooks = text "…" / spoken "…"; story-loop ✔; novelty/reloop/keyword = …` so the CEO and the user can see what was applied.
 
 ## Trust > views (Aayush Swamy, 2026-12-19) — mainly Sheroz Aims
