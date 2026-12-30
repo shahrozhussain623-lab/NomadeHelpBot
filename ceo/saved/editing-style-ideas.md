@@ -11,3 +11,18 @@
 ## From story-loop guide (saved)
 - Hook line as big on-screen text; visual change on the head-fake "snap" line; small SFX/zoom on each re-hook line; keep biggest payoff visual for the end.
 - Check the platform retention graph; the drop moment = the part to fix.
+
+## edita.visuals "10 effects in one talking-head reel" (IG DhbsqUKh6FR, studied 2026-12-30) — SAVED, NOT ACTIVE
+One talking-head shot (no cuts), 34 s; every 2–3 s a new effect, tied to the spoken word:
+1. Blur-In Title: first words fade in from blur.
+2. Text Behind: huge word ("TRUTH") placed BEHIND the person (person cut-out on top), small words above.
+3. Arc Captions: small words curve around the head.
+4. Video Card: small "VIDEO" tag card pops next to the key word.
+5. Color Bars: bold word split by coloured strips ("CAMERAS / LENSES").
+6. Halftone Beam: diagonal dotted beam sweeps across, text along it.
+7. Face Slices: face cut in horizontal strips that slide apart ("we break down").
+8. Ring Draw: a ring/arc draws itself around the person.
+9. Icon Tiles: glossy icon tiles (cuts, motion, colour, sound) pop in as the words are said.
+10. Stacked Words: words stacked big-to-small at the end ("and let's get your edits moving").
+Look: one accent colour (cyan) + white, condensed bold font for big words, thin font for small words; key word = huge, filler words = tiny; words appear exactly on the beat of speech.
+Free way to make it later: ffmpeg + Python (person cut-out with a free segmentation model, e.g. rembg/mediapipe, installed only on the cloud server).
