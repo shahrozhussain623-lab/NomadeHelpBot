@@ -17,7 +17,7 @@ Marks: **[D] = seen in the data**, **[A] = my inference**, **[M] = recommendatio
   1. The profile does not say why to follow.
   2. The hook loses 2 out of 3 people in 3 seconds (66–74% skip).
   3. No share or save trigger.
-  4. Old off-niche posts (Ramadan, Madina, Six Flags) may still be visible. Not checked.
+  4. Old off-niche posts (Ramadan, Madina, Six Flags) — user archives these himself; Eid post stays (user 30 Dec). Not checked.
 - **[M] Change now:**
   - Name, bio and link (section 8).
   - Pin 3 posts.
@@ -104,7 +104,7 @@ The Sheroz calendar is active, so this plan **follows the calendar** and adds ho
 | Thu 21 Jan | Jaldi reply | A | Static | "1 ghanta = 7x chance" | Save | 8 PM |
 
 ## 8. PROFILE OPTIMIZATION
-- **Name field:** `Sheroz | Meta & Google Ads`
+- **Name field:** ❌ DO NOT CHANGE — keep "Sheroz Hussain Siddiqui" (final, user + CEO 30 Dec: competitors @anuation_labs "Anuation Labs", @shebin.ads "Shebin PT" keep plain names; only the bio changes).
 - **Bio:**
 ```
 Ads se sirf likes nahi, orders 📈
@@ -183,7 +183,7 @@ Pakistani online business ke liye Meta & Google Ads
 4. **Time:** 8 PM wali reels ki average reach ~285 hai aur 9 PM wali ki ~197.
    - Lead Call ko nikaal dein to 8 PM ~215 aur 9 PM ~197 bachta hai, yani farq chhota hai.
    - **Abhi 8 PM PKT rakhein**, aur 1 PM ka test jaari rakhein.
-5. **Grid:** purani off-niche posts (Six Flags, Madina, Eid, Ramadan) abhi bhi grid pe hain. Unhein archive karein.
+5. **Grid:** purani off-niche posts (Six Flags, Madina, Eid (KEEP, user 30 Dec), Ramadan) abhi bhi grid pe hain. Unhein archive karein.
 6. **Follow ke numbers:** Meta "follows" aur audience ka data 100 followers ke baad dikhata hai, is liye abhi nahi mila.
 
 ## Needed for a better audit

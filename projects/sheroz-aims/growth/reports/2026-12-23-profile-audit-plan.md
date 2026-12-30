@@ -18,7 +18,7 @@ dikhata aur Instagram login maangta hai, is liye woh **check nahi hue**; un ke l
 | Facebook Page | 3 follows | Customer Gaya reel 242 plays, FB par sab se zyada |
 
 ## 2. Profile fix (copy-paste)
-- **Name field:** `Sheroz | Meta & Google Ads`
+- **Name field:** ❌ DO NOT CHANGE — keep "Sheroz Hussain Siddiqui" (final, user + CEO 30 Dec: competitors @anuation_labs "Anuation Labs", @shebin.ads "Shebin PT" keep plain names; only the bio changes).
 - **Bio:**
 ```
 Ads se sirf likes nahi, orders 📈
