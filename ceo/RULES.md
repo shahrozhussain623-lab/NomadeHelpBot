@@ -71,3 +71,4 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
 36. 2026-12-30: Sheroz followers ka FINAL action list + chuna hua bio: growth-strategy report ka aakhri hissa. Analytics isi ke mutabiq mashwara de, alag nahi.
 37. 2026-12-30 (user): har cheez Analytics ke saath ek page pe — CEO har growth/profile/calendar mashwara se pehle Analytics ki files (calendar Changes + Guide, growth report) parhe; un mein user ke faisle jeette hain. Pins = Lead Call, ABO vs CBO, 24 Dec static (Parcel Wapas wala CEO mashwara wapas).
 38. 2026-12-30 (user): 12 Jan = perfume case study reel. CEO⇄Analytics discussion table: ceo/analytics-sync.md (dono pehle parhein, har faisla wahan; ikhtilaf ho to 'Analytics view:').
+39. 2026-12-30 (user): Lead system = lead-reply skill + leads/sheroz-aims/LEADS.md. Pehla lead: accessoriesworld.shop (29 Dec reel CTA se).
