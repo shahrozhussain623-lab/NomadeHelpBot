@@ -20,3 +20,8 @@ How it works:
 - 2026-12-30: case studies saved: `projects/sheroz-aims/case-studies.md` (only these numbers).
 - 2026-12-30: 12 Jan reel is now the perfume case study (see calendar Changes).
 - 2026-12-30: follower action list: end of `projects/sheroz-aims/growth/reports/2026-12-30-growth-strategy.md`.
+- 2026-12-30: Comment list (verified with Graph API, 30 Dec). The user comments here daily (5 useful comments, no links):
+  - Same niche (best): @anuation_labs 8.3K, @shebin.ads 10.8K
+  - Big Pakistani audiences (business owners and learners): @hishamsarwar 123K, @extremecommerce 87.6K (eCom community), @azadchaiwala 524K (business)
+  - eCom sellers: @ecommercewithsaqib 9.6K (Amazon)
+  - Meta token renewed 30 Dec (60 days).
