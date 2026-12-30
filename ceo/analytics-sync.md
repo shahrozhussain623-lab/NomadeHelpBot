@@ -1,0 +1,22 @@
+# CEO ⇄ Analytics — one page (user rule 2026-12-30)
+User: "discuss everything with Analytics, be on the same page always."
+Chats cannot message each other, so THIS file is the discussion table. Newest last.
+
+How it works:
+- **CEO:** before ANY growth, profile, bio, time or calendar advice, read Analytics' files (calendar + "Changes" + Guide tab, latest growth report, this file).
+  Write every decision here (and in the calendar "Changes" if it touches the calendar).
+- **Analytics:** read this file first in every reply about growth, time, caption or calendar. Follow the decisions here.
+  If it disagrees (data says otherwise), it writes `Analytics view:` here with the data and tells the user in one line. It never silently gives different advice.
+- Past user decisions in the calendar Guide tab win over new ideas from either side.
+
+## Decisions
+- 2026-12-30: Windsor replaced by free Meta Graph API (growth-check skill). Pehle Khud is paused until the user gives access.
+- 2026-12-30: Sheroz NAME stays "Sheroz Hussain Siddiqui". Analytics was right (competitors keep plain names).
+- 2026-12-30: Sheroz bio (user chose):
+  "Ads that bring orders, not just likes 📈 / 3M → 10M | 120K → 1.5M | 4x–6x ROAS / Meta & Google Ads for Pakistani businesses / DM "ADS" 👇"
+  + WhatsApp link.
+- 2026-12-30: archive Madina, Ramadan and Six Flags; the Eid post STAYS.
+- 2026-12-30: pins stay as decided with Analytics: Lead Call, ABO vs CBO, 24 Dec static.
+- 2026-12-30: case studies saved: `projects/sheroz-aims/case-studies.md` (only these numbers).
+- 2026-12-30: 12 Jan reel is now the perfume case study (see calendar Changes).
+- 2026-12-30: follower action list: end of `projects/sheroz-aims/growth/reports/2026-12-30-growth-strategy.md`.
