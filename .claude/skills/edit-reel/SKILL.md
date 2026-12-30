@@ -138,6 +138,7 @@ line in the post description — tell the user).
 | `model3d.html` | 3D model turntable | model (file:// path from `assets.py model`), bg, spin, y |
 | `urdu_text.html` | 2D Urdu kinetic statement | text, highlight, color, y, urdu, bg |
 | `headline.html` | 2D "BREAKING" headline slams (add `thud` SFX per slam) | lines[], tag, every, urdu |
+| `fx_pack.html` | **10-effects pack** (see "10-effects pack" below): fx = blur_in, giant, arc, tag, color_bars, halftone, ring, icons, stack | fx, dur, color, x, y, + per-fx params (header of the file) |
 | `verse.html` | Qur'an/hadith: Arabic + Urdu + reference (**verify the text**) | arabic, urdu, ref, bg |
 | `poster.html` → `.png` | profile pic, post, thumbnail, end card | title, sub, urdu, symbol, c1, c2, accent |
 New animation needed? Write a new template in `reel-studio/motion/templates/` with the same
@@ -314,6 +315,26 @@ Analytics chats save their findings as open PRs (they cannot merge). Before edit
 `analytics/*` PRs and `projects/<project>/growth/reports/` on those branches
 (`gh api "repos/<owner>/<repo>/pulls?state=open"`) and apply their editing rules.
 Opening hook: `motion/templates/hook.html` (big text on frame 0, no fade) + B-roll entry `"nofade": true`.
+
+## ⭐ 10-effects pack — ACTIVE on every reel (user order via CEO, 2026-12-30; overrides "saved only" below for these effects)
+Studied from a talking-head reel (one shot, a new effect every 2–3 s, exactly on the spoken word). All free, cloud only.
+| # | Effect | How |
+|---|---|---|
+| 1 | Blur-In title (first words) | `fx_pack.html` fx=blur_in, words[] |
+| 2 | Text Behind (huge word behind him) | fx=giant (text, small[]) → `pipeline/behind.py base.mp4 giant.mov <start> out.mov` |
+| 3 | Arc captions (words curve round the head) | fx=arc, words[], x/y = head centre, r ≈ 300–380 |
+| 4 | Video card / tag next to the key word | fx=tag, text, icon |
+| 5 | Color bars (word built from sliding strips) | fx=color_bars, text, sub |
+| 6 | Halftone beam (dotted diagonal beam + text) | fx=halftone, text |
+| 7 | Face slices (face cut in strips that slide) | `camera.py` "slices": [{start,end,y0,y1,n,shift}] |
+| 8 | Ring draw (ring draws itself round him) | fx=ring → behind.py so the ring passes behind him |
+| 9 | Icon tiles (glossy tiles pop one by one) | fx=icons, items[{icon,label}] |
+| 10 | Stacked words (closing line stacked big/small) | fx=stack, words[], sizes[] |
+Rules:
+- Every reel uses **4–6** of them (not all 10), each on the exact word it shows (word timings), 1 effect at a time, one every ~3–6 s; ALWAYS blur_in on the first line and stack on the last line/CTA.
+- Brand look stays: accent colour = the brand's colour (Sheroz: teal/orange per `projects/sheroz-aims/style.md`; Pehle Khud: its own palette, Urdu words in Nastaliq — giant/stack/color_bars only with short Urdu/Roman words). Captions rules stay (chest height, never over the eyes); big words go above the head or behind him.
+- Proof: every edit handoff (`handoff/<brand>/<date>-<topic>.md`) has a line `Effects used: <names + seconds>` so the CEO and the user can see them.
+- Needs `install.sh rembg` (Text Behind, Ring, Face slices need the person cut-out) and opencv (`pip install opencv-python-headless`), cloud only.
 
 ## Editing style = CURRENT style (user, 2026-12-19)
 Keep the current editing style. New style ideas (FXJ styles, creator-reel editing tips, story-loop editing) are only SAVED in `ceo/saved/editing-style-ideas.md` — NOT active. Use them only when the CEO later adds a rule here saying which point to change.
