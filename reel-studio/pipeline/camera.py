@@ -6,7 +6,9 @@ usage: camera.py in.mp4 out.mp4 camera.json
 camera.json: {"keys":[{"t":0,"s":1.0,"dx":0}, ...],          # s = zoom, dx = px shift (+ = person to the right)
               "anchor_y":0.3,                                   # zoom anchor (face height, 0-1)
               "clones":[{"start":11.9,"end":14.0,"scale":0.74,"dx":330,"offsets":[-0.6,0.6]}],
-              "outlines":[{"start":22.3,"end":25,"color":[255,255,255],"width":9}]}   # "doodle boil" outline around him"""
+              "outlines":[{"start":22.3,"end":25,"color":[255,255,255],"width":9}],   # "doodle boil" outline around him
+              "slices":[{"start":17.0,"end":18.2,"y0":0.18,"y1":0.42,"n":6,"shift":70}]}  # FACE SLICES: band y0-y1 (0-1) cut into
+                                                                # n strips that slide apart left/right and snap back"""
 import sys, json, subprocess, numpy as np, cv2
 W, H, FPS = 1080, 1920, 30
 src, out, cfg = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3]))
@@ -74,6 +76,16 @@ for i in range(n):
             p = min(1, (t - o["start"]) / .2, (o["end"] - t) / .2)
             col = np.array(o.get("color", [255, 255, 255])[::-1], np.float32)
             f = f.copy(); f[ring] = (f[ring] * (1 - p) + col * p).astype(np.uint8)
+    for sl in cfg.get("slices", []):
+        if sl["start"] <= t <= sl["end"]:
+            d = sl["end"] - sl["start"]; u = (t - sl["start"]) / d
+            p = ss(min(1, u / .3)) * ss(min(1, (1 - u) / .3))       # open, hold, close
+            y0, y1, ns = int(sl.get("y0", .18) * H), int(sl.get("y1", .42) * H), sl.get("n", 6)
+            g = f.copy(); hh = (y1 - y0) / ns
+            for k in range(ns):
+                a, b = int(y0 + k * hh), int(y0 + (k + 1) * hh)
+                g[a:b] = np.roll(f[a:b], int((1 if k % 2 else -1) * sl.get("shift", 70) * p), axis=1)
+            f = g
     s, dx = cam(t)
     enc.stdin.write(xform(f, s, dx).tobytes())
 enc.stdin.close(); enc.wait(); print("ok", out, n)

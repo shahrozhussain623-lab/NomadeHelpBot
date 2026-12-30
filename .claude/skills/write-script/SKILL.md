@@ -174,5 +174,15 @@ Also (from the story-loop pack): keep the user's own voice and words where they 
 Before/after examples (pattern only, write in Roman Urdu): ✗ "3 tips for better lighting…" → ✓ "Meri videos ek saal sasti lagti rahin, main gear khareedta raha. (stakes) Jo cheez kaam aayi us ka kharcha zero tha. (question) Sab kehte hain achi light lo. Maine apni band kar di. (head fake) Khirki hai. Lekin sirf tab jab sahi taraf baitho, aur zyada log ghalat baithte hain. (re-hook)"
 Combine with the FXJ method and creator lessons, but only the tricks this topic needs. Story loop itself is always on.
 
+## ⭐ 7-reels scripting pack — ACTIVE on every script (user order via CEO, 2026-12-30)
+Checked against 7 creator reels. These are now 100% part of every script (both brands), on top of story-loop:
+1. **Idea Value Matrix (pick the box BEFORE writing).** Fact + not actionable = "take my word" slop; opinion + not actionable = yap slop; fact + actionable = views but no trust (overdone); **opinion + actionable = the target** (your own take that the viewer can DO today). Every script states its box; if it is not "opinion + actionable", rewrite the angle (e.g. not "ads ka CPC kya hai" but "main CPC nahi dekhta, pehle yeh 1 cheez check karo").
+2. **Text hook + spoken hook together (both brands).** Line 1 spoken AND a different on-screen text hook on frame 0 (text = curiosity, voice = the claim). Write both in the script table.
+3. **Illusion of Novelty** for any "boring" topic: new reveal → contrast with what they believe → urgency (one number + a clock) → bullseye proof (source on screen).
+4. **Curiosity reloop in the middle** (where people swipe): state the belief they hold, then "lekin asal baat yeh hai jo koi nahi batata…" — open a gap, never just call them wrong.
+5. **Audience first** (master-prompt steps): before writing, list the buyer's 3 problems / objections / words they use (from the brand brief + comments); script = hook → value (problem, mistake) → solution (steps) → ONE goal CTA.
+6. **Keyword CTA** when the goal is comments/leads: "Comment ___ likho, main bhej dunga" (only if there is something real to send).
+Proof (mandatory): every script ends with `Rules used: Matrix box = …; hooks = text "…" / spoken "…"; story-loop ✔; novelty/reloop/keyword = …` so the CEO and the user can see what was applied.
+
 ## Trust > views (Aayush Swamy, 2026-12-19) — mainly Sheroz Aims
 Views were never the goal, customers are. The right 10,000 followers beat the wrong 100,000. Add a **buyer filter**: speak to the exact buyer (e.g. "agar aap ka business ads pe paisa laga raha hai…") so only possible clients stay. Show real proof, own story/mistakes, and why you're good at it (positioning). AI content is everywhere → trust is scarce; sound human. If views are fine but no DMs: it's a trust/offer problem, not a views problem.
