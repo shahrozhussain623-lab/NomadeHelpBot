@@ -1,6 +1,6 @@
 # Sheroz Aims (@sheroz.aims) — Growth strategy (CEO, 30 Dec 2026)
 
-**Data:** Windsor data from 2, 12 and 23 Dec (in the repo). Windsor could not be read on 30 Dec: no Instagram account is selected there.
+**Data:** Windsor data from 2, 12 and 23 Dec, plus fresh Meta Graph API data from 30 Dec (section at the end).
 Profile picture, highlights and the grid were not visible in any data, so they were **not checked**.
 Marks: **[D] = seen in the data**, **[A] = my inference**, **[M] = recommendation**.
 
@@ -152,6 +152,39 @@ Pakistani online business ke liye Meta & Google Ads
   - Make the winning pattern into a series ("Customer gaya #1, #2…").
   - Full report on 31 Jan.
 - No promised follower or view numbers.
+
+
+## ✅ Taaza data — Meta Graph API, 30 Dec 2026 (upar wale andazon ki tasdeeq)
+**Account (1–30 Dec):**
+- Followers: 33 (2 Dec ko 29 the), following 5, posts 45.
+- Reach 1,554, views 2,828.
+- Profile visits 84, link clicks 0, engaged accounts 39.
+- Bio ab bhi "Performance Marketer" hai, aur link nahi lagaya gaya.
+
+| Post (PKT) | Reach | Views | Avg watch | Shares | Saves |
+|---|---|---|---|---|---|
+| 29 Dec 8 PM Landing Page (1 din purani) | 86 | 108 | 4.1 s | 0 | 0 |
+| 27 Dec 8 PM Parcel wapas | 260 | 322 | **9.0 s** | 0 | 0 |
+| 24 Dec 8 PM Static (Main Sheroz) | 57 | 135 | — | 0 | 0 (3 profile visits) |
+| 22 Dec 8 PM Customer Gaya | 154 | 203 | 7.3 s | 0 | 1 |
+| 20 Dec 9 PM Google Business Profile | 191 | 245 | 5.7 s | 0 | 0 |
+| 17 Dec 9 PM TikTok Ads | 148 | 161 | 5.0 s | 0 | 1 |
+| 15 Dec 9 PM Google ad Manchester | 202 | 282 | 5.9 s | 2 | 0 |
+| 13 Dec 8 PM **Lead Call** | **495** | **585** | 6.4 s | 1 | 0 |
+| 9 Dec 8 PM Boost Post | 232 | 310 | 5.7 s | 0 | 0 |
+| 6 Dec 9 PM Meta Ads Update | 251 | 338 | 7.1 s | 0 | 1 |
+
+**Data kya batata hai:**
+1. **Profile follow nahi karwati:** 84 log profile pe aaye aur sirf ~4 ne follow kiya, yani ~5%. **Bio aur link theek karna sab se pehla kaam hai.**
+2. **Share na hone ke barabar:** 10 reels pe kul 3 shares aur 3 saves.
+   - Isi wajah se har reel ~150–260 reach pe ruk jaati hai.
+   - Har reel pe "us dost ko bhejo" wala CTA lagayein.
+3. **Watch time:** zyada tar reels 5–7 second dekhi jaati hain. Parcel wapas (9 s) aur 2 Metrics (8.9 s) sab se zyada dekhi gayin. Kahani + nuksan wala hook kaam karta hai.
+4. **Time:** 8 PM wali reels ki average reach ~285 hai aur 9 PM wali ki ~197.
+   - Lead Call ko nikaal dein to 8 PM ~215 aur 9 PM ~197 bachta hai, yani farq chhota hai.
+   - **Abhi 8 PM PKT rakhein**, aur 1 PM ka test jaari rakhein.
+5. **Grid:** purani off-niche posts (Six Flags, Madina, Eid, Ramadan) abhi bhi grid pe hain. Unhein archive karein.
+6. **Follow ke numbers:** Meta "follows" aur audience ka data 100 followers ke baad dikhata hai, is liye abhi nahi mila.
 
 ## Needed for a better audit
 1. **Windsor:** select only `sheroz.aims` at onboard.windsor.ai (Instagram), so the latest numbers can be read automatically.
