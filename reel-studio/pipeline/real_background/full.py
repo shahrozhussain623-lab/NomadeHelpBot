@@ -6,13 +6,16 @@ cv2.setNumThreads(1);BG['D']=('B97261.jpg',330/640)
 c=int(sys.argv[1]);test=[int(x) for x in sys.argv[2:]]
 so=ort.SessionOptions();so.intra_op_num_threads=1
 s=ort.InferenceSession('rvm_resnet50_fp32.onnx',so,providers=['CPUExecutionProvider'])
-dec=subprocess.Popen(['ffmpeg','-v','error','-i',f'../clips/{c}.mp4','-vf','scale=1080:1920,fps=30','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
 mk=np.load(f'../mask_{c}.npy');n=len(mk);NECK={1:640,2:660,3:700,4:700,5:700}[c]
 P={}
+ds=np.array([.3],np.float32)
 # static background plate of the original shot (half size), to recognise leftovers of the garden
 _raw=subprocess.run(['ffmpeg','-v','error','-i',f'../clips/{c}.mp4','-vf','scale=540:960,fps=30','-f','rawvideo','-pix_fmt','bgr24','-'],capture_output=True).stdout
-_F=np.frombuffer(_raw,np.uint8).reshape(-1,960,540,3);_id=[i for i in range(0,min(n,len(_F)),max(1,n//24))]
-_S=np.stack([_F[i] for i in _id]).astype(np.float32);_M=np.stack([cv2.dilate(mk[i],np.ones((25,25)))>20 for i in _id]);_S[_M]=np.nan
+_F=np.frombuffer(_raw,np.uint8).reshape(-1,960,540,3);_r=[np.zeros((1,1,1,1),np.float32)]*4;_A=[]
+for _f in _F:
+    _,_p,*_r=s.run(None,dict(src=_f[...,::-1].transpose(2,0,1)[None].astype(np.float32)/255,r1i=_r[0],r2i=_r[1],r3i=_r[2],r4i=_r[3],downsample_ratio=np.array([.6],np.float32)));_A.append((_p[0,0]*255).astype(np.uint8))
+_id=[i for i in range(0,min(n,len(_F)),max(1,n//24))]
+_S=np.stack([_F[i] for i in _id]).astype(np.float32);_M=np.stack([cv2.dilate(np.maximum(mk[i],_A[i]),np.ones((19,19)))>20 for i in _id]);_S[_M]=np.nan
 import warnings;warnings.filterwarnings('ignore')
 PLT=np.nanmedian(_S,0);KN=(np.isfinite(PLT[...,0])&((~_M).sum(0)>=2)).astype(np.float32);PLT=np.nan_to_num(PLT);del _S,_M,_F,_raw
 for k in 'BD':
@@ -27,7 +30,7 @@ def clean(a,F,i,f):
     g=np.clip((F[...,1]-np.maximum(F[...,0],F[...,2]*.93)-2)/10,0,1);y=np.clip((F[...,1]-F[...,0]-38)/20,0,1)*np.clip((F[...,1]*1.22-F[...,2])/12,0,1)
     leaf=np.clip(2*cv2.GaussianBlur(np.maximum(g,y),(0,0),5),0,1)
     d=np.abs(cv2.resize(f,(540,960),interpolation=cv2.INTER_AREA).astype(np.float32)-PLT).max(2);bgn=KN*(1-np.clip((cv2.GaussianBlur(d,(0,0),1.5)-16)/16,0,1))
-    bgn=cv2.resize(cv2.morphologyEx(bgn,cv2.MORPH_OPEN,np.ones((5,5))),(1080,1920));tight=np.clip((m-.35)/.3,0,1)
+    bgn=cv2.resize(cv2.morphologyEx(bgn,cv2.MORPH_OPEN,np.ones((5,5))),(1080,1920));tight=np.clip((cv2.erode(m,np.ones((21,21)))-.35)/.3,0,1)
     b=a*(1-leaf*(1-lim))*(1-bgn*(1-tight))
     h=np.clip((b-.42)/.45,0,1);h=h*h*(3-2*h);h=np.clip((cv2.GaussianBlur(cv2.morphologyEx(h,cv2.MORPH_OPEN,EL),(0,0),1.4)-.2)/.7,0,1)
     return np.clip((b-.12)/.8,0,1)*(1-w)+h*w
@@ -36,7 +39,8 @@ def comp1(F,a,k):
     e=(np.clip((1-lowblur(a,9,2))*2,0,1)*a)[...,None]*.22;p=p*(1-e)+wr*e
     return np.clip(p*a3+b*(1-.16*lowblur(a,70)[...,None])*(1-a3),0,255).astype(np.uint8)
 E={} if test else {k:subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-i',f'../clips/{c}.mp4','-map','0:v','-map','1:a','-threads','1','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k',f'bg_{k}_{c}.mp4'],stdin=subprocess.PIPE) for k in 'BD'}
-r=[np.zeros((1,1,1,1),np.float32)]*4;ds=np.array([.3],np.float32);warm=None
+dec=subprocess.Popen(['ffmpeg','-v','error','-i',f'../clips/{c}.mp4','-vf','scale=1080:1920,fps=30','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
+r=[np.zeros((1,1,1,1),np.float32)]*4
 for i in range(n):
     q=dec.stdout.read(1080*1920*3)
     if len(q)<1080*1920*3:break
