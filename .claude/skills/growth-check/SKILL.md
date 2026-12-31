@@ -143,7 +143,7 @@ Free, official, no account limit. Token is saved as a network secret for `graph.
 - FB Page: `/{page}/insights?metric=page_impressions_unique,page_post_engagements&period=day`
 - Token lasts ~60 days (made 30 Dec 2026). On error 190 tell the user in one Roman Urdu line:
   "Meta token expire ho gaya, Graph API Explorer se naya bana kar 'Extend' karein" — nothing else.
-- Windsor is no longer used.
+- If Graph API errors (blocked/expired): switch at once to the BACKUP = Windsor free (1 account sheroz.aims) and tell the user in one line what to click. Max ~5 business_discovery lookups per request (too many got the app blocked on 31 Dec).
 
 ### Old setup (2026-12-28) — Metricool still used for Pehle Khud
 Windsor Free = only **1 account**; with 4 connected, all reads are paused. Free setup now:

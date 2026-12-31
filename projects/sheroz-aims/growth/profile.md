@@ -10,6 +10,7 @@ something new about the brand in the "📊 Account Analytics · Sheroz Aims" cha
 - Starting point (2026-12-02): IG 29 followers, 5 following, 35 posts; FB 0 follows.
 
 ## Niche and target audience
+- **FINAL (user 2026-12-31): Pakistanis anywhere (Pakistan, UK, US, abroad). Group 1: business owners (small or big, any business). Group 2: people learning / wanting to learn marketing.**
 - Talking-head reels: Sheroz on camera, Urdu/Roman Urdu, performance marketing topics
   (e.g. Targeting, Audience, Meta ads).
 - Target (until the user corrects it): Pakistani business owners, freelancers and beginners in

@@ -74,3 +74,4 @@ CEO chat = `session_01NfjzakoAyLRTpNVyd2Ga3G`. Systems under it: 🎬 Video Edit
 39. 2026-12-30 (user): Lead system = lead-reply skill + leads/sheroz-aims/LEADS.md. Pehla lead: accessoriesworld.shop (29 Dec reel CTA se).
 40. 2026-12-30 (user): Sheroz leads ki alag chat: 💼 Leads · Sheroz Aims (lead-reply skill + LEADS.md).
 41. 2026-12-31 (user): competitors/comment list sirf MARKETING/ADS sikhane wale. Ecom, freelancing, business banana wale (hishamsarwar, azadchaiwala) kabhi nahi.
+42. 2026-12-31 (user): Sheroz audience = Pakistani har jagah: business owners + marketing seekhne wale. Competitors Usama Khan jaise (Usama Khan khud kabhi nahi). API band ho to fauran free backup (Windsor 1 account).
