@@ -28,3 +28,6 @@ How it works:
 - 2026-12-30: First lead came from the 29 Dec reel CTA ("website ka link DM karein") → this CTA type works; Analytics count leads per reel from leads/sheroz-aims/LEADS.md in the 31 Jan report.
 - 2026-12-30 (user): comment list = MARKETING only (not ecom), Urdu/Hindi speakers. Shebin (South India, English) OUT; extremecommerce, azadchaiwala, ecommercewithsaqib OUT.
   Active list: @raisperhar 211K (marketing agency, Urdu), @anuation_labs 8.3K, @hishamsarwar 123K (digital marketing). More: user sends handles from IG "Suggested for you" on @raisperhar; verify with Graph API before adding.
+- 2026-12-31 (user, angry — never repeat): comment list = ONLY creators who teach MARKETING / ADS (Meta, Google, TikTok ads, branding, marketing strategy).
+  NEVER eCommerce-store building, dropshipping, Amazon, freelancing or "start a business" creators.
+  @hishamsarwar and @azadchaiwala are OUT for good. Active list now: @raisperhar, @anuation_labs, @learnwithafaq (Analytics' pick, still to verify).
