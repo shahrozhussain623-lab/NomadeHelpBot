@@ -15,3 +15,8 @@ The user does NOT trust a weak/fake-looking background, so:
    If no background looks real, say so in one line and keep the current palm-leaves look. Never deliver a fake-looking one.
 5. Everything else stays as it is: current style, 10-effects pack, captions, timing.
    Handoff line `Background:` = the source + license.
+
+## Status (Editing, 31 Dec)
+- 3 stills were shown. The user picked two real stores and asked for one TRIAL video in each: pixabay.com photo 906722 (clothes store) and 97261 (boutique, blue chair). Both sent.
+- These are trials only (user). He will shoot again and send the final clips; then one background is used for the real reel.
+- Tool: `reel-studio/pipeline/real_background/`.
