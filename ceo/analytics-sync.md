@@ -38,3 +38,5 @@ How it works:
   Candidates: @mwaqas.metaads (Muhammad Waqas, Meta ads trainer, Urdu), Hassan Ashfaq (PFTP, Meta ads course), Arham Farooq (Meta ads), @raisperhar, @anuation_labs, @learnwithafaq.
 - 2026-12-31: Meta Graph API "API access blocked" (subcode 5258005) on app Brands Analytics, probably after too many business_discovery lookups.
   User does NOT use Windsor. Rule: use the API gently (max 5 lookups per request, no bulk guessing, reuse saved results).
+- 2026-12-31 (verified, Graph API): @mwaqas.metaads = 281 followers, Meta ads (marketing ✅, small). @learnwithafaq = 25.1K, "helping beginners sell in UAE & KSA, Shopify" → eCom → OUT (user rule).
+  FINAL comment list: @raisperhar 211K, @anuation_labs 8.3K, @mwaqas.metaads 281. More only from handles the user sends (max 5 checks per request).
