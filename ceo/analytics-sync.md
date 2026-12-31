@@ -37,4 +37,4 @@ How it works:
 - 2026-12-31 (user): competitors like **Usama Khan** (NEVER suggest Usama Khan himself, user doesn't get along with him).
   Candidates: @mwaqas.metaads (Muhammad Waqas, Meta ads trainer, Urdu), Hassan Ashfaq (PFTP, Meta ads course), Arham Farooq (Meta ads), @raisperhar, @anuation_labs, @learnwithafaq.
 - 2026-12-31: Meta Graph API "API access blocked" (subcode 5258005) on app Brands Analytics, probably after too many business_discovery lookups.
-  Backup = Windsor free (1 account: sheroz.aims) once the user selects it. Rule: max ~5 business_discovery lookups per request.
+  User does NOT use Windsor. Rule: use the API gently (max 5 lookups per request, no bulk guessing, reuse saved results).
