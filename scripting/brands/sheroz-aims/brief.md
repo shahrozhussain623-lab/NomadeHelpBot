@@ -4,6 +4,7 @@ Read with `projects/sheroz-aims/README.md` (editing rules) and the latest `proje
 report (read-only). Update the "What we know" part when new results come in.
 
 ## Who / what
+- **Audience FINAL (user 2026-12-31): Pakistanis anywhere (Pakistan + UK/US/abroad) — (1) business owners of any size/type, (2) marketing learners. Not only eCom; examples should mix shops, services, online brands, and overseas Pakistanis' businesses.**
 - Sheroz on camera, Urdu / Roman Urdu, performance marketing (Meta, Google, TikTok ads).
 - Viewer: Pakistani business owners, shop/online-store owners, freelancers, beginners. They care
   about **sales, money lost, leads**, not marketing jargon.

@@ -31,3 +31,10 @@ How it works:
 - 2026-12-31 (user, angry — never repeat): comment list = ONLY creators who teach MARKETING / ADS (Meta, Google, TikTok ads, branding, marketing strategy).
   NEVER eCommerce-store building, dropshipping, Amazon, freelancing or "start a business" creators.
   @hishamsarwar and @azadchaiwala are OUT for good. Active list now: @raisperhar, @anuation_labs, @learnwithafaq (Analytics' pick, still to verify).
+- 2026-12-31 (user): **Sheroz audience = Pakistanis anywhere** (Pakistan + UK/US/abroad), two groups:
+  (1) business owners, small or big, any kind; (2) people learning or wanting to learn marketing.
+  All scripts, captions, hashtags, competitor picks and analysis follow this. Not only eCom.
+- 2026-12-31 (user): competitors like **Usama Khan** (NEVER suggest Usama Khan himself, user doesn't get along with him).
+  Candidates: @mwaqas.metaads (Muhammad Waqas, Meta ads trainer, Urdu), Hassan Ashfaq (PFTP, Meta ads course), Arham Farooq (Meta ads), @raisperhar, @anuation_labs, @learnwithafaq.
+- 2026-12-31: Meta Graph API "API access blocked" (subcode 5258005) on app Brands Analytics, probably after too many business_discovery lookups.
+  Backup = Windsor free (1 account: sheroz.aims) once the user selects it. Rule: max ~5 business_discovery lookups per request.
