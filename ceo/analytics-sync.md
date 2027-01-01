@@ -41,3 +41,4 @@ How it works:
 - 2026-12-31 (verified, Graph API): @mwaqas.metaads = 281 followers, Meta ads (marketing ✅, small). @learnwithafaq = 25.1K, "helping beginners sell in UAE & KSA, Shopify" → eCom → OUT (user rule).
   FINAL comment list: @raisperhar 211K, @anuation_labs 8.3K, @mwaqas.metaads 281. More only from handles the user sends (max 5 checks per request).
 - 2027-01-01 (user): 24 Jan = new myth comedy "Followers khareed lo" (old Inbox-check script cancelled: logic unclear, not funny). Future funny reels = marketing myths as client-vs-Sheroz sketches.
+- 2027-01-01 (user): comedy sketch rule — Sheroz never gives wrong advice in a sketch; the client makes the mistake on his own, Sheroz shows the truth. Keep it short (no long argue-and-explain).
