@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- "10 effects" pack (studied from a talking-head reel, 2026-12-30). Transparent overlays, one effect per render.
 PARAMS: fx = blur_in | giant | arc | tag | color_bars | halftone | ring | icons | stack
-  common: dur (s), color (accent, default cyan #2EC4F1), x,y (0-1 centre), size (px, optional)
+  common: css (extra CSS, optional), dur (s), color (accent, default cyan #2EC4F1), x,y (0-1 centre), size (px, optional)
   blur_in   : words[]                       words fade in one by one out of blur
   giant     : text, small[] (top words)     huge condensed word; run behind.py on it => "Text Behind"
   arc       : words[], r (radius px), a0,a1 (start/end angle deg, 0 = right, -90 = top)  words curve round the head
@@ -24,6 +24,7 @@ html,body{margin:0;background:transparent;overflow:hidden}
 </style></head><body><div id="root"></div>
 <script>
 const P = Object.assign({fx:"giant", dur:2.5, color:"#2EC4F1", x:.5, y:.3}, window.PARAMS);
+if (P.css) { const st = document.createElement('style'); st.textContent = P.css; document.head.appendChild(st); }   // optional extra CSS (outline, tile colour)
 const R = document.getElementById('root'), C = P.color;
 const clamp = v => Math.max(0, Math.min(1, v)), ease = v => 1 - Math.pow(1 - clamp(v), 3);
 const back = v => { v = clamp(v); const c = 1.7; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); };

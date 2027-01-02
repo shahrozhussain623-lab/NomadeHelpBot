@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compose an ORIGINAL background bed (no samples, no licence, no credit needed): calm suspense feel.
-usage: compose_bed.py out.wav --dur 47 [--seed 1] [--bpm 92] [--key D] [--mood suspense|warm]
+usage: compose_bed.py out.wav --dur 47 [--seed 1] [--bpm 92] [--key D] [--mood suspense|warm|comedy]
 Change seed/key/bpm for every video so each reel gets its own track. Level is even from start to end."""
 import argparse, wave
 import numpy as np
@@ -12,6 +12,7 @@ rng = np.random.default_rng(a.seed); N = int((a.dur + 3) * SR); beat = 60 / a.bp
 root = 50 + {"C": -2, "D": 0, "E": 2, "F": 3, "G": 5, "A": -5, "B": -3}[a.key]            # MIDI, around D3
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 PROG = {"suspense": [[(0, 3, 7), (-4, 0, 3), (5, 8, 12), (7, 11, 14)], [(0, 3, 7), (3, 7, 10), (-4, 0, 3), (7, 10, 14)], [(0, 3, 7), (5, 8, 12), (-4, 0, 3), (-2, 2, 5)]],
+        "comedy": [[(0, 4, 7), (-3, 0, 4), (2, 5, 9), (-5, -1, 2)], [(0, 4, 7), (0, 4, 7), (5, 9, 12), (-5, -1, 2)]],
         "warm": [[(0, 4, 7), (-3, 0, 4), (5, 9, 12), (7, 11, 14)], [(0, 4, 7), (7, 11, 14), (-3, 0, 4), (5, 9, 12)]]}[a.mood]
 prog = PROG[rng.integers(len(PROG))]
 PAT = [[0, 1, 2, 1, 3, 2, 1, 2], [0, 2, 1, 2, 3, 1, 2, 1], [0, 1, 2, 3, 2, 1, 2, 1], [2, 1, 0, 1, 3, 1, 2, 1]]; pat = PAT[rng.integers(len(PAT))]
@@ -32,6 +33,23 @@ def pad(m, d):
 def tick():
     t = np.arange(int(.05 * SR)) / SR; return sosfilt(butter(2, 5200, "high", fs=SR, output="sos"), rng.standard_normal(len(t))) * np.exp(-85 * t)
 bar = 4 * beat; nb = int(np.ceil((a.dur + 1) / bar))
+def pizz(m, d=.42):                                                     # plucked strings, short and dry (comedy)
+    f = hz(m); n = int(d * SR); k = max(2, int(SR / f)); b = rng.uniform(-1, 1, k); b = np.convolve(b, np.ones(5) / 5, "same"); o = np.zeros(n)
+    for i in range(0, n, k): o[i:i + k] = b[:len(o[i:i + k])]; b = .5 * (b + np.roll(b, 1)) * .988
+    return o * np.exp(-7.5 * np.arange(n) / SR) * 1.5
+def block():
+    t = np.arange(int(.07 * SR)) / SR; return np.sin(2 * np.pi * 1150 * t) * np.exp(-70 * t)
+if a.mood == "comedy":                                                  # tip-toe oom-pah with a cheeky tune
+    TUNE = [[0, None, 1, None, 2, 1, None, None], [2, None, 2, 3, None, 1, None, None], [0, 1, 2, None, 3, None, 2, None], [3, None, 2, None, 1, None, None, None]]; tu = [TUNE[i] for i in rng.permutation(4)]
+    for b in range(nb):
+        ch = prog[b % 4]; t0 = b * bar; notes = [ch[0], ch[1], ch[2], ch[0] + 12]
+        for q in (0, 2): put(pizz(root - 12 + (ch[0] if q == 0 else ch[2] - 12), .5), t0 + q * beat, 0, .62)
+        for q in (1, 3):
+            for m in ch: put(pizz(root + m, .25), t0 + q * beat, .25, .20)
+        for e, i in enumerate(tu[b % 4]):
+            if i is not None: put(pizz(root + 12 + notes[i], .35), t0 + e * beat / 2, -.25, .46); put(pluck(root + 24 + notes[i], .3), t0 + e * beat / 2, -.1, .07)
+        put(block(), t0 + 1.5 * beat, .4, .10); put(block(), t0 + 3.5 * beat, .4, .10)
+    nb = 0
 for b in range(nb):
     ch = prog[b % 4]; t0 = b * bar; notes = [ch[0], ch[1], ch[2], ch[0] + 12]
     for m in ch: put(pad(root + m, bar + 1.1), t0, 0, .075)

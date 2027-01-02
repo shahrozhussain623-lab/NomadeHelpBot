@@ -6,7 +6,7 @@ cv2.setNumThreads(1);BG['D']=('B97261.jpg',330/640)
 c=int(sys.argv[1]);test=[int(x) for x in sys.argv[2:]]
 so=ort.SessionOptions();so.intra_op_num_threads=1
 s=ort.InferenceSession('rvm_resnet50_fp32.onnx',so,providers=['CPUExecutionProvider'])
-mk=np.load(f'../mask_{c}.npy');n=len(mk);NECK={1:640,2:660,3:700,4:700,5:700}[c]
+mk=np.load(f'../mask_{c}.npy');n=len(mk);NECK={1:640,2:660,3:700,4:700,5:700,6:690}[c]
 P={}
 ds=np.array([.3],np.float32)
 # static background plate of the original shot (half size), to recognise leftovers of the garden
@@ -50,7 +50,7 @@ for i in range(n):
     if test and i>test[-1]:break
     fg,ph,*r=s.run(None,dict(src=x,r1i=r[0],r2i=r[1],r3i=r[2],r4i=r[3],downsample_ratio=ds))
     if test and i not in test:continue
-    F=(fg[0].transpose(1,2,0)[...,::-1]*255).astype(np.float32);a=clean(ph[0,0],F,i,f).astype(np.float32);F=relight(F,c>2).astype(np.float32)
+    F=(fg[0].transpose(1,2,0)[...,::-1]*255).astype(np.float32);a=clean(ph[0,0],F,i,f).astype(np.float32);F=relight(F,c in(3,4,5)).astype(np.float32)
     for k in 'BD':
         o=comp1(F,a,k)
         if test:cv2.imwrite(f't_{k}_{c}_{i}.png',o)
