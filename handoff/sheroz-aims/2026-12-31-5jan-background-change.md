@@ -20,3 +20,6 @@ The user does NOT trust a weak/fake-looking background, so:
 - 3 stills were shown. The user picked two real stores and asked for one TRIAL video in each: pixabay.com photo 906722 (clothes store) and 97261 (boutique, blue chair). Both sent.
 - These are trials only (user). He will shoot again and send the final clips; then one background is used for the real reel.
 - Tool: `reel-studio/pipeline/real_background/`.
+
+## CANCELLED by the user (2 Jan 2027)
+The store background is not used. The reel uses his own place, wall covered with palm leaves. v1 of the real reel was sent on 2 Jan; waiting for his "final".
